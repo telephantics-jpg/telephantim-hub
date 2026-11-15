@@ -323,7 +323,10 @@ body.scene-bio .float-actions {
   border-radius: 99px;
 }
 .bio-card {
-  width: min(100%, 420px);
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+  box-sizing: border-box;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -331,6 +334,11 @@ body.scene-bio .float-actions {
   text-align: center;
   gap: 0.55rem;
   padding-bottom: 2.5rem;
+}
+.bio-card > * {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 .bio-avatar {
   width: 88px;
@@ -392,13 +400,19 @@ body.scene-bio .float-actions {
   color: var(--gold-bright);
   opacity: 0.9;
 }
-  width: min(94vw, 920px);
+.bio-latest {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   margin: 1.1rem auto 0.5rem;
   text-align: left;
-  align-self: center;
+  align-self: stretch;
 }
+.bio-latest .bio-links-label {
   margin-bottom: 0.35rem;
 }
+.bio-latest-title {
   margin: 0 0 0.65rem;
   font-size: 1.22rem;
   font-weight: 800;
@@ -415,11 +429,23 @@ body.scene-bio .float-actions {
   color: #fde68a;
   font-variant-numeric: tabular-nums;
 }
+.bio-latest-desc {
+  margin: -0.15rem 0 0.85rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: rgba(242, 240, 235, 0.88);
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
 .bio-embed {
   position: relative;
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   aspect-ratio: 16 / 9;
-  min-height: min(56vw, 32rem);
+  min-height: 0;
   border-radius: 16px;
   overflow: hidden;
   background: #000;
@@ -433,6 +459,7 @@ body.scene-bio .float-actions {
   inset: 0;
   width: 100%;
   height: 100%;
+  max-width: 100%;
   border: 0;
   object-fit: cover;
   background: #000;
@@ -441,9 +468,11 @@ body.scene-bio .float-actions {
 .bio-embed.bio-embed-square .bio-latest-poster {
   object-fit: contain;
 }
+.bio-latest-poster {
   z-index: 2;
   pointer-events: none;
 }
+.bio-latest-play {
   position: absolute;
   z-index: 3;
   left: 50%;
@@ -460,6 +489,8 @@ body.scene-bio .float-actions {
   cursor: pointer;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
 }
+.bio-latest-play:hover,
+.bio-latest-play:focus-visible {
   background: rgba(201, 162, 39, 0.92);
   color: #111;
 }
@@ -467,6 +498,7 @@ body.scene-bio .float-actions {
 .bio-embed.is-playing .bio-latest-play {
   display: none;
 }
+.bio-latest .bio-more-videos {
   margin-top: 1.25rem;
 }
 .bio-hint {
@@ -2203,6 +2235,9 @@ body:not(.sheet-open) .sheet-body {
   }
   .bio-latest {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     margin: 0.4rem auto 0.2rem;
   }
   .bio-latest .bio-links-label {
@@ -2215,6 +2250,14 @@ body:not(.sheet-open) .sheet-body {
   .bio-video-views {
     margin: -0.08rem 0 0.28rem;
     font-size: 0.66rem;
+  }
+  .bio-latest-desc {
+    margin: 0 0 0.45rem;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
   }
   .bio-embed {
     min-height: 0;
