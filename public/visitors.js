@@ -102,6 +102,11 @@
       });
   }
 
+  function setVideoPlayLabel(el, n) {
+    var label = el.parentNode && el.parentNode.querySelector("[data-video-plays-label]");
+    if (label) label.textContent = Number(n) === 1 ? "play" : "plays";
+  }
+
   function paintVideoViews(counts) {
     if (!counts || typeof counts !== "object") return;
     document.querySelectorAll("[data-video-views]").forEach(function (el) {
@@ -110,6 +115,7 @@
       var n = counts[id];
       if (n == null) return;
       el.textContent = fmt(n);
+      setVideoPlayLabel(el, n);
     });
   }
 
@@ -213,6 +219,7 @@
       var cur = parseInt(String(el.textContent || "").replace(/[^\d]/g, ""), 10);
       if (!isFinite(cur)) cur = 0;
       el.textContent = fmt(cur + 1);
+      setVideoPlayLabel(el, cur + 1);
     });
     return fetch(apiUrl("/api/video-view"), {
       method: "POST",

@@ -83,8 +83,8 @@ export const FEATURED = [
   {
     id: "spotify",
     title: "Spotify — Telephantix",
-    subtitle: "Album · 6 songs",
-    url: "https://open.spotify.com/album/0TQgbKYS4r0fDmciMoiqKt?si=BIq_EokSSIOCVIru08AvlQ",
+    subtitle: "Play the artist",
+    url: "https://open.spotify.com/artist/7A1hHcipSCqvoSUrZxaMoW",
     icon: "spotify",
   },
   {
@@ -97,10 +97,16 @@ export const FEATURED = [
 ];
 
 /**
- * Socials — one clean row (Instagram · Facebook · Snapchat · X · Threads · Truth).
+ * Socials — one clean row (YouTube · Instagram · Facebook · Snapchat · X · Threads · Truth).
  * Edit live via /admin → Socials.
  */
 export const SOCIALS = [
+  {
+    title: "YouTube",
+    subtitle: "@Telephanti",
+    url: "https://www.youtube.com/@Telephanti",
+    icon: "yt",
+  },
   {
     title: "Instagram",
     subtitle: "@telephantix",
@@ -147,6 +153,7 @@ export const ICONS = {
   gofundme: "GF",
   coffee: "BMC",
   music: "YT",
+  yt: "YT",
   spotify: "SP",
   spark: "LU",
   ig: "IG",
