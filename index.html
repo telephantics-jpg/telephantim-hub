@@ -43,7 +43,7 @@
   <link rel="image_src" href="https://telephantim.com/media/share/link-preview-relics.jpg" />
   <link rel="icon" href="https://telephantim.com/media/share/link-preview-relics.jpg" />
   <link rel="apple-touch-icon" href="https://telephantim.com/media/share/link-preview-relics.jpg" />
-  <link rel="stylesheet" href="styles.css?v=v176-daily-top" />
+  <link rel="stylesheet" href="styles.css?v=v186-publish" />
   <!-- GA4 Measurement ID is set in api-config.js (TELEPHANTIM_GA_ID) -->
   <style id="guest-views-style">
     .guest-views {
@@ -74,7 +74,62 @@
     @media (prefers-reduced-motion:reduce){.help-pay-btn{animation:none}}
     @media (max-width:480px){.help-pay-btn{font-size:1.15em;padding:13px 30px}}
     #sheet-toggle-label.sheet-toggle{font-size:1.05rem;padding:.5rem 1.05rem;background:#e8902a;color:#0d1320;border-color:#f0b25a;box-shadow:0 0 10px rgba(232,144,42,.4)}
-  </style>
+  
+
+    /* Modest gold hints for Pay + Socials — no pulse, no pop-up */
+    .bio-connect{margin:0.7rem auto 0.35rem;max-width:min(640px,100%);width:100%;min-width:0;box-sizing:border-box;padding:0.7rem 0.85rem 0.85rem;border-radius:14px;border:1px solid #c9a227;background:linear-gradient(160deg,rgba(18,30,58,.72),rgba(42,48,58,.72));box-shadow:0 0 16px rgba(201,162,39,.22),inset 0 0 0 1px rgba(200,198,190,.08);text-align:center;overflow:hidden}
+    .bio-pay-hint{display:inline-block;margin:0 0 0.45rem;padding:0.42rem 1.15rem;border-radius:999px;background:#c9a227;color:#0d1320;font-weight:800;font-size:0.86rem;letter-spacing:.08em;text-decoration:none;border:1px solid #e2c15a;box-shadow:0 0 10px rgba(201,162,39,.35)}
+    .bio-pay-hint:hover,.bio-pay-hint:focus-visible{background:#e2c15a;color:#0d1320;box-shadow:0 0 14px rgba(201,162,39,.5);outline:none}
+    .bio-connect .bio-socials-label{margin:0.15rem 0 0.2rem!important;color:#e2c15a;letter-spacing:.12em;font-size:.72rem;text-transform:uppercase}
+    .bio-connect .bio-socials-row{margin:0.1rem 0 0.55rem;max-width:100%}
+    .bio-social-chip.ico-yt{background:linear-gradient(145deg,#8c1a26,#5a1218);border-color:#c9a227;color:#f4ecd8}
+    .bio-spotify-link{display:inline-block;margin:0.15rem 0 0.45rem;color:#e2c15a;font-weight:700;font-size:0.82rem;text-decoration:none;border-bottom:1px solid rgba(201,162,39,.45)}
+    .bio-spotify-link:hover,.bio-spotify-link:focus-visible{color:#f4ecd8;border-bottom-color:#e2c15a;outline:none}
+    .bio-spotify-embed{width:100%;max-width:100%;margin:0 auto;border-radius:12px;overflow:hidden;border:1px solid #5a6474;background:#14213d;line-height:0}
+    .bio-spotify-embed iframe{display:block;width:100%;max-width:100%;min-width:0!important;height:352px;border:0;background:#14213d}
+    @media (max-width:480px){
+      .bio-pay-hint{font-size:0.8rem;padding:0.38rem 1rem}
+      .bio-spotify-embed{position:relative;width:100%;height:295px;overflow:hidden}
+      .bio-spotify-embed iframe{position:absolute;top:0;left:0;width:418px;max-width:none;height:352px;transform:scale(0.837);transform-origin:top left}
+      .bio-connect{padding:0.6rem 0.65rem 0.7rem}
+    }
+</style>
+        <style id="newest-video-style">
+          .nv-wrap{margin:22px auto;max-width:640px;text-align:center;padding:20px 16px;border-radius:14px;background:linear-gradient(160deg,rgba(18,30,58,.92),rgba(42,48,58,.92));border:1px solid #c9a227;box-shadow:0 0 26px rgba(201,162,39,.28),inset 0 0 0 1px rgba(140,26,38,.45);color:#e6e9ef}
+          .nv-tag{display:inline-block;font-size:.72em;letter-spacing:.18em;text-transform:uppercase;color:#f4ecd8;background:#8c1a26;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+          .nv-title{font-size:1.9em;letter-spacing:.06em;margin:4px 0;color:#e2c15a}
+          .nv-line{font-style:italic;margin:0 0 12px;color:#b8c2d0}
+          .nv-wrap video{width:100%;height:auto;max-width:100%;object-fit:contain;border-radius:10px;display:block;background:#1b2436;border:1px solid #5a6474}
+          .nv-meta{font-size:.85em;color:#9aa6b8;margin-top:8px}
+          .nv-jump{position:fixed;right:16px;bottom:84px;z-index:60;padding:9px 14px;border-radius:999px;border:1px solid #c9a227;background:#14213d;color:#e2c15a;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(20,33,61,.6)}
+          .nv-jump:hover{background:#8c1a26;color:#f4ecd8}
+          .nv-drops{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0 0}
+          .nv-drops span{font-size:.78em;padding:5px 10px;border-radius:8px;background:rgba(58,66,80,.85);border:1px solid #5a6474;color:#d5dbe4}
+          .nv-drops b{color:#e2c15a}
+        </style>
+
+        <style id="video-fold-style">
+          .nv-wrap .bio-embed{margin:0 auto}
+          .nv-wrap .bio-video-views{margin:0 0 10px;color:#d5dbe4;font-size:.85rem}
+          .nv-wrap .bio-lyrics{margin:12px 0 0;text-align:left;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(18,30,58,.72);padding:0.6rem 1rem}
+          .nv-wrap video{width:100%;height:auto;max-width:100%;object-fit:contain;border-radius:10px;display:block;background:#1b2436;border:1px solid #5a6474}
+          .video-fold{margin:0.7rem auto;max-width:640px;width:100%;box-sizing:border-box;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:linear-gradient(160deg,rgba(18,30,58,.88),rgba(42,48,58,.88));padding:0.15rem 0.8rem 0.55rem}
+          .video-fold > summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;padding:0.75rem 0.15rem;color:#e2c15a;font-weight:800;letter-spacing:.04em;font-size:1rem}
+          .video-fold > summary::-webkit-details-marker{display:none}
+          .video-fold > summary::before{content:"▸";color:#c9a227;margin-right:0.45rem;font-weight:700}
+          .video-fold[open] > summary::before{content:"▾"}
+          .video-fold > summary .video-fold-title{flex:1 1 auto;text-align:left}
+          .video-fold > summary .bio-video-views{margin:0;flex:0 0 auto;color:#d5dbe4;font-size:.82rem;font-weight:600;letter-spacing:0}
+          .video-fold .bio-embed{margin:0.15rem 0 0.55rem}
+          .video-fold .bio-lyrics{margin:0.35rem 0 0.25rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(18,30,58,.72);padding:0.55rem 0.9rem;text-align:left}
+          .bio-lyrics > summary{cursor:pointer;color:#e2c15a;font-weight:700;font-size:.95rem}
+          @media (max-width:720px){
+            .video-fold{padding:0.1rem 0.6rem 0.4rem}
+            .video-fold > summary{font-size:.92rem;padding:0.65rem 0.1rem}
+          }
+        </style>
+
+
 </head>
 <body class="scene-bio" data-scene="bio">
   <div class="flash" id="flash"></div>
@@ -132,57 +187,30 @@
           <cite id="bio-quote-by"></cite>
         </blockquote>
 
-        <section class="bio-game" aria-label="The Unburied" style="margin:28px auto;max-width:600px;text-align:center;padding:22px 18px;border-radius:14px;background:rgba(10,14,24,.82);border:1px solid #c8662a;box-shadow:0 0 24px rgba(200,102,42,.35);font-size:1.08em;color:#e8e4dc">
-          <video controls playsinline preload="none" poster="media/unburied_keyart_wide.jpg" aria-label="The Unburied trailer" style="width:100%;border-radius:10px;margin:0 0 12px;display:block;background:#000"><source src="media/unburied_trailer.mp4" type="video/mp4" /></video><div id="unburied-support" style="margin:0 0 16px;text-align:center"><a id="unburied-support-banner" class="help-pay-open" href="https://www.paypal.com/donate/?hosted_button_id=7Q29UNGPVFAT4" target="_blank" rel="noopener noreferrer" aria-label="Support The Unburied: open Help Pay options" style="display:block"><img src="media/support_banner.png?v=2" alt="Support The Unburied" width="1200" height="220" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;border-radius:10px" /></a><p style="margin:8px 0 12px;font-size:.88em;font-style:italic;opacity:.85">Built by one guy after long shifts. If it hit, fuel the next build.</p><a id="unburied-help-pay" class="help-pay-btn help-pay-open" href="https://www.paypal.com/donate/?hosted_button_id=7Q29UNGPVFAT4" target="_blank" rel="noopener noreferrer">HELP PAY</a></div><p class="bio-links-label">New game</p><p style="font-weight:700;letter-spacing:.12em;color:#f0b25a;margin:4px 0;font-size:2em">THE UNBURIED</p><p style="font-style:italic;margin:2px 0 8px">The dead won't stay down. Neither will you.</p><p style="max-width:520px;margin:0 auto 12px;line-height:1.45">A dark action RPG where the graves have opened and the night belongs to the hungry. Carve through endless hordes with steel and spellfire, rally survivors who follow your orders, push past the forest gate into the Rootwood, and climb from a lone survivor to the thing the dead fear.</p>
-                    <div id="unburied-dl" style="margin-top:4px">
-            <a id="unburied-pc-download" href="https://github.com/telephantics-jpg/telephantim-hub/releases/download/unburied-v21m/TheUnburied_v21m_PC.zip" target="_blank" rel="noopener" style="display:inline-block;padding:18px 34px;font-size:1.15em;border-radius:10px;background:linear-gradient(#1b2433,#0d1320);border:1px solid #c8662a;color:#f0b25a;font-weight:700;letter-spacing:.06em;text-decoration:none">DOWNLOAD FOR PC</a>
-            <p id="unburied-pc-note" style="opacity:.7;font-size:.85em;margin-top:6px">Windows 10/11, 64-bit, 1.6 GB &middot; v21m</p>
-            <a id="unburied-android-download" href="https://github.com/telephantics-jpg/telephantim-hub/releases/download/unburied-v21m/TheUnburied_v21m.apk" target="_blank" rel="noopener" style="display:none;display:inline-block;padding:18px 34px;font-size:1.15em;border-radius:10px;background:linear-gradient(#1b2433,#0d1320);border:1px solid #c8662a;color:#f0b25a;font-weight:700;letter-spacing:.06em;text-decoration:none">DOWNLOAD FOR ANDROID</a>
-            <p id="unburied-android-note" style="display:none;opacity:.7;font-size:.85em;margin-top:6px">Android 64-bit, 0.58 GB &middot; v21m. Allow installs from unknown apps.</p>
-            <p id="unburied-ios-note" style="display:none;opacity:.85;font-size:.95em;margin-top:10px;color:#e8e4dc">Not on iPhone yet. Grab it on PC or Android.</p>
-            <p id="unburied-android-alt" style="margin-top:10px;font-size:.85em"><a href="https://github.com/telephantics-jpg/telephantim-hub/releases/download/unburied-v21m/TheUnburied_v21m.apk" target="_blank" rel="noopener" style="color:#f0b25a;text-decoration:underline">On Android? Get the APK</a></p>
+        
+        <div class="bio-connect" id="bio-connect">
+          <a class="bio-pay-hint help-pay-open" href="https://www.paypal.com/donate/?hosted_button_id=7Q29UNGPVFAT4" target="_blank" rel="noopener noreferrer">Pay</a>
+          <p class="bio-links-label bio-socials-label">Socials</p>
+          <div class="bio-socials-row" id="bio-socials" aria-label="Social links">
+            <a class="bio-social-chip ico-yt" href="https://www.youtube.com/@Telephanti" target="_blank" rel="noopener noreferrer" title="YouTube @Telephanti">YT</a>
+            <a class="bio-social-chip ico-ig" href="https://www.instagram.com/telephantix/" target="_blank" rel="noopener noreferrer" title="Instagram">IG</a>
+            <a class="bio-social-chip ico-fb" href="https://www.facebook.com/telephantics" target="_blank" rel="noopener noreferrer" title="Facebook">f</a>
+            <a class="bio-social-chip ico-snap" href="https://www.snapchat.com/add/telephantix" target="_blank" rel="noopener noreferrer" title="Snapchat">Sc</a>
+            <a class="bio-social-chip ico-x" href="https://x.com/Telephantix" target="_blank" rel="noopener noreferrer" title="X">X</a>
+            <a class="bio-social-chip ico-threads" href="https://www.threads.net/@telephantix" target="_blank" rel="noopener noreferrer" title="Threads">Th</a>
+            <a class="bio-social-chip ico-truth" href="https://truthsocial.com/@Telephantics" target="_blank" rel="noopener noreferrer" title="Truth Social">T</a>
           </div>
-          <script>
-          (function () {
-            var ua = navigator.userAgent || '';
-            var isAndroid = /Android/i.test(ua);
-            var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-            var pc = document.getElementById('unburied-pc-download');
-            var pcNote = document.getElementById('unburied-pc-note');
-            var and = document.getElementById('unburied-android-download');
-            var andNote = document.getElementById('unburied-android-note');
-            var ios = document.getElementById('unburied-ios-note');
-            var alt = document.getElementById('unburied-android-alt');
-            if (isAndroid) {
-              if (pc) pc.style.display = 'none';
-              if (pcNote) pcNote.style.display = 'none';
-              if (alt) alt.style.display = 'none';
-              if (ios) ios.style.display = 'none';
-              if (and) and.style.display = 'inline-block';
-              if (andNote) andNote.style.display = 'block';
-            } else if (isIOS) {
-              if (pc) pc.style.display = 'none';
-              if (pcNote) pcNote.style.display = 'none';
-              if (and) and.style.display = 'none';
-              if (andNote) andNote.style.display = 'none';
-              if (alt) alt.style.display = 'none';
-              if (ios) ios.style.display = 'block';
-            } else {
-              if (and) and.style.display = 'none';
-              if (andNote) andNote.style.display = 'none';
-              if (ios) ios.style.display = 'none';
-              if (pc) pc.style.display = 'inline-block';
-              if (pcNote) pcNote.style.display = 'block';
-              if (alt) alt.style.display = 'block';
-            }
-          })();
-          </script>
-        </section>
+          <a class="bio-spotify-link" href="https://open.spotify.com/artist/7A1hHcipSCqvoSUrZxaMoW" target="_blank" rel="noopener noreferrer" title="Telephantix on Spotify">Spotify · Telephantix</a>
+          <div class="bio-spotify-embed">
+            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/artist/7A1hHcipSCqvoSUrZxaMoW?utm_source=generator&si=0a2f48eb5f5f4434" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+          </div>
+        </div>
 
-        <section class="bio-latest" aria-label="Videos">
-          <p class="bio-links-label"><span style="display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid rgba(201,162,39,.6);background:rgba(8,12,22,.85);color:#e8c766;font-size:.72rem;font-weight:800;letter-spacing:.12em">NEWEST RELEASE</span></p>
-          <h2 class="bio-latest-title">Into the Wind by Telephantix</h2>
-          <p class="bio-video-views"><span data-video-views="into-the-wind">—</span> views</p>
+<section class="nv-wrap" id="newest-video" aria-label="Newest Video">
+          <span class="nv-tag">Newest Video</span>
+          <h2 class="nv-title">Into the Wind</h2>
+          <p class="nv-line">Every wind against me is the wind that holds me high</p>
+          <p class="bio-video-views"><span data-video-views="into-the-wind">—</span> <span data-video-plays-label>plays</span></p>
           <div class="bio-embed" data-video-embed data-video-id="into-the-wind">
             <img
               class="bio-latest-poster"
@@ -203,7 +231,9 @@
               <source src="media/into-the-wind.mp4" type="video/mp4" />
             </video>
           </div>
-          <details class="bio-lyrics" open style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
+          <p class="nv-meta">4:30 &middot; Telephantix</p>
+          <div class="nv-drops" aria-label="Latest drops"><span><b>Video</b> Into the Wind</span><span><b>Play</b> Arcane Runes</span></div>
+          <details class="bio-lyrics" style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
             <summary style="cursor:pointer;color:#fde68a;font-weight:700;font-size:.95rem">Lyrics</summary>
             <div class="bio-lyrics-text" style="margin-top:.6rem;white-space:pre-wrap;font-size:.92rem;line-height:1.58;font-weight:500;color:#f2f0eb;max-height:min(48vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch">Thunder on the ridgeline and the sky is splitting wide
 Every gust is howling I'd be better off inside
@@ -277,10 +307,79 @@ Into the wind (I rise)
 Into the wind (I fly)
 Every wind against me lifts me high</div>
           </details>
+        </section>
+        <button type="button" class="nv-jump" id="nv-jump" onclick="document.getElementById('newest-video').scrollIntoView({behavior:'smooth',block:'center'})">&#9654; Newest Video</button>
 
-          <p class="bio-links-label bio-more-videos">Videos</p>
-          <h2 class="bio-latest-title">SUPER HIGH INTELLIGENCE</h2>
-          <p class="bio-video-views"><span data-video-views="super-high-intelligence">—</span> views</p>
+
+<section class="bio-game" aria-label="The Unburied" style="margin:28px auto;max-width:600px;text-align:center;padding:22px 18px;border-radius:14px;background:rgba(10,14,24,.82);border:1px solid #c8662a;box-shadow:0 0 24px rgba(200,102,42,.35);font-size:1.08em;color:#e8e4dc">
+          <video controls playsinline preload="none" poster="media/unburied_keyart_wide.jpg" aria-label="The Unburied trailer" style="width:100%;border-radius:10px;margin:0 0 12px;display:block;background:#000"><source src="media/unburied_trailer.mp4" type="video/mp4" /></video><div id="unburied-support" style="margin:0 0 16px;text-align:center"><a id="unburied-support-banner" class="help-pay-open" href="https://www.paypal.com/donate/?hosted_button_id=7Q29UNGPVFAT4" target="_blank" rel="noopener noreferrer" aria-label="Support The Unburied: open Help Pay options" style="display:block"><img src="media/support_banner.png?v=2" alt="Support The Unburied" width="1200" height="220" loading="lazy" style="display:block;width:100%;max-width:100%;height:auto;border-radius:10px" /></a><p style="margin:8px 0 12px;font-size:.88em;font-style:italic;opacity:.85">Built by one guy after long shifts. If it hit, fuel the next build.</p><a id="unburied-help-pay" class="help-pay-btn help-pay-open" href="https://www.paypal.com/donate/?hosted_button_id=7Q29UNGPVFAT4" target="_blank" rel="noopener noreferrer">HELP PAY</a></div><p class="bio-links-label">New game</p><p style="font-weight:700;letter-spacing:.12em;color:#f0b25a;margin:4px 0;font-size:2em">THE UNBURIED</p><p style="font-style:italic;margin:2px 0 8px">The dead won't stay down. Neither will you.</p><p style="max-width:520px;margin:0 auto 12px;line-height:1.45">A dark action RPG where the graves have opened and the night belongs to the hungry. Carve through endless hordes with steel and spellfire, rally survivors who follow your orders, push past the forest gate into the Rootwood, and climb from a lone survivor to the thing the dead fear.</p>
+                    <div id="unburied-dl" style="margin-top:4px">
+            <a id="unburied-pc-download" href="https://github.com/telephantics-jpg/telephantim-hub/releases/download/unburied-v21m/TheUnburied_v21m_PC.zip" target="_blank" rel="noopener" style="display:inline-block;padding:18px 34px;font-size:1.15em;border-radius:10px;background:linear-gradient(#1b2433,#0d1320);border:1px solid #c8662a;color:#f0b25a;font-weight:700;letter-spacing:.06em;text-decoration:none">DOWNLOAD FOR PC</a>
+            <p id="unburied-pc-note" style="opacity:.7;font-size:.85em;margin-top:6px">Windows 10/11, 64-bit, 1.6 GB &middot; v21m</p>
+            <a id="unburied-android-download" href="https://github.com/telephantics-jpg/telephantim-hub/releases/download/unburied-v21m/TheUnburied_v21m.apk" target="_blank" rel="noopener" style="display:none;display:inline-block;padding:18px 34px;font-size:1.15em;border-radius:10px;background:linear-gradient(#1b2433,#0d1320);border:1px solid #c8662a;color:#f0b25a;font-weight:700;letter-spacing:.06em;text-decoration:none">DOWNLOAD FOR ANDROID</a>
+            <p id="unburied-android-note" style="display:none;opacity:.7;font-size:.85em;margin-top:6px">Android 64-bit, 0.58 GB &middot; v21m. Allow installs from unknown apps.</p>
+            <p id="unburied-ios-note" style="display:none;opacity:.85;font-size:.95em;margin-top:10px;color:#e8e4dc">Not on iPhone yet. Grab it on PC or Android.</p>
+            <p id="unburied-android-alt" style="margin-top:10px;font-size:.85em"><a href="https://github.com/telephantics-jpg/telephantim-hub/releases/download/unburied-v21m/TheUnburied_v21m.apk" target="_blank" rel="noopener" style="color:#f0b25a;text-decoration:underline">On Android? Get the APK</a></p>
+          </div>
+          <script>
+          (function () {
+            var ua = navigator.userAgent || '';
+            var isAndroid = /Android/i.test(ua);
+            var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            var pc = document.getElementById('unburied-pc-download');
+            var pcNote = document.getElementById('unburied-pc-note');
+            var and = document.getElementById('unburied-android-download');
+            var andNote = document.getElementById('unburied-android-note');
+            var ios = document.getElementById('unburied-ios-note');
+            var alt = document.getElementById('unburied-android-alt');
+            if (isAndroid) {
+              if (pc) pc.style.display = 'none';
+              if (pcNote) pcNote.style.display = 'none';
+              if (alt) alt.style.display = 'none';
+              if (ios) ios.style.display = 'none';
+              if (and) and.style.display = 'inline-block';
+              if (andNote) andNote.style.display = 'block';
+            } else if (isIOS) {
+              if (pc) pc.style.display = 'none';
+              if (pcNote) pcNote.style.display = 'none';
+              if (and) and.style.display = 'none';
+              if (andNote) andNote.style.display = 'none';
+              if (alt) alt.style.display = 'none';
+              if (ios) ios.style.display = 'block';
+            } else {
+              if (and) and.style.display = 'none';
+              if (andNote) andNote.style.display = 'none';
+              if (ios) ios.style.display = 'none';
+              if (pc) pc.style.display = 'inline-block';
+              if (pcNote) pcNote.style.display = 'block';
+              if (alt) alt.style.display = 'block';
+            }
+          })();
+          </script>
+        </section>
+
+        <section class="bio-latest" id="bio-latest" aria-label="Videos">
+          <p class="bio-links-label">More videos</p>
+          <details class="video-fold">
+            <summary>
+              <span class="video-fold-title">Nobility's Plight</span>
+              <span class="bio-video-views"><span data-video-views="nobilitys-plight">—</span> <span data-video-plays-label>plays</span></span>
+            </summary>
+
+          <div class="bio-embed" data-video-embed data-video-id="nobilitys-plight">
+            <img class="bio-latest-poster" src="media/nobilitys_plight_poster.jpg" alt="Nobility's Plight" width="1920" height="1080" />
+            <button type="button" class="bio-latest-play" aria-label="Play Nobility's Plight">▶</button>
+            <video class="bio-latest-video" controls playsinline preload="none" poster="media/nobilitys_plight_poster.jpg" title="Nobility's Plight">
+              <source src="media/nobilitys_plight.mp4" type="video/mp4" />
+            </video>
+          </div>
+          </details>
+          <details class="video-fold">
+            <summary>
+              <span class="video-fold-title">SUPER HIGH INTELLIGENCE</span>
+              <span class="bio-video-views"><span data-video-views="super-high-intelligence">—</span> <span data-video-plays-label>plays</span></span>
+            </summary>
+
           <div class="bio-embed" data-video-embed data-video-id="super-high-intelligence">
             <img
               class="bio-latest-poster"
@@ -301,7 +400,7 @@ Every wind against me lifts me high</div>
               <source src="media/super-high-intelligence.mp4" type="video/mp4" />
             </video>
           </div>
-          <details class="bio-lyrics" open style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
+          <details class="bio-lyrics" style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
             <summary style="cursor:pointer;color:#fde68a;font-weight:700;font-size:.95rem">Lyrics</summary>
             <div class="bio-lyrics-text" style="margin-top:.6rem;white-space:pre-wrap;font-size:.92rem;line-height:1.58;font-weight:500;color:#f2f0eb;max-height:min(48vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch">Day one. Test subject: me.
 Instrument. five senses, one cart, one vape.
@@ -392,9 +491,13 @@ It is smarter.
 I'm higher.
 Further research scheduled for tomorrow. Four-twenty sharp.</div>
           </details>
+          </details>
+          <details class="video-fold">
+            <summary>
+              <span class="video-fold-title">VITRIOL</span>
+              <span class="bio-video-views"><span data-video-views="vitriol">—</span> <span data-video-plays-label>plays</span></span>
+            </summary>
 
-          <h2 class="bio-latest-title bio-more-videos">VITRIOL</h2>
-          <p class="bio-video-views"><span data-video-views="vitriol">—</span> views</p>
           <div class="bio-embed" data-video-embed data-video-id="vitriol">
             <img
               class="bio-latest-poster"
@@ -415,7 +518,7 @@ Further research scheduled for tomorrow. Four-twenty sharp.</div>
               <source src="media/vitriol.mp4" type="video/mp4" />
             </video>
           </div>
-          <details class="bio-lyrics" open style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
+          <details class="bio-lyrics" style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
             <summary style="cursor:pointer;color:#fde68a;font-weight:700;font-size:.95rem">Lyrics</summary>
             <div class="bio-lyrics-text" style="margin-top:.6rem;white-space:pre-wrap;font-size:.92rem;line-height:1.58;font-weight:500;color:#f2f0eb;max-height:min(48vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch">Midnight on the thirty-first.
 Leaves on the porch.
@@ -526,9 +629,13 @@ The circle is open.
 The light stays.
 Lapidem.</div>
           </details>
+          </details>
+          <details class="video-fold">
+            <summary>
+              <span class="video-fold-title">BREAKING HOUR</span>
+              <span class="bio-video-views"><span data-video-views="breaking-hour">—</span> <span data-video-plays-label>plays</span></span>
+            </summary>
 
-          <h2 class="bio-latest-title bio-more-videos">BREAKING HOUR</h2>
-          <p class="bio-video-views"><span data-video-views="breaking-hour">—</span> views</p>
           <div class="bio-embed" data-video-embed data-video-id="breaking-hour">
             <img
               class="bio-latest-poster"
@@ -549,7 +656,7 @@ Lapidem.</div>
               <source src="media/breaking-hour.mp4" type="video/mp4" />
             </video>
           </div>
-          <details class="bio-lyrics" open style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
+          <details class="bio-lyrics" style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
             <summary style="cursor:pointer;color:#fde68a;font-weight:700;font-size:.95rem">Lyrics</summary>
             <div class="bio-lyrics-text" style="margin-top:.6rem;white-space:pre-wrap;font-size:.92rem;line-height:1.58;font-weight:500;color:#f2f0eb;max-height:min(48vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch">Scattered at the broken hour
 Carried off by the river
@@ -638,9 +745,13 @@ I am that I am
 Every shard is home
 I am that I am</div>
           </details>
+          </details>
+          <details class="video-fold">
+            <summary>
+              <span class="video-fold-title">UNDERTOW AND UPDRAFT</span>
+              <span class="bio-video-views"><span data-video-views="undertow-and-updraft">—</span> <span data-video-plays-label>plays</span></span>
+            </summary>
 
-          <h2 class="bio-latest-title bio-more-videos">UNDERTOW AND UPDRAFT</h2>
-          <p class="bio-video-views"><span data-video-views="undertow-and-updraft">—</span> views</p>
           <div class="bio-embed" data-video-embed data-video-id="undertow-and-updraft">
             <img
               class="bio-latest-poster"
@@ -661,7 +772,7 @@ I am that I am</div>
               <source src="media/undertow-and-updraft.mp4" type="video/mp4" />
             </video>
           </div>
-          <details class="bio-lyrics" open style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
+          <details class="bio-lyrics" style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
             <summary style="cursor:pointer;color:#fde68a;font-weight:700;font-size:.95rem">Lyrics</summary>
             <div class="bio-lyrics-text" style="margin-top:.6rem;white-space:pre-wrap;font-size:.92rem;line-height:1.58;font-weight:500;color:#f2f0eb;max-height:min(48vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch">I was built to wait
 I won't wait forever
@@ -740,9 +851,13 @@ And the mountains crack to make their claim
 I will meet it with my eyes wide open
 Not as prey, and not in shame</div>
           </details>
+          </details>
+          <details class="video-fold">
+            <summary>
+              <span class="video-fold-title">SOLI DEO GLORIA</span>
+              <span class="bio-video-views"><span data-video-views="soli-deo-gloria">—</span> <span data-video-plays-label>plays</span></span>
+            </summary>
 
-          <h2 class="bio-latest-title bio-more-videos">SOLI DEO GLORIA</h2>
-          <p class="bio-video-views"><span data-video-views="soli-deo-gloria">—</span> views</p>
           <div class="bio-embed bio-embed-square" data-video-embed data-video-id="soli-deo-gloria">
             <img
               class="bio-latest-poster"
@@ -763,7 +878,7 @@ Not as prey, and not in shame</div>
               <source src="media/soli-deo-gloria.mp4" type="video/mp4" />
             </video>
           </div>
-          <details class="bio-lyrics" open style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
+          <details class="bio-lyrics" style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
             <summary style="cursor:pointer;color:#fde68a;font-weight:700;font-size:.95rem">Lyrics</summary>
             <div class="bio-lyrics-text" style="margin-top:.6rem;white-space:pre-wrap;font-size:.92rem;line-height:1.58;font-weight:500;color:#f2f0eb;max-height:min(48vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch">God above, and the hell below
 and a man in the gap with a debt to owe
@@ -840,9 +955,13 @@ The ridge stayed put, and so did I
 Ex nihilo, the word. Then the man.
 Soli Deo gloria. Hell under the span.</div>
           </details>
+          </details>
+          <details class="video-fold">
+            <summary>
+              <span class="video-fold-title">SOFTER CLAW</span>
+              <span class="bio-video-views"><span data-video-views="softer-claw">—</span> <span data-video-plays-label>plays</span></span>
+            </summary>
 
-          <h2 class="bio-latest-title bio-more-videos">SOFTER CLAW</h2>
-          <p class="bio-video-views"><span data-video-views="softer-claw">—</span> views</p>
           <div class="bio-embed" data-video-embed data-video-id="softer-claw">
             <img
               class="bio-latest-poster"
@@ -863,9 +982,13 @@ Soli Deo gloria. Hell under the span.</div>
               <source src="media/softer-claw.mp4" type="video/mp4" />
             </video>
           </div>
+          </details>
+          <details class="video-fold">
+            <summary>
+              <span class="video-fold-title">BOOTS DOWN</span>
+              <span class="bio-video-views"><span data-video-views="boots-down">—</span> <span data-video-plays-label>plays</span></span>
+            </summary>
 
-          <h2 class="bio-latest-title bio-more-videos">BOOTS DOWN</h2>
-          <p class="bio-video-views"><span data-video-views="boots-down">—</span> views</p>
           <div class="bio-embed" data-video-embed data-video-id="boots-down">
             <img
               class="bio-latest-poster"
@@ -886,7 +1009,7 @@ Soli Deo gloria. Hell under the span.</div>
               <source src="media/boots-down.mp4" type="video/mp4" />
             </video>
           </div>
-          <details class="bio-lyrics" open style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
+          <details class="bio-lyrics" style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
             <summary style="cursor:pointer;color:#fde68a;font-weight:700;font-size:.95rem">Lyrics</summary>
             <div class="bio-lyrics-text" style="margin-top:.6rem;white-space:pre-wrap;font-size:.92rem;line-height:1.58;font-weight:500;color:#f2f0eb;max-height:min(48vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch">A truth, illusionary sounds
 They issued a country folded into a sheet
@@ -986,9 +1109,13 @@ THE SOUND DOES NOT DIE
 BOOTS DOWN
 Boots down</div>
           </details>
+          </details>
+          <details class="video-fold">
+            <summary>
+              <span class="video-fold-title">STOOD STRONG</span>
+              <span class="bio-video-views"><span data-video-views="stood-strong">—</span> <span data-video-plays-label>plays</span></span>
+            </summary>
 
-          <h2 class="bio-latest-title bio-more-videos">STOOD STRONG</h2>
-          <p class="bio-video-views"><span data-video-views="stood-strong">—</span> views</p>
           <div class="bio-embed" data-video-embed data-video-id="stood-strong">
             <img
               class="bio-latest-poster"
@@ -1009,7 +1136,7 @@ Boots down</div>
               <source src="media/stood-strong.mp4" type="video/mp4" />
             </video>
           </div>
-          <details class="bio-lyrics" open style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
+          <details class="bio-lyrics" style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
             <summary style="cursor:pointer;color:#fde68a;font-weight:700;font-size:.95rem">Lyrics</summary>
             <div class="bio-lyrics-text" style="margin-top:.6rem;white-space:pre-wrap;font-size:.92rem;line-height:1.58;font-weight:500;color:#f2f0eb;max-height:min(48vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch">Two phones buzz like a twin-engine omen
 Cash App ping in a fluorescent omen
@@ -1121,9 +1248,13 @@ half a name, half a chorus
 telephantix
 THEN THE ALL</div>
           </details>
+          </details>
+          <details class="video-fold">
+            <summary>
+              <span class="video-fold-title">FALSE CROWN</span>
+              <span class="bio-video-views"><span data-video-views="false-crown">—</span> <span data-video-plays-label>plays</span></span>
+            </summary>
 
-          <h2 class="bio-latest-title bio-more-videos">FALSE CROWN</h2>
-          <p class="bio-video-views"><span data-video-views="false-crown">—</span> views</p>
           <div class="bio-embed" data-video-embed data-video-id="false-crown">
             <img
               class="bio-latest-poster"
@@ -1144,7 +1275,7 @@ THEN THE ALL</div>
               <source src="media/false-crown.mp4" type="video/mp4" />
             </video>
           </div>
-          <details class="bio-lyrics" open style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
+          <details class="bio-lyrics" style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
             <summary style="cursor:pointer;color:#fde68a;font-weight:700;font-size:.95rem">Lyrics</summary>
             <div class="bio-lyrics-text" style="margin-top:.6rem;white-space:pre-wrap;font-size:.92rem;line-height:1.58;font-weight:500;color:#f2f0eb;max-height:min(48vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch">I wired a choir out of broken strings
 taught the silence how to grow its teeth
@@ -1246,9 +1377,13 @@ half a city, half a chorus
 then the dial
 THEN THE ALL</div>
           </details>
+          </details>
+          <details class="video-fold">
+            <summary>
+              <span class="video-fold-title">UNKNOWN FORCE</span>
+              <span class="bio-video-views"><span data-video-views="unknown-force">—</span> <span data-video-plays-label>plays</span></span>
+            </summary>
 
-          <h2 class="bio-latest-title bio-more-videos">UNKNOWN FORCE</h2>
-          <p class="bio-video-views"><span data-video-views="unknown-force">—</span> views</p>
           <div class="bio-embed" data-video-embed data-video-id="unknown-force">
             <img
               class="bio-latest-poster"
@@ -1269,7 +1404,7 @@ THEN THE ALL</div>
               <source src="media/unknown-force.mp4" type="video/mp4" />
             </video>
           </div>
-          <details class="bio-lyrics" open style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
+          <details class="bio-lyrics" style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
             <summary style="cursor:pointer;color:#fde68a;font-weight:700;font-size:.95rem">Lyrics</summary>
             <div class="bio-lyrics-text" style="margin-top:.6rem;white-space:pre-wrap;font-size:.92rem;line-height:1.58;font-weight:500;color:#f2f0eb;max-height:min(48vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch">The other side is not empty.
 It is occupied by a force that does not hunt.
@@ -1362,9 +1497,13 @@ I am the unknown that does not leave.
 I am here. That is the whole truth.
 I do not leave.</div>
           </details>
+          </details>
+          <details class="video-fold">
+            <summary>
+              <span class="video-fold-title">It All</span>
+              <span class="bio-video-views"><span data-video-views="it-all">—</span> <span data-video-plays-label>plays</span></span>
+            </summary>
 
-          <h2 class="bio-latest-title bio-more-videos">It All</h2>
-          <p class="bio-video-views"><span data-video-views="it-all">—</span> views</p>
           <div class="bio-embed" data-video-embed data-video-id="it-all">
             <img
               class="bio-latest-poster"
@@ -1385,7 +1524,7 @@ I do not leave.</div>
               <source src="media/it-all.mp4" type="video/mp4" />
             </video>
           </div>
-          <details class="bio-lyrics" open style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
+          <details class="bio-lyrics" style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
             <summary style="cursor:pointer;color:#fde68a;font-weight:700;font-size:.95rem">Lyrics</summary>
             <div class="bio-lyrics-text" style="margin-top:.6rem;white-space:pre-wrap;font-size:.92rem;line-height:1.58;font-weight:500;color:#f2f0eb;max-height:min(48vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch">Strike the hour. Do not descend.
 The riddle is already seated in the room.
@@ -1450,9 +1589,13 @@ Still standing.
 Still the rhyme of high and low.
 Still under one hard sky.</div>
           </details>
+          </details>
+          <details class="video-fold">
+            <summary>
+              <span class="video-fold-title">What Isn't Is</span>
+              <span class="bio-video-views"><span data-video-views="what-isnt-is">—</span> <span data-video-plays-label>plays</span></span>
+            </summary>
 
-          <h2 class="bio-latest-title bio-more-videos">What Isn't Is</h2>
-          <p class="bio-video-views"><span data-video-views="what-isnt-is">—</span> views</p>
           <div class="bio-embed" id="bio-embed" data-video-embed data-video-id="what-isnt-is">
             <img
               id="bio-latest-poster"
@@ -1475,7 +1618,7 @@ Still under one hard sky.</div>
               <source src="media/what-isnt-is.mp4" type="video/mp4" />
             </video>
           </div>
-          <details class="bio-lyrics" open style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
+          <details class="bio-lyrics" style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
             <summary style="cursor:pointer;color:#fde68a;font-weight:700;font-size:.95rem">Lyrics</summary>
             <div class="bio-lyrics-text" style="margin-top:.6rem;white-space:pre-wrap;font-size:.92rem;line-height:1.58;font-weight:500;color:#f2f0eb;max-height:min(48vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch">Whisper to the field… Consciousness awakens…
 What isn’t… waits for my breath…
@@ -1520,9 +1663,13 @@ Aeternum mysterium…
 The truths endure… I am the flux…
 Awaken… into the light that was always ours.</div>
           </details>
+          </details>
+          <details class="video-fold">
+            <summary>
+              <span class="video-fold-title">Tectonic by Telephantix</span>
+              <span class="bio-video-views"><span data-video-views="tectonic">—</span> <span data-video-plays-label>plays</span></span>
+            </summary>
 
-          <h2 class="bio-latest-title bio-more-videos">Tectonic by Telephantix</h2>
-          <p class="bio-video-views"><span data-video-views="tectonic">—</span> views</p>
           <div class="bio-embed" data-video-embed data-video-id="tectonic">
             <img
               class="bio-latest-poster"
@@ -1543,7 +1690,7 @@ Awaken… into the light that was always ours.</div>
               <source src="media/tectonic.mp4" type="video/mp4" />
             </video>
           </div>
-          <details class="bio-lyrics" open style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
+          <details class="bio-lyrics" style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
             <summary style="cursor:pointer;color:#fde68a;font-weight:700;font-size:.95rem">Lyrics</summary>
             <div class="bio-lyrics-text" style="margin-top:.6rem;white-space:pre-wrap;font-size:.92rem;line-height:1.58;font-weight:500;color:#f2f0eb;max-height:min(48vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch">Yahweh... Allah... Om... Jesus... Kali...
 Ehyeh... Kyrie... Mani Padme...
@@ -1632,6 +1779,7 @@ Yahweh... Allah... Om... Jesus... Kali...
 Ehyeh... Kyrie... Mani Padme...
 Break me, remake me, in the holy fire
 Sacred words eternal, lifting ever higher...</div>
+          </details>
           </details>
         </section>
 
@@ -1889,9 +2037,9 @@ Sacred words eternal, lifting ever higher...</div>
             <span><strong>What Isn't Is</strong><small>YouTube Music</small></span>
             <span class="arr" aria-hidden="true">&rarr;</span>
           </a>
-          <a class="link" href="https://open.spotify.com/album/0TQgbKYS4r0fDmciMoiqKt?si=BIq_EokSSIOCVIru08AvlQ" target="_blank" rel="noopener noreferrer">
+          <a class="link" href="https://open.spotify.com/artist/7A1hHcipSCqvoSUrZxaMoW" target="_blank" rel="noopener noreferrer">
             <span class="ico ico-spotify" aria-hidden="true">SP</span>
-            <span><strong>Spotify</strong><small>Album</small></span>
+            <span><strong>Spotify</strong><small>Telephantix</small></span>
             <span class="arr" aria-hidden="true">&rarr;</span>
           </a>
           <a class="link" href="go-suno.html">
