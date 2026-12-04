@@ -1,10 +1,25 @@
 /**
  * Google Analytics 4 for telephantim.com
  * Measurement ID: window.TELEPHANTIM_GA_ID (set in api-config.js)
+ * localhost / 127.0.0.1 / ::1 never send hits.
+ * Virtual page_view is only sent on later world changes, not the first load
+ * (gtag config already sends one page_view).
  */
 (function () {
+  function isLocalHost() {
+    try {
+      var h = (location.hostname || "").toLowerCase();
+      return h === "localhost" || h === "127.0.0.1" || h === "[::1]" || h === "::1" || location.protocol === "file:";
+    } catch (_) {
+      return false;
+    }
+  }
+
   var id = window.TELEPHANTIM_GA_ID;
   if (!id || typeof id !== "string" || id.indexOf("G-") !== 0) {
+    return;
+  }
+  if (isLocalHost()) {
     return;
   }
 
@@ -25,6 +40,8 @@
   s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
   document.head.appendChild(s);
 
+  var firstSceneTracked = false;
+
   function trackScene(scene) {
     if (!scene || typeof gtag !== "function") return;
     gtag("event", "world_view", {
@@ -32,7 +49,11 @@
       event_label: scene,
       world: scene,
     });
-    // Virtual page path so GA shows which world was viewed
+    // First scene is covered by the automatic page_view from gtag config.
+    if (!firstSceneTracked) {
+      firstSceneTracked = true;
+      return;
+    }
     gtag("event", "page_view", {
       page_path: "/" + (scene === "telephantim" ? "" : "#" + scene),
       page_title: "Telephantim · " + scene,
@@ -44,7 +65,6 @@
     if (scene) trackScene(scene);
   });
 
-  // Sheet open / music open (optional engagement signals)
   document.addEventListener(
     "click",
     function (e) {

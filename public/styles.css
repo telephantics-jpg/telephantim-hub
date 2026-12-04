@@ -255,7 +255,7 @@ body.scene-bio .float-actions {
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  background: #05060a;
+  background: #162038;
 }
 .bio-video,
 .bio-image {
@@ -263,15 +263,15 @@ body.scene-bio .float-actions {
   inset: 0;
   width: 100%;
   height: 100%;
-  /* 16:9 caduceus on black — show the whole emblem, letterbox on tall screens */
-  object-fit: contain;
+  /* Portrait 9:16 loop: cover the viewport, keep the tunnel centered. No letterbox, no stretch. */
+  object-fit: cover;
   object-position: center center;
 }
 .bio-image {
-  background-size: contain;
+  background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
-  background-color: #05060a;
+  background-color: #162038;
 }
 @media (min-aspect-ratio: 1/1) {
   .bio-video,
@@ -299,8 +299,8 @@ body.scene-bio .float-actions {
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(180deg, rgba(5, 7, 12, 0.55) 0%, rgba(5, 7, 12, 0.35) 35%, rgba(5, 7, 12, 0.75) 100%),
-    radial-gradient(ellipse at 50% 40%, transparent 20%, rgba(0, 0, 0, 0.45) 100%);
+    linear-gradient(180deg, rgba(20, 38, 77, 0.62) 0%, rgba(28, 44, 78, 0.42) 38%, rgba(20, 38, 77, 0.70) 100%),
+    radial-gradient(ellipse at 50% 40%, transparent 18%, rgba(22, 32, 56, 0.48) 100%);
   pointer-events: none;
 }
 .bio-scroll {
@@ -3317,3 +3317,77 @@ body[data-scene="arcane"] .music-chrome #btn-music:not(.is-placed) {
 body.arcane-story .arcane-actions { opacity: 0; visibility: hidden; }
 body.arcane-story .arcane-actions .arcane-chip { pointer-events: none; }
 body.arcane-story .arcane-actions { transition: none; }   /* vanish instantly when a story scene starts */
+
+
+/* Atlas portrait loop — keep original 9:16, don't dominate desktop */
+.video-fold.is-portrait .bio-embed,
+.bio-embed.is-portrait {
+  width: min(100%, 360px);
+  max-width: 360px;
+  max-height: min(640px, 70vh);
+  margin: 0.15rem auto 0.55rem;
+  aspect-ratio: 9 / 16;
+  background: #162038;
+}
+.video-fold.is-portrait .bio-latest-poster,
+.bio-embed.is-portrait .bio-latest-poster,
+.video-fold.is-portrait .bio-latest-video,
+.bio-embed.is-portrait .bio-latest-video {
+  object-fit: contain;
+  background: #162038;
+}
+.video-fold.is-portrait .bio-latest-poster,
+.bio-embed.is-portrait .bio-latest-poster {
+  width: 100%;
+  height: auto;
+  max-height: min(640px, 70vh);
+  aspect-ratio: 9 / 16;
+}
+@media (max-width: 480px) {
+  .video-fold.is-portrait .bio-embed,
+  .bio-embed.is-portrait {
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+  }
+  .video-fold.is-portrait .bio-latest-poster,
+  .bio-embed.is-portrait .bio-latest-poster {
+    max-height: none;
+  }
+}
+
+
+/* v192-play-views: unique visitors + per-song plays/views */
+.guest-views, .site-counts {
+  margin: 1.25rem 0 0;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: #e8c07a;
+  opacity: 0.9;
+  text-align: center;
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  border-radius: 999px;
+  background: rgba(22, 32, 56, 0.78);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.15rem 0.15rem;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.guest-views[hidden], .site-counts[hidden] { display: none !important; }
+.site-count { white-space: nowrap; }
+.site-count-sep { opacity: 0.65; color: #c8c6be; }
+.bio-video-views {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.15rem;
+}
+.bio-stat-sep { opacity: 0.65; margin: 0 0.15rem; color: #c8c6be; }
+.video-fold > summary .bio-video-views { max-width: 58%; justify-content: flex-end; text-align: right; }
+@media (max-width: 480px) {
+  .video-fold > summary .bio-video-views { max-width: 70%; font-size: 0.75rem; }
+}
