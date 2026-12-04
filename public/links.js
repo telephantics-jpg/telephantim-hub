@@ -108,6 +108,13 @@ export const SOCIALS = [
     icon: "yt",
   },
   {
+    title: "Spotify",
+    subtitle: "Telephantix",
+    url: "https://open.spotify.com/artist/7A1hHcipSCqvoSUrZxaMoW",
+    icon: "spotify",
+  },
+
+  {
     title: "Instagram",
     subtitle: "@telephantix",
     url: "https://www.instagram.com/telephantix/",

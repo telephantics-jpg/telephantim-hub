@@ -43,7 +43,8 @@
   <link rel="image_src" href="https://telephantim.com/media/share/link-preview-relics.jpg" />
   <link rel="icon" href="https://telephantim.com/media/share/link-preview-relics.jpg" />
   <link rel="apple-touch-icon" href="https://telephantim.com/media/share/link-preview-relics.jpg" />
-  <link rel="stylesheet" href="styles.css?v=v186-publish" />
+  <link rel="stylesheet" href="styles.css?v=v192-play-views" />
+  <link rel="stylesheet" href="relics-vault.css?v=v192-play-views" />
   <!-- GA4 Measurement ID is set in api-config.js (TELEPHANTIM_GA_ID) -->
   <style id="guest-views-style">
     .guest-views {
@@ -126,10 +127,10 @@
         loop
         playsinline
         autoplay
-        preload="auto"
-        poster="media/bio-bg-caduceus-wide.jpg?v=v175-wide"
+        preload="metadata"
+        poster="media/atlas-portrait.jpg?v=v192-play-views"
       >
-        <source src="media/bio-bg-caduceus-wide.mp4?v=v175-wide" type="video/mp4" />
+        <source src="media/atlas-portrait.mp4?v=v192-play-views" type="video/mp4" />
       </video>
       <div id="bio-image" class="bio-image" hidden></div>
     </div>
@@ -157,10 +158,12 @@
 
         
         <div class="bio-connect" id="bio-connect">
-          <a class="bio-pay-hint help-pay-open" href="https://www.paypal.com/donate/?hosted_button_id=7Q29UNGPVFAT4" target="_blank" rel="noopener noreferrer">Pay</a>
+          <a class="bio-pay-hint help-pay-open" href="https://www.paypal.com/donate/?hosted_button_id=7Q29UNGPVFAT4" target="_blank" rel="noopener noreferrer">Help Support</a>
           <p class="bio-links-label bio-socials-label">Socials</p>
           <div class="bio-socials-row" id="bio-socials" aria-label="Social links">
             <a class="bio-social-chip ico-yt" href="https://www.youtube.com/@Telephanti" target="_blank" rel="noopener noreferrer" title="YouTube @Telephanti">YT</a>
+            <a class="bio-social-chip ico-spotify" href="https://open.spotify.com/artist/7A1hHcipSCqvoSUrZxaMoW" target="_blank" rel="noopener noreferrer" title="Spotify — Telephantix" aria-label="Spotify — Telephantix"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+
             <a class="bio-social-chip ico-ig" href="https://www.instagram.com/telephantix/" target="_blank" rel="noopener noreferrer" title="Instagram">IG</a>
             <a class="bio-social-chip ico-fb" href="https://www.facebook.com/telephantics" target="_blank" rel="noopener noreferrer" title="Facebook">f</a>
             <a class="bio-social-chip ico-snap" href="https://www.snapchat.com/add/telephantix" target="_blank" rel="noopener noreferrer" title="Snapchat">Sc</a>
@@ -169,10 +172,7 @@
             <a class="bio-social-chip ico-truth" href="https://truthsocial.com/@Telephantics" target="_blank" rel="noopener noreferrer" title="Truth Social">T</a>
           </div>
           <a class="bio-spotify-link" href="https://open.spotify.com/artist/7A1hHcipSCqvoSUrZxaMoW" target="_blank" rel="noopener noreferrer" title="Telephantix on Spotify">Spotify · Telephantix</a>
-          <div class="bio-spotify-embed">
-            <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/artist/7A1hHcipSCqvoSUrZxaMoW?utm_source=generator&si=0a2f48eb5f5f4434" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-          </div>
-        </div>
+</div>
 
 <!-- newest-video spotlight (local preview) -->
         <style id="newest-video-style">
@@ -214,7 +214,7 @@
           <span class="nv-tag">Newest Video</span>
           <h2 class="nv-title">Into the Wind</h2>
           <p class="nv-line">Every wind against me is the wind that holds me high</p>
-          <p class="bio-video-views"><span data-video-views="into-the-wind">—</span> <span data-video-plays-label>plays</span></p>
+          <p class="bio-video-views"><span data-video-plays="into-the-wind">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="into-the-wind">—</span> <span data-video-views-label>views</span></p>
           <div class="bio-embed" data-video-embed data-video-id="into-the-wind">
             <img
               class="bio-latest-poster"
@@ -316,10 +316,37 @@ Every wind against me lifts me high</div>
 
         <section class="bio-latest" id="bio-latest" aria-label="Videos">
           <p class="bio-links-label">More videos</p>
-          <details class="video-fold">
+                    <details class="video-fold is-portrait">
+            <summary>
+              <span class="video-fold-title">Atlas</span>
+              <span class="bio-video-views"><span data-video-plays="atlas">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="atlas">—</span> <span data-video-views-label>views</span></span>
+            </summary>
+            <div class="bio-embed is-portrait" data-video-embed data-video-id="atlas">
+            <img
+              class="bio-latest-poster"
+              src="media/atlas-portrait.jpg?v=v192-play-views"
+              alt="Atlas"
+              width="720"
+              height="1280"
+            />
+            <button type="button" class="bio-latest-play" aria-label="Play Atlas">▶</button>
+            <video
+              class="bio-latest-video"
+              controls
+              playsinline
+              preload="none"
+              poster="media/atlas-portrait.jpg?v=v192-play-views"
+              title="Atlas"
+            >
+              <source src="media/atlas-portrait.mp4" type="video/mp4" />
+              <source src="media/atlas-portrait.webm" type="video/webm" />
+            </video>
+          </div>
+          </details>
+<details class="video-fold">
             <summary>
               <span class="video-fold-title">Nobility's Plight</span>
-              <span class="bio-video-views"><span data-video-views="nobilitys-plight">—</span> <span data-video-plays-label>plays</span></span>
+              <span class="bio-video-views"><span data-video-plays="nobilitys-plight">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="nobilitys-plight">—</span> <span data-video-views-label>views</span></span>
             </summary>
 
           <div class="bio-embed" data-video-embed data-video-id="nobilitys-plight">
@@ -333,7 +360,7 @@ Every wind against me lifts me high</div>
           <details class="video-fold">
             <summary>
               <span class="video-fold-title">CARNAGE</span>
-              <span class="bio-video-views"><span data-video-views="carnage">—</span> <span data-video-plays-label>plays</span></span>
+              <span class="bio-video-views"><span data-video-plays="carnage">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="carnage">—</span> <span data-video-views-label>views</span></span>
             </summary>
 <p class="bio-latest-desc">Carnage, by Telephantix, is an epic cosmic power-metal track where male and female vocals trade long, rolling lines. The Rider crosses a desert on his bike to meet his counterpart on a summit. The ending loops back to the opening desert, closing the circle of the ride.</p>
           <div class="bio-embed" data-video-embed data-video-id="carnage">
@@ -360,7 +387,7 @@ Every wind against me lifts me high</div>
           <details class="video-fold">
             <summary>
               <span class="video-fold-title">SUPER HIGH INTELLIGENCE</span>
-              <span class="bio-video-views"><span data-video-views="super-high-intelligence">—</span> <span data-video-plays-label>plays</span></span>
+              <span class="bio-video-views"><span data-video-plays="super-high-intelligence">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="super-high-intelligence">—</span> <span data-video-views-label>views</span></span>
             </summary>
 
           <div class="bio-embed" data-video-embed data-video-id="super-high-intelligence">
@@ -478,7 +505,7 @@ Further research scheduled for tomorrow. Four-twenty sharp.</div>
           <details class="video-fold">
             <summary>
               <span class="video-fold-title">VITRIOL</span>
-              <span class="bio-video-views"><span data-video-views="vitriol">—</span> <span data-video-plays-label>plays</span></span>
+              <span class="bio-video-views"><span data-video-plays="vitriol">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="vitriol">—</span> <span data-video-views-label>views</span></span>
             </summary>
 
           <div class="bio-embed" data-video-embed data-video-id="vitriol">
@@ -616,7 +643,7 @@ Lapidem.</div>
           <details class="video-fold">
             <summary>
               <span class="video-fold-title">BREAKING HOUR</span>
-              <span class="bio-video-views"><span data-video-views="breaking-hour">—</span> <span data-video-plays-label>plays</span></span>
+              <span class="bio-video-views"><span data-video-plays="breaking-hour">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="breaking-hour">—</span> <span data-video-views-label>views</span></span>
             </summary>
 
           <div class="bio-embed" data-video-embed data-video-id="breaking-hour">
@@ -732,7 +759,7 @@ I am that I am</div>
           <details class="video-fold">
             <summary>
               <span class="video-fold-title">UNDERTOW AND UPDRAFT</span>
-              <span class="bio-video-views"><span data-video-views="undertow-and-updraft">—</span> <span data-video-plays-label>plays</span></span>
+              <span class="bio-video-views"><span data-video-plays="undertow-and-updraft">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="undertow-and-updraft">—</span> <span data-video-views-label>views</span></span>
             </summary>
 
           <div class="bio-embed" data-video-embed data-video-id="undertow-and-updraft">
@@ -838,7 +865,7 @@ Not as prey, and not in shame</div>
           <details class="video-fold">
             <summary>
               <span class="video-fold-title">SOLI DEO GLORIA</span>
-              <span class="bio-video-views"><span data-video-views="soli-deo-gloria">—</span> <span data-video-plays-label>plays</span></span>
+              <span class="bio-video-views"><span data-video-plays="soli-deo-gloria">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="soli-deo-gloria">—</span> <span data-video-views-label>views</span></span>
             </summary>
 
           <div class="bio-embed bio-embed-square" data-video-embed data-video-id="soli-deo-gloria">
@@ -942,7 +969,7 @@ Soli Deo gloria. Hell under the span.</div>
           <details class="video-fold">
             <summary>
               <span class="video-fold-title">SOFTER CLAW</span>
-              <span class="bio-video-views"><span data-video-views="softer-claw">—</span> <span data-video-plays-label>plays</span></span>
+              <span class="bio-video-views"><span data-video-plays="softer-claw">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="softer-claw">—</span> <span data-video-views-label>views</span></span>
             </summary>
 
           <div class="bio-embed" data-video-embed data-video-id="softer-claw">
@@ -969,7 +996,7 @@ Soli Deo gloria. Hell under the span.</div>
           <details class="video-fold">
             <summary>
               <span class="video-fold-title">BOOTS DOWN</span>
-              <span class="bio-video-views"><span data-video-views="boots-down">—</span> <span data-video-plays-label>plays</span></span>
+              <span class="bio-video-views"><span data-video-plays="boots-down">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="boots-down">—</span> <span data-video-views-label>views</span></span>
             </summary>
 
           <div class="bio-embed" data-video-embed data-video-id="boots-down">
@@ -1096,7 +1123,7 @@ Boots down</div>
           <details class="video-fold">
             <summary>
               <span class="video-fold-title">STOOD STRONG</span>
-              <span class="bio-video-views"><span data-video-views="stood-strong">—</span> <span data-video-plays-label>plays</span></span>
+              <span class="bio-video-views"><span data-video-plays="stood-strong">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="stood-strong">—</span> <span data-video-views-label>views</span></span>
             </summary>
 
           <div class="bio-embed" data-video-embed data-video-id="stood-strong">
@@ -1235,7 +1262,7 @@ THEN THE ALL</div>
           <details class="video-fold">
             <summary>
               <span class="video-fold-title">FALSE CROWN</span>
-              <span class="bio-video-views"><span data-video-views="false-crown">—</span> <span data-video-plays-label>plays</span></span>
+              <span class="bio-video-views"><span data-video-plays="false-crown">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="false-crown">—</span> <span data-video-views-label>views</span></span>
             </summary>
 
           <div class="bio-embed" data-video-embed data-video-id="false-crown">
@@ -1364,7 +1391,7 @@ THEN THE ALL</div>
           <details class="video-fold">
             <summary>
               <span class="video-fold-title">UNKNOWN FORCE</span>
-              <span class="bio-video-views"><span data-video-views="unknown-force">—</span> <span data-video-plays-label>plays</span></span>
+              <span class="bio-video-views"><span data-video-plays="unknown-force">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="unknown-force">—</span> <span data-video-views-label>views</span></span>
             </summary>
 
           <div class="bio-embed" data-video-embed data-video-id="unknown-force">
@@ -1484,7 +1511,7 @@ I do not leave.</div>
           <details class="video-fold">
             <summary>
               <span class="video-fold-title">It All</span>
-              <span class="bio-video-views"><span data-video-views="it-all">—</span> <span data-video-plays-label>plays</span></span>
+              <span class="bio-video-views"><span data-video-plays="it-all">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="it-all">—</span> <span data-video-views-label>views</span></span>
             </summary>
 
           <div class="bio-embed" data-video-embed data-video-id="it-all">
@@ -1576,7 +1603,7 @@ Still under one hard sky.</div>
           <details class="video-fold">
             <summary>
               <span class="video-fold-title">What Isn't Is</span>
-              <span class="bio-video-views"><span data-video-views="what-isnt-is">—</span> <span data-video-plays-label>plays</span></span>
+              <span class="bio-video-views"><span data-video-plays="what-isnt-is">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="what-isnt-is">—</span> <span data-video-views-label>views</span></span>
             </summary>
 
           <div class="bio-embed" id="bio-embed" data-video-embed data-video-id="what-isnt-is">
@@ -1650,7 +1677,7 @@ Awaken… into the light that was always ours.</div>
           <details class="video-fold">
             <summary>
               <span class="video-fold-title">Tectonic by Telephantix</span>
-              <span class="bio-video-views"><span data-video-views="tectonic">—</span> <span data-video-plays-label>plays</span></span>
+              <span class="bio-video-views"><span data-video-plays="tectonic">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="tectonic">—</span> <span data-video-views-label>views</span></span>
             </summary>
 
           <div class="bio-embed" data-video-embed data-video-id="tectonic">
@@ -1779,7 +1806,7 @@ Sacred words eternal, lifting ever higher...</div>
 
         <div class="bio-links" id="bio-links" hidden></div>
 
-        <p id="guest-views" class="guest-views" hidden aria-live="polite">Guest views: <span data-guest-views>—</span></p>
+        <p id="guest-views" class="guest-views site-counts" hidden aria-live="polite"><span class="site-count">Unique visitors: <span data-unique-visitors>—</span></span></p>
       </div>
       <div class="bio-video-peek" aria-hidden="true"></div>
     </div>
@@ -2102,9 +2129,9 @@ Sacred words eternal, lifting ever higher...</div>
 
   <!-- Sets window.TELEPHANTIM_API + TELEPHANTIM_GA_ID -->
   <script src="api-config.js?v=87-live-telephantim"></script>
-  <script src="analytics.js?v=87-live-telephantim"></script>
-  <script src="visitors.js?v=v155-bio"></script>
-  <script src="guest-views.js?v=v1-guest"></script>
+  <script src="analytics.js?v=v192-play-views"></script>
+  <script src="visitors.js?v=v192-play-views"></script>
+  <script src="guest-views.js?v=v192-play-views"></script>
   <!-- Local Three.js (no CDN) so Relics still load offline -->
   <script type="importmap">
   {
@@ -2116,7 +2143,8 @@ Sacred words eternal, lifting ever higher...</div>
   </script>
   <script type="module" src="scenes.js?v=v180-fresh-no-unburied"></script>
   <script type="module" src="relics-cms.js?v=v124-cad-quotes"></script>
-  <script type="module" src="bio.js?v=v180-lock-audio"></script>
+  <script type="module" src="relics-vault.js?v=v192-play-views"></script>
+  <script type="module" src="bio.js?v=v192-play-views"></script>
   <script type="module" src="daily-wisdom.js?v=87-live-telephantim"></script>
   <script src="explore.js?v=1-local" defer></script>
   <script type="module" src="music.js?v=v181-skip"></script>

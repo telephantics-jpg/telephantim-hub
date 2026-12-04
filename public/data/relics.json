@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "hall": {
+    "title": "The Relic Hall",
+    "subtitle": "Four relics of Telephantix · The Arcane Verse. Drag to turn, scroll to zoom."
+  },
+  "rarities": {
+    "common":    { "label": "Common",    "rank": 1, "color": "#8fa0b6" },
+    "rare":      { "label": "Rare",      "rank": 2, "color": "#6f93b8" },
+    "epic":      { "label": "Epic",      "rank": 3, "color": "#c9a227" },
+    "legendary": { "label": "Legendary", "rank": 4, "color": "#e0701f" },
+    "mythic":    { "label": "Mythic",    "rank": 5, "color": "#a3262a" }
+  },
+  "relics": [
+    {
+      "id": "mjolnir",
+      "name": "Mjolnir",
+      "epithet": "The Hammer That Builds",
+      "type": "Weapon",
+      "rarity": "mythic",
+      "element": "Power",
+      "model": "mjolnir",
+      "onStage": true,
+      "isNew": false,
+      "stats": { "power": 9, "ward": 5, "insight": 4, "mending": 1 },
+      "lore": "The hammer builds. Every blow it lands leaves something standing that was not there before."
+    },
+    {
+      "id": "caduceus",
+      "name": "Caduceus",
+      "epithet": "The Staff That Heals",
+      "type": "Staff",
+      "rarity": "mythic",
+      "element": "Healing",
+      "model": "caduceus",
+      "onStage": true,
+      "isNew": false,
+      "stats": { "power": 2, "ward": 6, "insight": 7, "mending": 10 },
+      "lore": "Two snakes cross and keep crossing. Where the staff is planted, what was broken begins to balance."
+    },
+    {
+      "id": "veilwarden-armillary",
+      "name": "Veilwarden Armillary",
+      "epithet": "The Rings That Hold the Hour",
+      "type": "Artifact",
+      "rarity": "legendary",
+      "element": "Time",
+      "model": "armillary",
+      "onStage": false,
+      "isNew": true,
+      "stats": { "power": 4, "ward": 7, "insight": 10, "mending": 3 },
+      "lore": "Three rings turn out of step on purpose, so the Sundered Veil can never quite close. The ember at its heart is the one hour nobody spent."
+    },
+    {
+      "id": "aegis-ember-wing",
+      "name": "Aegis of the Ember Wing",
+      "epithet": "The Shield That Teaches the Blow",
+      "type": "Armor",
+      "rarity": "epic",
+      "element": "Ward",
+      "model": "aegis",
+      "onStage": false,
+      "isNew": true,
+      "stats": { "power": 3, "ward": 10, "insight": 5, "mending": 5 },
+      "lore": "Beaten from a fallen messenger's pinions around a coal that would not go out. It does not stop the blow; it shows the blow where to land."
+    }
+  ]
+}
