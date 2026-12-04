@@ -1,7 +1,7 @@
 /**
  * Bio page: fixed bg video/image + scrollable quote & links.
  */
-import { BIO } from "./bio-config.js?v=v192-play-views";
+import { BIO } from "./bio-config.js?v=v197-userplay";
 import { PROFILE, SOCIALS, ICONS } from "./links.js";
 import { hydrateSiteContent } from "./load-site.js";
 import {
@@ -240,6 +240,44 @@ function resumeMedia() {
   if (video && !video.hidden) video.play().catch(() => {});
 }
 
+
+function pauseFoldMedia(d) {
+  if (!d) return;
+  d.querySelectorAll("video.bio-latest-video, audio").forEach((v) => {
+    try {
+      if (!v.paused) v.pause();
+    } catch (_) {}
+    try {
+      if (typeof activeMovie !== "undefined" && activeMovie === v) {
+        movieUserPause = true;
+        if (typeof releaseMovieSession === "function") releaseMovieSession();
+        document.getElementById("movie-lock-audio")?.pause();
+      }
+    } catch (_) {}
+  });
+}
+
+function wireVideoFolds() {
+  document.querySelectorAll("details.video-fold").forEach((d) => {
+    if (d.__tpFoldWired) return;
+    d.__tpFoldWired = true;
+    const sum = d.querySelector("summary");
+    if (sum) {
+      const onToggleClick = (e) => {
+        if (e.target.closest("button, a, input, textarea, select, label")) return;
+        e.preventDefault();
+        e.stopPropagation();
+        d.open = !d.open;
+      };
+      sum.addEventListener("click", onToggleClick);
+    }
+    d.addEventListener("toggle", () => {
+      if (!d.open) pauseFoldMedia(d);
+    });
+  });
+}
+
+
 let activeMovie = null;
 let movieUserPause = false;
 let restoringMovie = false;
@@ -447,6 +485,8 @@ function bindAudibleVideo(latest, wrap) {
   });
   latest.__lockGate = gate;
   const start = () => {
+    const fold = wrap && wrap.closest ? wrap.closest("details.video-fold") : null;
+    if (fold && !fold.open) return;
     hideThumb();
     pauseLatestVideos(latest);
     pauseMedia();
@@ -473,6 +513,11 @@ function bindAudibleVideo(latest, wrap) {
   latest.addEventListener("timeupdate", maybeCountView);
   latest.addEventListener("play", () => {
     if (restoringMovie) return;
+    const fold = wrap && wrap.closest ? wrap.closest("details.video-fold") : null;
+    if (fold && !fold.open) {
+      try { latest.pause(); } catch (_) {}
+      return;
+    }
     hideThumb();
     pauseLatestVideos(latest);
     pauseMedia();
@@ -570,6 +615,7 @@ async function wire() {
   renderLinks();
   applyMedia();
   wireLatestVideo();
+  wireVideoFolds();
   window.addEventListener("telephantim-scene", onScene);
   // Landing on Arcane / Relics: keep the hidden Bio bg video paused
   if (document.body?.dataset?.scene !== "bio") {
