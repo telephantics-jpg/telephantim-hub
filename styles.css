@@ -3313,46 +3313,38 @@ body.arcane-story .arcane-actions { transition: none; }   /* vanish instantly wh
 /* pre_pay: support blurb + centered music videos */
 .support-blurb{max-width:560px;margin:0 auto 14px;padding:12px 16px;text-align:center;font-size:1.02em;line-height:1.55;color:#e8e4dc;background:rgba(10,14,24,.6);border-left:3px solid #c8662a;border-radius:8px}
 /* room to watch the bio background loop */
-#bio::after, .bio-page::after, section#bio::after { content:''; display:block; height:75vh; }
 
 
-/* Atlas portrait loop — keep original 9:16, don't dominate desktop */
+/* Atlas portrait loop — keep original 9:16. Poster is out of flow so it can't
+   pin the box at 360px wide while max-height shortens it. Width is capped by
+   70vh so the ratio stays 9:16 on short desktop viewports. */
 .video-fold.is-portrait .bio-embed,
 .bio-embed.is-portrait {
-  width: min(100%, 360px);
-  max-width: 360px;
-  max-height: min(640px, 70vh);
-  margin: 0.15rem auto 0.55rem;
+  width: min(360px, 100%, calc(70vh * 9 / 16));
+  max-width: 100%;
+  height: auto;
   aspect-ratio: 9 / 16;
+  margin: 0.15rem auto 0.55rem;
   background: #162038;
 }
 .video-fold.is-portrait .bio-latest-poster,
 .bio-embed.is-portrait .bio-latest-poster,
 .video-fold.is-portrait .bio-latest-video,
 .bio-embed.is-portrait .bio-latest-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   background: #162038;
-}
-.video-fold.is-portrait .bio-latest-poster,
-.bio-embed.is-portrait .bio-latest-poster {
-  width: 100%;
-  height: auto;
-  max-height: min(640px, 70vh);
-  aspect-ratio: 9 / 16;
 }
 @media (max-width: 480px) {
   .video-fold.is-portrait .bio-embed,
   .bio-embed.is-portrait {
-    width: 100%;
+    width: min(100%, calc(70vh * 9 / 16));
     max-width: 100%;
-    max-height: none;
-  }
-  .video-fold.is-portrait .bio-latest-poster,
-  .bio-embed.is-portrait .bio-latest-poster {
-    max-height: none;
   }
 }
-
 
 /* v192-play-views: unique visitors + per-song plays/views */
 .guest-views, .site-counts {
@@ -3387,4 +3379,31 @@ body.arcane-story .arcane-actions { transition: none; }   /* vanish instantly wh
 .video-fold > summary .bio-video-views { max-width: 58%; justify-content: flex-end; text-align: right; }
 @media (max-width: 480px) {
   .video-fold > summary .bio-video-views { max-width: 70%; font-size: 0.75rem; }
+}
+
+/* v197 Mute chip — navy/steel/gold, no black */
+#tp-mute-btn{
+  position:fixed;z-index:134;display:flex;align-items:center;justify-content:center;
+  min-height:36px;min-width:4.4rem;padding:.28rem .7rem;border-radius:999px;
+  font-weight:800;font-size:.72rem;letter-spacing:.04em;
+  border:2px solid rgba(142,155,176,.9);color:#e6ebf2;
+  background:linear-gradient(135deg,#162038 0%,#1b2a45 55%,#5f6c80 100%);
+  box-shadow:0 8px 20px rgba(22,32,56,.55);cursor:pointer;touch-action:none;
+  transition:box-shadow .2s,border-color .2s,color .2s,filter .2s;
+}
+#tp-mute-btn:hover,#tp-mute-btn:focus-visible{filter:brightness(1.08);border-color:#c9a227}
+#tp-mute-btn.on{border-color:rgba(201,162,39,.95);color:#f4d782;box-shadow:0 0 16px rgba(201,162,39,.4),0 8px 20px rgba(22,32,56,.55)}
+@media (max-width:640px){#tp-mute-btn{min-height:34px;padding:.24rem .62rem;font-size:.68rem}}
+
+/* Video folds stay clickable above leftover spacers. */
+.video-fold {
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+}
+.video-fold > summary {
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-user-select: none;
+  user-select: none;
 }
