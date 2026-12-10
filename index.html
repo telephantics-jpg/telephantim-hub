@@ -190,6 +190,17 @@
         </style>
 
         <style id="video-fold-style">
+          #newest-video .nv-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:6px}
+          #newest-video .nv-head{margin:0 0 4px}
+          #newest-video .nv-card{position:relative;padding:14px 10px 12px;border-radius:14px;border:1px solid rgba(201,162,39,.5);background:linear-gradient(165deg,rgba(14,24,48,.85),rgba(42,48,58,.8));box-shadow:0 0 20px rgba(201,162,39,.16),inset 0 0 0 1px rgba(140,26,38,.4);text-align:center;min-width:0}
+          #newest-video .nv-card-title{font-size:1.35em;margin:2px 0 2px}
+          #newest-video .nv-card .nv-line{font-size:.82rem;margin:0 0 8px}
+          #newest-video .nv-card .bio-embed.is-portrait{width:min(360px,100%,calc(70vh * 9 / 16));margin:0 auto}
+          #newest-video .nv-card .nv-tag{animation:nvEmber 3.2s ease-in-out infinite;box-shadow:0 0 0 rgba(224,122,40,0)}
+          #newest-video .nv-card .bio-lyrics{padding:.45rem .7rem}
+          @keyframes nvEmber{0%,100%{box-shadow:0 0 0 rgba(224,122,40,0)}50%{box-shadow:0 0 14px rgba(224,122,40,.65)}}
+          @media (prefers-reduced-motion:reduce){#newest-video .nv-card .nv-tag{animation:none}}
+
           .nv-wrap .bio-embed{margin:0 auto}
           .nv-wrap .bio-video-views{margin:0 0 10px;color:#d5dbe4;font-size:.85rem}
           .nv-wrap .bio-lyrics{margin:12px 0 0;text-align:left;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(18,30,58,.72);padding:0.6rem 1rem}
@@ -210,11 +221,224 @@
           }
         </style>
 
-        <section class="nv-wrap" id="newest-video" aria-label="Newest Video">
-          <span class="nv-tag">Newest Video</span>
-          <h2 class="nv-title">Into the Wind</h2>
-          <p class="nv-line">Every wind against me is the wind that holds me high</p>
-          <p class="bio-video-views"><span data-video-plays="into-the-wind">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="into-the-wind">—</span> <span data-video-views-label>views</span></p>
+        <section class="nv-wrap" id="newest-video" aria-label="Newest Videos">
+          <h2 class="nv-title nv-head">Newest Videos</h2>
+          <div class="nv-grid">
+          <article class="nv-card">
+            <span class="nv-tag">New</span>
+            <h3 class="nv-title nv-card-title">Green Leaves</h3>
+            <p class="nv-line">Breathe it in and let it go</p>
+            <p class="bio-video-views"><span data-video-plays="green-leaves">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="green-leaves">—</span> <span data-video-views-label>views</span></p>
+            <div class="bio-embed is-portrait" data-video-embed data-video-id="green-leaves">
+              <img class="bio-latest-poster" src="media/green-leaves.jpg?v=1" alt="Green Leaves by Telephantix" width="720" height="1280" />
+              <button type="button" class="bio-latest-play" aria-label="Play Green Leaves by Telephantix">▶</button>
+              <video class="bio-latest-video" controls playsinline webkit-playsinline preload="none" poster="media/green-leaves.jpg?v=1" title="Green Leaves by Telephantix">
+                <source src="media/green-leaves.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <p class="nv-meta">4:20 &middot; Telephantix</p>
+            <details class="bio-lyrics" style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
+            <summary style="cursor:pointer;color:#fde68a;font-weight:700;font-size:.95rem">Lyrics</summary>
+            <div class="bio-lyrics-text" style="margin-top:.6rem;white-space:pre-wrap;font-size:.92rem;line-height:1.58;font-weight:500;color:#f2f0eb;max-height:min(48vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch">Snow on the rooftops, lights on the pines,
+I'm home for the holidays, finally mine.
+Smoke in the chimney, smoke in the air,
+the year's almost over, but I'm still here.
+The room is warm and the night is young,
+the cold is outside and the warmth has begun.
+I carried the weight of the whole long year,
+now I'm sitting back with the ones I hold dear.
+I light one up and I let it all go,
+watching the smoke rise through the falling snow.
+
+So I breathe it in, breathe it in,
+let the season begin.
+Smoke in the air, snow on the ground,
+the world slows down and the snow falls slow.
+Breathe it in, breathe it in,
+let the season begin.
+
+Tis the season for the green leaves,
+green leaves, falling like the snow,
+green leaves, marijuana in the air,
+breathe it in and let it go.
+I was never gone.
+Reaching for the breaking dawn,
+feet on the ground and my head in the sky,
+I was never gone, I was learning to fly.
+
+Roll it up slow, light up the night,
+pass the vape around in the holiday light.
+The room is hazy, the music is low,
+the smoke is rising and the feeling grows.
+Smoke in the air and the snow outside,
+I'm high on the season, I'm high on the light.
+The weight of the year just melts away,
+I'm warm in the glow on a holiday night.
+No more worries, no more cold,
+the lights are glowing and the room is gold.
+Breathe it in, let it take hold,
+tis the season, and the night is gold.
+
+So I breathe it in, breathe it in,
+let the season begin.
+Smoke in the air, snow on the ground,
+the world slows down and the snow falls slow.
+Breathe it in, breathe it in,
+let the season begin.
+
+Tis the season for the green leaves,
+green leaves, falling like the snow,
+green leaves, marijuana in the air,
+breathe it in and let it go.
+I was never gone.
+Reaching for the breaking dawn,
+feet on the ground and my head in the sky,
+I was never gone, I was learning to fly.
+
+Holiday lights are shining through the snow,
+the old year whispers, let it go, let it go.
+I made it through the winter, I made it through the rain,
+I kept on pushing through the cold and the pain.
+The ground was frozen and the sky was grey,
+but I found my own way to the light of day.
+
+I'm still standing, I'm still here,
+with a vape in my hand and the ones I hold dear.
+I'll be damned if I let the cold win,
+I won't let the winter take me again.
+The year tried to break me, the cold tried to bend me,
+but I'm still standing, and nothing can end me.
+Let the winter come, let the cold complain,
+I'm the one who walks through the ice and the rain.
+You can cut the lights, you can kill the tree,
+but the smoke in the air is a part of me.
+
+Tis the season for the green leaves,
+green leaves, falling like the snow,
+green leaves, marijuana in the air,
+Through hell and back, I found my way.
+I was never gone.
+I carry on.
+Reaching for the breaking dawn,
+feet on the ground and my head in the sky,
+I was never gone, I was learning to fly.
+
+Tis the season, and I'm home tonight.
+Green leaves... marijuana in the air.
+Breathe it in, breathe it in,
+the season's here and I'm home tonight.
+I carry on.</div>
+            </details>
+          </article>
+          <article class="nv-card">
+            <span class="nv-tag">New</span>
+            <h3 class="nv-title nv-card-title">Rectify Continue</h3>
+            <p class="nv-line">I will continue, I will not cease</p>
+            <p class="bio-video-views"><span data-video-plays="rectify-continue">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="rectify-continue">—</span> <span data-video-views-label>views</span></p>
+            <div class="bio-embed is-portrait" data-video-embed data-video-id="rectify-continue">
+              <img class="bio-latest-poster" src="media/rectify-continue.jpg?v=1" alt="Rectify Continue by Telephantix" width="720" height="1280" />
+              <button type="button" class="bio-latest-play" aria-label="Play Rectify Continue by Telephantix">▶</button>
+              <video class="bio-latest-video" controls playsinline webkit-playsinline preload="none" poster="media/rectify-continue.jpg?v=1" title="Rectify Continue by Telephantix">
+                <source src="media/rectify-continue.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <p class="nv-meta">4:29 &middot; Telephantix</p>
+            <details class="bio-lyrics" style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
+            <summary style="cursor:pointer;color:#fde68a;font-weight:700;font-size:.95rem">Lyrics</summary>
+            <div class="bio-lyrics-text" style="margin-top:.6rem;white-space:pre-wrap;font-size:.92rem;line-height:1.58;font-weight:500;color:#f2f0eb;max-height:min(48vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch">I'm a cursed at the table in the blue hour's light,
+With a pen that keeps pausing between wrong and right.
+Every letter I started, I have started again,
+Trying to rectify ink with the truth in my hands.
+There's a stack of correspondence I never could send,
+Every draft is a doorway that refuses to end.
+I keep crossing out anger, I keep softening blame,
+Till the page holds a stranger who is signing my name.
+Should I continue, or cease?
+Should I send it, or keep the peace?
+Every sentence is a signal in the noise,
+Every silence is a second choice.
+And I know that a system can't prove its own ground,
+That a heart in recursion just circles around.
+If I edit forever, I will never be free,
+If I stop mid-measure, is the rest still me?
+Continuous or cease, rectify and Breathe,
+Write it honest, write it plain, let the correspondence breathe.
+I am more than the error, more than the decrease,
+More than entropy pulling every ordered thing to pieces.
+Continuous or cease, I will not beg for peace
+From a version of myself that I revised into deceit.
+If the truth is a letter, let it finally be received —
+I will continue, I will not cease.
+
+I'm a man who learned early to be steady and strong,
+To keep all of my weather where it couldn't do harm.
+But a dam is not healing, and a wall is not grace,
+And suppression has a pressure that will find its own place.
+So I write to the brother I have not called in years,
+To the woman I loved through my pride and my fears,
+To the boy in the mirror with his fists in his coat,
+Saying, "Son, you survived what you never could quote."
+Should I continue, or cease?
+Should I open, or keep the peace?
+Every memory's a message in delay,
+Every answer changes what I say.
+And I know correspondence is not just reply,
+It's the mapping of a truth to the shape of a life.
+If the words don't correspond to the man I have been,
+Then the bravest revision is to start once again.
+
+Continuous or cease, rectify and Breathe,
+Write it honest, write it plain, let the correspondence breathe.
+I am more than the error, more than the decrease,
+More than entropy pulling every ordered thing to pieces.
+Continuous or cease, I will not beg for peace
+From a version of myself that I revised into deceit.
+If the truth is a letter, let it finally be received —
+I will continue, I will not cease.
+
+Let the topology bend, but not break what is true,
+Let the distance transform me and still carry me through.
+I have studied the heavens, I have measured the fall,
+Found the infinite hiding in the finite and small.
+There's a theorem in sorrow, there's a proof in repair,
+That a man can be broken and still learn to care.
+Not by ceasing to feel, not by forcing the feast,
+But by facing the ledger and choosing his peace.
+Rectify the record, but don't rewrite the past.
+Make amends where I can, let the consequence last.
+If forgiveness is given, I will hold it with care.
+If the door stays closed, I will still leave it there.
+
+Now the morning is entering the room like a friend,
+And the final draft waits at the place where I end.
+I won't polish my sorrow till it shines like a lie,
+I won't bury my meaning in the fear of reply.
+I'm a man, not a monument, not marble, not steel,
+I can carry my history and still learn to heal.
+So I seal it with mercy, and I sign it in full,
+Not the man I performed, but the man I can pull
+From the wreck of my silence, from the depths of decrease,
+Into one honest sentence: I will not cease.
+
+Continuous or cease, rectify and Breathe,
+Write it honest, write it plain, let the correspondence breathe.
+I am more than the error, more than the decrease,
+More than entropy pulling every ordered thing to pieces.</div>
+            </details>
+          </article>
+          </div>
+          <div class="nv-drops" aria-label="Latest drops"><span><b>Video</b> Green Leaves</span><span><b>Video</b> Rectify Continue</span><span><b>Play</b> Arcane Runes</span></div>
+        </section>
+        <button type="button" class="nv-jump" id="nv-jump" onclick="document.getElementById('newest-video').scrollIntoView({behavior:'smooth',block:'center'})">&#9654; Newest Video</button>
+
+        <section class="bio-latest" id="bio-latest" aria-label="Videos">
+          <p class="bio-links-label">More videos</p>
+          <details class="video-fold">
+            <summary>
+              <span class="video-fold-title">Into the Wind by Telephantix</span>
+              <span class="bio-video-views"><span data-video-plays="into-the-wind">—</span> <span data-video-plays-label>plays</span><span class="bio-stat-sep" aria-hidden="true"> · </span><span data-video-watch-views="into-the-wind">—</span> <span data-video-views-label>views</span></span>
+            </summary>
+
           <div class="bio-embed" data-video-embed data-video-id="into-the-wind">
             <img
               class="bio-latest-poster"
@@ -235,8 +459,6 @@
               <source src="media/into-the-wind.mp4" type="video/mp4" />
             </video>
           </div>
-          <p class="nv-meta">4:30 &middot; Telephantix</p>
-          <div class="nv-drops" aria-label="Latest drops"><span><b>Video</b> Into the Wind</span><span><b>Play</b> Arcane Runes</span></div>
           <details class="bio-lyrics" style="margin:0.7rem 0 0.2rem;border:1px solid rgba(201,162,39,.35);border-radius:14px;background:rgba(8,12,22,.72);padding:0.6rem 1rem">
             <summary style="cursor:pointer;color:#fde68a;font-weight:700;font-size:.95rem">Lyrics</summary>
             <div class="bio-lyrics-text" style="margin-top:.6rem;white-space:pre-wrap;font-size:.92rem;line-height:1.58;font-weight:500;color:#f2f0eb;max-height:min(48vh,22rem);overflow-y:auto;-webkit-overflow-scrolling:touch">Thunder on the ridgeline and the sky is splitting wide
@@ -311,11 +533,7 @@ Into the wind (I rise)
 Into the wind (I fly)
 Every wind against me lifts me high</div>
           </details>
-        </section>
-        <button type="button" class="nv-jump" id="nv-jump" onclick="document.getElementById('newest-video').scrollIntoView({behavior:'smooth',block:'center'})">&#9654; Newest Video</button>
-
-        <section class="bio-latest" id="bio-latest" aria-label="Videos">
-          <p class="bio-links-label">More videos</p>
+          </details>
                     <details class="video-fold is-portrait">
             <summary>
               <span class="video-fold-title">Atlas</span>
