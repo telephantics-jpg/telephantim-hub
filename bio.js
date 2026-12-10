@@ -1,7 +1,7 @@
 /**
  * Bio page: fixed bg video/image + scrollable quote & links.
  */
-import { BIO } from "./bio-config.js?v=v197-userplay";
+import { BIO } from "./bio-config.js?v=cadbg3";
 import { PROFILE, SOCIALS, ICONS } from "./links.js";
 import { hydrateSiteContent } from "./load-site.js";
 import {
@@ -36,6 +36,7 @@ function setImageBg(url) {
   if (video) {
     video.pause();
     video.removeAttribute("src");
+    video.querySelectorAll("source").forEach((el) => el.remove());
     video.load();
     video.hidden = true;
   }
@@ -69,9 +70,25 @@ function setVideoBg(url, poster) {
   video.setAttribute("loop", "");
   video.setAttribute("autoplay", "");
   // Cache-bust so phones don't keep a stale Mind-Over-Hell clip
-  const bust = String(url).includes("?") ? url : `${url}?v=v192-play-views`;
+  const withBust = (u) => (!u ? "" : String(u).includes("?") ? String(u) : `${u}?${BIO_BG_BUST}`);
+  const mp4 = withBust(url);
+  let webm = BIO.videoWebm || "";
+  if (!webm && /cad_bg_portrait_720x1280\.mp4/i.test(String(url))) webm = BIO_BG_WEBM;
+  webm = withBust(webm);
   if (poster) video.poster = poster;
-  video.src = bust;
+  // A src attribute overrides <source>, so clear it and list WebM first, MP4 second.
+  video.removeAttribute("src");
+  video.querySelectorAll("source").forEach((el) => el.remove());
+  const addSource = (src, type) => {
+    if (!src) return;
+    const el = document.createElement("source");
+    el.setAttribute("src", src);
+    el.setAttribute("type", type);
+    video.appendChild(el);
+  };
+  if (webm && webm !== mp4) addSource(webm, "video/webm");
+  addSource(mp4, /\.webm(\?|$)/i.test(mp4) ? "video/webm" : "video/mp4");
+  video.load();
   const forceMute = () => {
     try {
       video.muted = true;
@@ -118,8 +135,10 @@ function setVideoBg(url, poster) {
   play();
 }
 
-const BIO_BG_VIDEO = "media/atlas-portrait.mp4";
-const BIO_BG_STILL = "media/atlas-portrait.jpg";
+const BIO_BG_VIDEO = "media/cad_bg_portrait_720x1280.mp4";
+const BIO_BG_WEBM = "media/cad_bg_portrait_720x1280.webm";
+const BIO_BG_STILL = "media/cad_bg_portrait_poster_v3_720x1280.jpg";
+const BIO_BG_BUST = "v=cadbg3";
 const LEGACY_BIO_BG = /(?:^|\/)(?:bio-bg(?:-grok|-caduceus(?:-red|-wide|-portrait)?)?|mjolnir_loop_720|mjolnir_bg_poster)\.(?:mp4|jpe?g)$/i;
 
 function isLegacyBioBg(url) {
