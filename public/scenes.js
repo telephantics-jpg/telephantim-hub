@@ -1,11 +1,7 @@
 /**
- * Compact world switcher — Arcane / Bio / Luna 2D / Luna 3D / 4D / Relics.
+ * Compact world switcher — Bio / Luna 2D / Luna 3D / 4D / Relics.
  * (Loft has no tab but ?world=loft still opens it.)
  * Switches in-place (no full page navigation). Iframes stay warm when hidden.
- * Arcane Runes has its own iframe (#arcane-frame) that is never re-pointed, so the
- * match survives tab switches: hidden = paused + ALL game audio muted (music + SFX),
- * shown = resumed + unmuted. The site's own radio (music.js) is never touched by this.
- * Bio is the landing tab (bare telephantim.com); Arcane is /?world=arcane.
  */
 
 /**
@@ -59,14 +55,6 @@ function campUrls() {
 }
 
 const SCENES = {
-  arcane: {
-    id: "arcane",
-    label: "Arcane Runes",
-    short: "Arcane",
-    hint: "3v3 battle-mage arena · plays on PC + phone",
-    url: null,
-    mode: "arcane",
-  },
   telephantim: {
     id: "telephantim",
     label: "Telephantim",
@@ -145,7 +133,7 @@ function sceneUrl(scene) {
 
 const STORAGE_KEY = "telephantim-scene";
 
-/** Public landing on telephantim.com — Bio (Arcane / 2D / 3D / Relics / Loft stay one tap away). */
+/** Public landing on telephantim.com — Bio (2D / 3D / Relics / Loft stay one tap away). */
 const DEFAULT_SCENE = "bio";
 
 // null so the very first setScene() always fires "telephantim-scene" (bio/relics pause correctly)
@@ -167,14 +155,13 @@ function worldSlug(id) {
   if (id === "sense") return "4d";
   if (id === "loft") return "loft";
   if (id === "studio") return "studio";
-  if (id === "arcane") return "arcane";
   return "bio";
 }
 
 function mapWorldToken(raw) {
   const t = String(raw || "").replace(/^#/, "").toLowerCase().trim();
   if (!t) return "";
-  if (t === "arcane" || t === "runes" || t === "arcane-runes" || t === "game" || t === "moba") return "arcane";
+  if (t === "arcane" || t === "runes" || t === "arcane-runes" || t === "game" || t === "moba") return DEFAULT_SCENE;
   if (t === "luna" || t === "camp" || t === "luna2d" || t === "luna-2d" || t === "2d" || t === "play") {
     return "luna-2d";
   }
@@ -273,82 +260,6 @@ function sceneUrlKeyRewrite(sceneId) {
   return `${base}/firmament/play?hub=1`;
 }
 
-/* ---------- Arcane Runes: persistent game iframe ---------- */
-let arcaneLoaded = false;
-let arcaneVisible = false;
-
-function arcaneFrame() {
-  return $("arcane-frame");
-}
-
-function arcaneSignal(action) {
-  const f = arcaneFrame();
-  try {
-    f?.contentWindow?.postMessage({ source: "telephantim-hub", type: "arcane-" + action }, "*");
-  } catch (_) {}
-}
-
-function setArcaneActive(on) {
-  const f = arcaneFrame();
-  const stage = $("stage-arcane");
-  if (!f || !stage) return;
-  if (on && !arcaneLoaded) {
-    // Load once, on first visit to the tab. Never changed again → match persists.
-    arcaneLoaded = true;
-    f.src = f.getAttribute("data-src") || "arcane/index.html";
-    f.addEventListener("load", () => arcaneSignal(arcaneVisible ? "resume" : "pause"));
-  }
-  stage.classList.toggle("is-active", !!on);
-  stage.setAttribute("aria-hidden", on ? "false" : "true");
-  if (on === arcaneVisible) return;
-  arcaneVisible = !!on;
-  if (!arcaneLoaded) return;
-  arcaneSignal(on ? "resume" : "pause");
-  if (on) {
-    setTimeout(() => {
-      try {
-        f.contentWindow?.focus();
-      } catch (_) {}
-    }, 60);
-  }
-}
-
-function wireArcaneChrome() {
-  // Arcane story scenes: hide the overlay chips so they never sit over in-game buttons (SKIP etc.)
-  window.addEventListener("message", (e) => {
-    const fr = arcaneFrame();
-    if (!fr || e.source !== fr.contentWindow) return;
-    const d = e.data || {};
-    if (d.source === "arcane-game" && d.type === "story") document.body.classList.toggle("arcane-story", !!d.on);
-  });
-  const fsBtn = $("arcane-fullscreen");
-  const stage = $("stage-arcane");
-  const canFs = !!(
-    stage &&
-    (stage.requestFullscreen || stage.webkitRequestFullscreen) &&
-    (document.fullscreenEnabled || document.webkitFullscreenEnabled)
-  );
-  if (fsBtn && canFs) {
-    fsBtn.hidden = false;
-    fsBtn.addEventListener("click", () => {
-      const f = arcaneFrame();
-      const target = f || stage;
-      try {
-        if (document.fullscreenElement || document.webkitFullscreenElement) {
-          (document.exitFullscreen || document.webkitExitFullscreen).call(document);
-        } else {
-          const req = target.requestFullscreen || target.webkitRequestFullscreen;
-          const p = req.call(target);
-          // Phones: lock landscape once fullscreen (ignored where unsupported)
-          if (p && p.then) {
-            p.then(() => screen.orientation?.lock?.("landscape").catch(() => {})).catch(() => {});
-          }
-        }
-      } catch (_) {}
-    });
-  }
-}
-
 function setScene(id, { persist = true, fromHash = false, fromUrl = false } = {}) {
   const sceneId = normalizeScene(id);
   const scene = SCENES[sceneId];
@@ -365,7 +276,6 @@ function setScene(id, { persist = true, fromHash = false, fromUrl = false } = {}
   const isBio = scene.mode === "bio";
   const isStudio = scene.mode === "studio" || sceneId === "studio";
   const isRelics = sceneId === "telephantim";
-  const isArcane = sceneId === "arcane";
 
   document.body.dataset.scene = sceneId;
   document.body.classList.toggle("scene-external", isExternal);
@@ -374,11 +284,9 @@ function setScene(id, { persist = true, fromHash = false, fromUrl = false } = {}
   document.body.classList.toggle("scene-luna-2d", sceneId === "luna-2d");
   document.body.classList.toggle("scene-luna-3d", sceneId === "luna-3d");
   document.body.classList.toggle("scene-native", isRelics);
-  document.body.classList.toggle("scene-arcane", isArcane);
 
-  setArcaneActive(isArcane);
 
-  if (isExternal || isBio || isStudio || isArcane) {
+  if (isExternal || isBio || isStudio) {
     document.body.classList.remove("sheet-open");
   }
   if (sceneId === "luna-2d") {
@@ -531,9 +439,8 @@ function wire() {
     if (e.target.closest?.(".world-tab")) e.preventDefault();
   });
 
-  wireArcaneChrome();
 
-  // Bare telephantim.com → Bio. Shared links use ?world=arcane / ?world=2d (hash is fallback only).
+  // Bare telephantim.com → Bio. Shared links use ?world=2d (hash is fallback only).
   const start = readStartScene();
   setScene(start, {
     persist: true,

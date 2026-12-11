@@ -428,7 +428,7 @@ More than entropy pulling every ordered thing to pieces.</div>
             </details>
           </article>
           </div>
-          <div class="nv-drops" aria-label="Latest drops"><span><b>Video</b> Green Leaves</span><span><b>Video</b> Rectify Continue</span><span><b>Play</b> Arcane Runes</span></div>
+          <div class="nv-drops" aria-label="Latest drops"><span><b>Video</b> Green Leaves</span><span><b>Video</b> Rectify Continue</span></div>
         </section>
         <button type="button" class="nv-jump" id="nv-jump" onclick="document.getElementById('newest-video').scrollIntoView({behavior:'smooth',block:'center'})">&#9654; Newest Video</button>
 
@@ -2031,9 +2031,8 @@ Sacred words eternal, lifting ever higher...</div>
     </div>
   </section>
 
-  <!-- Compact world picker — Arcane · Bio · 2D · 3D · 4D · Relics (Bio is the landing tab; Loft route ?world=loft kept, tab removed) -->
+  <!-- Compact world picker — Bio · 2D · 3D · 4D · Relics (Bio is the landing tab; Loft route ?world=loft kept, tab removed) -->
   <nav class="world-switch" id="world-switch" aria-label="Switch world">
-    <a class="world-tab" href="/?world=arcane" data-scene="arcane" title="Arcane Runes — 3v3 battle-mage arena">Arcane</a>
     <a class="world-tab active" href="/" data-scene="bio" title="Bio — video or photo background" aria-current="true">Bio</a>
     <a class="world-tab" href="/2d.html" data-scene="luna-2d" title="Luna Camp 2D">2D</a>
     <a class="world-tab" href="/mini-alpha/" title="Mini Alpha - pocket AI companion">Mini</a>
@@ -2042,25 +2041,6 @@ Sacred words eternal, lifting ever higher...</div>
     <a class="world-tab" href="/?world=relics" data-scene="telephantim" title="Telephantim — Mjolnir + Caduceus">Relics</a>
     <!-- Random tab hidden 2026-10-26 (Mini tab replaces it). To restore, uncomment: <a class="world-tab" href="/random/" title="Random - odd tools and side projects">Random</a> -->
   </nav>
-
-  <!--
-    Arcane Runes (Unity WebGL) — loads on first visit to the tab (Bio is the landing tab).
-    Its OWN iframe (never shares #scene-frame), so switching tabs never reloads the game:
-    hidden tabs pause the match + mute ALL game audio (site radio keeps playing); coming back resumes exactly where you left it.
-  -->
-  <section class="stage-arcane" id="stage-arcane" aria-label="Arcane Runes">
-    <iframe
-      id="arcane-frame"
-      class="arcane-frame"
-      title="Arcane Runes — War of the Sundered Veil"
-      data-src="arcane/index.html?v=v172-arcane-mute"
-      allow="autoplay; fullscreen; gamepad"
-      allowfullscreen
-    ></iframe>
-    <div class="arcane-actions" id="arcane-actions">
-      <button type="button" class="arcane-chip" id="arcane-fullscreen" title="Play full screen" hidden>&#x26F6; <span>Full screen</span></button>
-    </div>
-  </section>
 
   <!-- Full Music Studio tab -->
   <section class="stage-studio" id="stage-studio" hidden aria-label="Music Studio">
@@ -2193,7 +2173,7 @@ Sacred words eternal, lifting ever higher...</div>
             <audio id="music-audio-b" class="music-audio" controls preload="none" crossorigin="anonymous" hidden></audio>
           </div>
           <div class="music-track-list" id="music-track-list"></div>
-          <p class="music-hint">One radio · Arcane · Bio · 2D · 3D · 4D · Relics · drag the box · minimize keeps the song</p>
+          <p class="music-hint">One radio · Bio · 2D · 3D · 4D · Relics · drag the box · minimize keeps the song</p>
         </div>
       </div>
     </div>
@@ -2295,7 +2275,7 @@ Sacred words eternal, lifting ever higher...</div>
       </section>
 
       <p class="foot">
-        <strong>telephantim.com</strong> · Arcane · Bio · 2D · 3D · 4D · Relics
+        <strong>telephantim.com</strong> · Bio · 2D · 3D · 4D · Relics
       </p>
     </div>
   </aside>

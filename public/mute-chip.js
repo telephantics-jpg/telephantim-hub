@@ -2,10 +2,10 @@
  * Draggable Mute chip — true global mute for every site audio source:
  * music <audio>, bio/relic videos, DJ Vox (speechSynthesis + WebAudio),
  * Sprite/relic SFX, studio/pets AudioContexts, and same-origin iframes
- * including Arcane Runes (Unity WebGL). Drag does not toggle (8px).
+ * in the site worlds. Drag does not toggle (8px).
  * Position and on/off remembered in localStorage. Clamped on-screen.
  * On Mute: pause content videos and songs, suspend AudioContexts, cancel
- * speechSynthesis, and mute Arcane / Vox. Do not unload or reset streams.
+ * speechSynthesis, and mute Vox. Do not unload or reset streams.
  * Decorative background loops (#bio-video, #stage-bg-video) stay playing
  * but are always muted — Mute does not pause them. On Unmute: do not
  * auto-resume songs or videos (the visitor presses play again).
@@ -494,21 +494,12 @@
         { source: "telephantim-hub", type: muted ? "site-mute" : "site-unmute" },
         "*"
       );
-      w.postMessage(
-        { source: "telephantim-hub", type: muted ? "arcane-mute" : "arcane-unmute" },
-        "*"
-      );
     } catch (_) {}
   }
 
   function applyInWindow(w) {
     try {
       w.__TELEPHANTIM_MUTED = muted;
-    } catch (_) {}
-    try {
-      if (w.__arcaneHub && typeof w.__arcaneHub.setSiteMuted === "function") {
-        w.__arcaneHub.setSiteMuted(muted);
-      }
     } catch (_) {}
     postToFrame(w);
     var doc;
@@ -527,12 +518,9 @@
     try {
       if (muted && w.speechSynthesis) w.speechSynthesis.cancel();
     } catch (_) {}
-    // Arcane's own hub handles Unity AudioContexts (game stays running).
-    if (!(w.__arcaneHub && typeof w.__arcaneHub.setSiteMuted === "function")) {
-      collectContexts(w).forEach(function (c) {
-        setCtxMuted(c, muted);
-      });
-    }
+    collectContexts(w).forEach(function (c) {
+      setCtxMuted(c, muted);
+    });
   }
 
   function applyAll() {
@@ -657,9 +645,6 @@
       try {
         var rec = {
           href: w.location && w.location.href,
-          siteMuted: !!(w.__arcaneHub && w.__arcaneHub.siteMuted),
-          arcaneMuted: !!(w.__arcaneHub && w.__arcaneHub.muted),
-          audio: w.__arcaneHub && w.__arcaneHub.audio,
           speaking: !!(w.speechSynthesis && w.speechSynthesis.speaking),
           media: mediaEls(w.document).map(function (el) {
             return { id: el.id || el.tagName, muted: !!el.muted, paused: !!el.paused };
