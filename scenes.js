@@ -441,11 +441,11 @@ function wire() {
 
 
   // Bare telephantim.com → Bio. Shared links use ?world=2d (hash is fallback only).
-  const start = readStartScene();
+  const start = DEFAULT_SCENE; // Opening the webpage starts on Bio.
   setScene(start, {
     persist: true,
-    fromHash: !!location.hash && !readQueryWorld(),
-    fromUrl: !!(readQueryWorld() || readPathWorld()),
+    fromHash: false,
+    fromUrl: false,
   });
 }
 
