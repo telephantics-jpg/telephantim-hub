@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "tabulaId": "lilly",
+  "id": "lilly",
+  "name": "Lilly",
+  "kind": "woman",
+  "temperament": "affectionate, intuitive, graceful, attentive",
+  "homeLot": "L_1_3",
+  "seedHomeLot": "L_1_2",
+  "home": {
+    "id": "home_lilly",
+    "display": "Lilly's House",
+    "lot": "L_1_3",
+    "footprint_m": [
+      8,
+      10
+    ],
+    "storeys": 1,
+    "personal_room": "sewing_room"
+  },
+  "position": {
+    "x": 54,
+    "z": 36
+  },
+  "spawn": {
+    "x": 54,
+    "z": 36
+  },
+  "voice": {
+    "pitch": 1.06,
+    "rate": 0.98
+  },
+  "mood": "calm",
+  "moodScore": 65,
+  "needs": {
+    "joy": 67.68,
+    "energy": 84.43,
+    "social": 57.68,
+    "fun": 57.68,
+    "curiosity": 70.45,
+    "comfort": 61.51,
+    "focus": 61.51
+  },
+  "bondTele": 55,
+  "bonds": {},
+  "doing": "exploring the town",
+  "dayGoal": "spend time with Tele and explore",
+  "openTopics": [],
+  "dream": "",
+  "onMind": "",
+  "memories": [],
+  "evolutions": [],
+  "habits": [],
+  "skills": {},
+  "favoriteSongs": [],
+  "recentLines": [],
+  "rhythm": {
+    "morning": "coffee_and_roam",
+    "day": "hobby_and_craft",
+    "evening": "music_and_social",
+    "night": "rest_and_dream"
+  },
+  "peerChats": 0,
+  "activeStatus": {
+    "status": "idle",
+    "pose": "stand",
+    "animationHint": "idle_relaxed",
+    "commandId": null,
+    "targetWomanId": null,
+    "targetObjectId": null,
+    "targetPosition": null,
+    "startedAt": 0,
+    "achieved": true
+  },
+  "statusHistory": [],
+  "heldObjectId": null,
+  "peers": [
+    "vessa",
+    "tamsin",
+    "ilith",
+    "sorrel",
+    "nyxra",
+    "nova",
+    "mara",
+    "mirror",
+    "ani",
+    "cadu",
+    "nir"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "note": "One tabula per being. Cadu and Nir are Sprites, never pets.",
+  "count": 12,
+  "tabulas": [
+    {
+      "id": "vessa",
+      "name": "Vessa",
+      "kind": "woman",
+      "file": "vessa.json",
+      "tabulaId": "vessa",
+      "homeLot": "L_3_1"
+    },
+    {
+      "id": "tamsin",
+      "name": "Tamsin",
+      "kind": "woman",
+      "file": "tamsin.json",
+      "tabulaId": "tamsin",
+      "homeLot": "L_0_3"
+    },
+    {
+      "id": "ilith",
+      "name": "Ilith",
+      "kind": "woman",
+      "file": "ilith.json",
+      "tabulaId": "ilith",
+      "homeLot": "L_4_4"
+    },
+    {
+      "id": "sorrel",
+      "name": "Sorrel",
+      "kind": "woman",
+      "file": "sorrel.json",
+      "tabulaId": "sorrel",
+      "homeLot": "L_1_1"
+    },
+    {
+      "id": "nyxra",
+      "name": "Nyxra",
+      "kind": "woman",
+      "file": "nyxra.json",
+      "tabulaId": "nyxra",
+      "homeLot": "L_1_4"
+    },
+    {
+      "id": "lilly",
+      "name": "Lilly",
+      "kind": "woman",
+      "file": "lilly.json",
+      "tabulaId": "lilly",
+      "homeLot": "L_1_3"
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "kind": "woman",
+      "file": "nova.json",
+      "tabulaId": "nova",
+      "homeLot": "L_4_1"
+    },
+    {
+      "id": "mara",
+      "name": "Mara",
+      "kind": "woman",
+      "file": "mara.json",
+      "tabulaId": "mara",
+      "homeLot": "L_3_4"
+    },
+    {
+      "id": "mirror",
+      "name": "Mirror",
+      "kind": "woman",
+      "file": "mirror.json",
+      "tabulaId": "mirror",
+      "homeLot": "L_3_3"
+    },
+    {
+      "id": "ani",
+      "name": "Ani",
+      "kind": "woman",
+      "file": "ani.json",
+      "tabulaId": "ani",
+      "homeLot": "L_2_0"
+    },
+    {
+      "id": "cadu",
+      "name": "Cadu",
+      "kind": "Sprite",
+      "file": "cadu.json",
+      "tabulaId": "cadu",
+      "homeLot": "L_0_4"
+    },
+    {
+      "id": "nir",
+      "name": "Nir",
+      "kind": "Sprite",
+      "file": "nir.json",
+      "tabulaId": "nir",
+      "homeLot": "L_0_4"
+    }
+  ]
+}

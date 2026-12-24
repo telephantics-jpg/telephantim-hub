@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "tabulaId": "cadu",
+  "id": "cadu",
+  "name": "Cadu",
+  "kind": "Sprite",
+  "temperament": "mischievous, bouncy, devoted to Tele",
+  "homeLot": "L_0_4",
+  "home": {
+    "id": "sprite_grove",
+    "display": "Sprite Grove",
+    "lot": "L_0_4"
+  },
+  "position": {
+    "x": 22,
+    "z": 168
+  },
+  "spawn": {
+    "x": 22,
+    "z": 168
+  },
+  "voice": {
+    "pitch": 1.6,
+    "rate": 1.15
+  },
+  "mood": 68.68,
+  "moodScore": 68.68,
+  "needs": null,
+  "bondTele": null,
+  "bonds": {},
+  "doing": "fluttering around the Sprite Grove",
+  "memories": [
+    {
+      "text": "16:19 Tele threw me",
+      "source": "unreal-salvage"
+    },
+    {
+      "text": "16:19 Tele carried me",
+      "source": "unreal-salvage"
+    },
+    {
+      "text": "16:19 Tele threw me",
+      "source": "unreal-salvage"
+    },
+    {
+      "text": "16:24 Tele carried me",
+      "source": "unreal-salvage"
+    },
+    {
+      "text": "16:24 Tele threw me",
+      "source": "unreal-salvage"
+    }
+  ],
+  "uses": 6,
+  "peerChats": 0,
+  "activeStatus": {
+    "status": "idle",
+    "pose": "stand",
+    "animationHint": "idle_relaxed",
+    "commandId": null,
+    "targetWomanId": null,
+    "targetObjectId": null,
+    "targetPosition": null,
+    "startedAt": 0,
+    "achieved": true
+  },
+  "statusHistory": [],
+  "heldObjectId": null,
+  "peers": [
+    "vessa",
+    "tamsin",
+    "ilith",
+    "sorrel",
+    "nyxra",
+    "lilly",
+    "nova",
+    "mara",
+    "mirror",
+    "ani",
+    "nir"
+  ]
+}

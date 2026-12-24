@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "tabulaId": "nova",
+  "id": "nova",
+  "name": "Nova",
+  "kind": "woman",
+  "temperament": "energetic, bold, welcoming, loves hosting",
+  "homeLot": "L_4_1",
+  "seedHomeLot": "L_0_3",
+  "home": {
+    "id": "home_nova",
+    "display": "Nova's House",
+    "lot": "L_4_1",
+    "footprint_m": [
+      10,
+      12
+    ],
+    "storeys": 1,
+    "personal_room": "dance_room"
+  },
+  "position": {
+    "x": 72,
+    "z": 18
+  },
+  "spawn": {
+    "x": 72,
+    "z": 18
+  },
+  "voice": {
+    "pitch": 1.14,
+    "rate": 1.05
+  },
+  "mood": "calm",
+  "moodScore": 65,
+  "needs": {
+    "joy": 67.68,
+    "energy": 88.48,
+    "social": 57.68,
+    "fun": 57.68,
+    "curiosity": 67.75,
+    "comfort": 61.51,
+    "focus": 61.51
+  },
+  "bondTele": 55,
+  "bonds": {},
+  "doing": "exploring the town",
+  "dayGoal": "spend time with Tele and explore",
+  "openTopics": [],
+  "dream": "",
+  "onMind": "",
+  "memories": [],
+  "evolutions": [],
+  "habits": [],
+  "skills": {},
+  "favoriteSongs": [],
+  "recentLines": [],
+  "rhythm": {
+    "morning": "coffee_and_roam",
+    "day": "hobby_and_craft",
+    "evening": "music_and_social",
+    "night": "rest_and_dream"
+  },
+  "peerChats": 0,
+  "activeStatus": {
+    "status": "idle",
+    "pose": "stand",
+    "animationHint": "idle_relaxed",
+    "commandId": null,
+    "targetWomanId": null,
+    "targetObjectId": null,
+    "targetPosition": null,
+    "startedAt": 0,
+    "achieved": true
+  },
+  "statusHistory": [],
+  "heldObjectId": null,
+  "peers": [
+    "vessa",
+    "tamsin",
+    "ilith",
+    "sorrel",
+    "nyxra",
+    "lilly",
+    "mara",
+    "mirror",
+    "ani",
+    "cadu",
+    "nir"
+  ]
+}

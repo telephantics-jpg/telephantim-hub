@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "tabulaId": "mara",
+  "id": "mara",
+  "name": "Mara",
+  "kind": "woman",
+  "temperament": "chill, dry humor, loyal, relaxed",
+  "homeLot": "L_3_4",
+  "seedHomeLot": "L_1_3",
+  "home": {
+    "id": "home_mara",
+    "display": "Mara's House",
+    "lot": "L_3_4",
+    "footprint_m": [
+      10,
+      8
+    ],
+    "storeys": 1,
+    "personal_room": "library_room"
+  },
+  "position": {
+    "x": 72,
+    "z": 36
+  },
+  "spawn": {
+    "x": 72,
+    "z": 36
+  },
+  "voice": {
+    "pitch": 0.94,
+    "rate": 0.96
+  },
+  "mood": "calm",
+  "moodScore": 65,
+  "needs": {
+    "joy": 67.68,
+    "energy": 85.62,
+    "social": 57.68,
+    "fun": 57.68,
+    "curiosity": 69.66,
+    "comfort": 61.51,
+    "focus": 61.51
+  },
+  "bondTele": 55,
+  "bonds": {},
+  "doing": "exploring the town",
+  "dayGoal": "spend time with Tele and explore",
+  "openTopics": [],
+  "dream": "",
+  "onMind": "",
+  "memories": [],
+  "evolutions": [],
+  "habits": [],
+  "skills": {},
+  "favoriteSongs": [],
+  "recentLines": [],
+  "rhythm": {
+    "morning": "coffee_and_roam",
+    "day": "hobby_and_craft",
+    "evening": "music_and_social",
+    "night": "rest_and_dream"
+  },
+  "peerChats": 0,
+  "activeStatus": {
+    "status": "idle",
+    "pose": "stand",
+    "animationHint": "idle_relaxed",
+    "commandId": null,
+    "targetWomanId": null,
+    "targetObjectId": null,
+    "targetPosition": null,
+    "startedAt": 0,
+    "achieved": true
+  },
+  "statusHistory": [],
+  "heldObjectId": null,
+  "peers": [
+    "vessa",
+    "tamsin",
+    "ilith",
+    "sorrel",
+    "nyxra",
+    "lilly",
+    "nova",
+    "mirror",
+    "ani",
+    "cadu",
+    "nir"
+  ]
+}

@@ -1,0 +1,177 @@
+/* Gilded Steel Town - Warframe-grade HUD tokens (PC + mobile). Atlas, Art Director. */
+:root {
+  --gs-gunmetal: #2E333B;
+  --gs-gunmetal-deep: #22262D;
+  --gs-warm-dark: #26221E;
+  --gs-navy: #1B2540;
+  --gs-navy-deep: #141B2E;
+  --gs-steel: #8C97A6;
+  --gs-steel-light: #B9C2CE;
+  --gs-steel-shadow: #56606E;
+  --gs-gold: #C9A24A;
+  --gs-gold-hi: #E6C878;
+  --gs-bronze: #9A6B34;
+  --gs-ember: #E08A2E;
+  --gs-ember-deep: #B85A1C;
+  --gs-deep-red: #7E1E24;
+  --gs-deep-red-glow: #A8302F;
+  --gs-text: #EDE3CC;
+  --gs-text-dim: #C9D1DB;
+
+  --gs-glass: rgba(27, 37, 64, 0.78);
+  --gs-glass-strong: rgba(20, 27, 46, 0.9);
+  --gs-blur: 12px;
+  --gs-border: 1px solid var(--gs-gold);
+  --gs-cut: 12px;
+  --gs-filigree: linear-gradient(135deg, var(--gs-gold-hi), var(--gs-bronze));
+
+  --gs-bevel:
+    inset 1px 1px 0 rgba(185, 194, 206, 0.35),
+    inset -1px -1px 0 rgba(34, 38, 45, 0.9),
+    0 6px 18px rgba(34, 38, 45, 0.55);
+  --gs-glow-gold: 0 0 10px rgba(230, 200, 120, 0.45);
+  --gs-glow-ember: 0 0 12px rgba(224, 138, 46, 0.55);
+  --gs-glow-red: 0 0 12px rgba(168, 48, 47, 0.6);
+
+  --gs-font-display: "Marcellus SC", "Trajan Pro", Georgia, serif;
+  --gs-font-ui: "Barlow Condensed", "Roboto Condensed", "Segoe UI", sans-serif;
+  --gs-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gs-dur: 360ms;
+  --gs-touch: 48px;
+  --gs-safe-t: env(safe-area-inset-top, 0px);
+  --gs-safe-b: env(safe-area-inset-bottom, 0px);
+  --gs-safe-l: env(safe-area-inset-left, 0px);
+  --gs-safe-r: env(safe-area-inset-right, 0px);
+}
+
+/* Bevelled glass panel with cut corners and gold filigree frame */
+.gs-panel {
+  position: relative;
+  color: var(--gs-text);
+  font-family: var(--gs-font-ui);
+  background: var(--gs-glass);
+  -webkit-backdrop-filter: blur(var(--gs-blur));
+  backdrop-filter: blur(var(--gs-blur));
+  border: var(--gs-border);
+  box-shadow: var(--gs-bevel);
+  clip-path: polygon(var(--gs-cut) 0, 100% 0, 100% calc(100% - var(--gs-cut)), calc(100% - var(--gs-cut)) 100%, 0 100%, 0 var(--gs-cut));
+  padding: 14px 16px;
+}
+.gs-panel::before,
+.gs-panel::after {
+  content: "";
+  position: absolute;
+  width: 18px; height: 18px;
+  border: 2px solid var(--gs-gold-hi);
+  pointer-events: none;
+}
+.gs-panel::before { top: 4px; left: 4px; border-right: 0; border-bottom: 0; }
+.gs-panel::after  { bottom: 4px; right: 4px; border-left: 0; border-top: 0; }
+.gs-title {
+  font-family: var(--gs-font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gs-gold-hi);
+}
+
+/* Live drive bars */
+.gs-drive { display: grid; grid-template-columns: 72px 1fr 36px; align-items: center; gap: 8px; font-size: 13px; }
+.gs-drive__track {
+  position: relative; height: 8px; overflow: hidden;
+  background: var(--gs-gunmetal-deep);
+  box-shadow: inset 1px 1px 0 rgba(34, 38, 45, 0.9), inset -1px -1px 0 rgba(185, 194, 206, 0.2);
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+}
+.gs-drive__fill {
+  height: 100%; width: calc(var(--value, 0.5) * 100%);
+  background: linear-gradient(90deg, var(--gs-steel), var(--gs-gold) 60%, var(--gs-ember));
+  box-shadow: var(--gs-glow-gold);
+  transition: width var(--gs-dur) var(--gs-ease);
+}
+.gs-drive__fill::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(237, 227, 204, 0.35) 50%, transparent 70%);
+  animation: gs-sweep 2.4s linear infinite;
+}
+.gs-drive--low .gs-drive__fill { background: linear-gradient(90deg, var(--gs-deep-red), var(--gs-deep-red-glow)); box-shadow: var(--gs-glow-red); animation: gs-pulse 1.2s ease-in-out infinite; }
+@keyframes gs-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@keyframes gs-pulse { 50% { opacity: 0.6; } }
+
+/* Buttons: Back to Bio, Mic / Talk, Mute, Recenter */
+.gs-btn {
+  min-width: var(--gs-touch); min-height: var(--gs-touch);
+  padding: 8px 16px;
+  font-family: var(--gs-font-ui); font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--gs-text);
+  background: linear-gradient(180deg, var(--gs-gunmetal), var(--gs-gunmetal-deep));
+  border: var(--gs-border);
+  box-shadow: var(--gs-bevel);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  cursor: pointer;
+  transition: box-shadow 160ms var(--gs-ease), color 160ms var(--gs-ease);
+}
+.gs-btn:hover, .gs-btn:focus-visible { color: var(--gs-gold-hi); box-shadow: var(--gs-bevel), var(--gs-glow-gold); outline: none; }
+.gs-btn:focus-visible { outline: 2px solid var(--gs-gold-hi); outline-offset: 2px; }
+.gs-btn--mic.is-listening { color: var(--gs-ember); border-color: var(--gs-ember); box-shadow: var(--gs-bevel), var(--gs-glow-ember); }
+.gs-btn--mute.is-muted { color: var(--gs-steel); border-color: var(--gs-steel-shadow); }
+.gs-actions {
+  position: fixed; right: calc(16px + var(--gs-safe-r)); bottom: calc(16px + var(--gs-safe-b));
+  display: flex; gap: 8px; z-index: 20;
+}
+
+/* Mood sigil */
+.gs-sigil { width: 48px; height: 48px; image-rendering: auto; filter: drop-shadow(0 0 6px rgba(201, 162, 74, 0.35)); }
+
+/* Radial action wheel */
+.gs-radial {
+  position: absolute; width: 260px; height: 260px; border-radius: 50%;
+  background: radial-gradient(circle, var(--gs-glass-strong) 0 32%, var(--gs-glass) 33% 92%, transparent 93%);
+  border: 1px solid var(--gs-gold);
+  box-shadow: var(--gs-bevel), var(--gs-glow-gold);
+  transform: translate(-50%, -50%);
+}
+.gs-radial__seg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--gs-text); }
+.gs-radial__seg.is-hover { color: var(--gs-ember); text-shadow: 0 0 8px rgba(224, 138, 46, 0.7); }
+.gs-radial__center { position: absolute; inset: 34%; border-radius: 50%; display: grid; place-items: center; background: var(--gs-gunmetal-deep); border: 1px solid var(--gs-bronze); }
+
+/* Character Creator turntable drawer */
+.gs-drawer {
+  position: fixed; top: 0; right: 0; height: 100%; width: min(420px, 92vw);
+  padding-top: var(--gs-safe-t); padding-bottom: var(--gs-safe-b);
+  background: var(--gs-glass-strong);
+  border-left: var(--gs-border);
+  transform: translateX(100%);
+  transition: transform var(--gs-dur) var(--gs-ease);
+  z-index: 30;
+}
+.gs-drawer.is-open { transform: translateX(0); }
+.gs-turntable { perspective: 1200px; aspect-ratio: 3 / 4; cursor: grab; touch-action: none; }
+.gs-tabs { display: flex; gap: 4px; overflow-x: auto; }
+.gs-tab { padding: 8px 12px; color: var(--gs-text-dim); border-bottom: 2px solid transparent; }
+.gs-tab.is-active { color: var(--gs-gold-hi); border-bottom-color: var(--gs-gold); }
+.gs-slider { accent-color: var(--gs-gold); width: 100%; }
+
+/* Optional wild option (PC): unfolding armor-plate HUD */
+.gs-armor { perspective: 1200px; }
+.gs-armor__plate {
+  transform-origin: top center;
+  transform: rotateX(-88deg);
+  opacity: 0;
+  transition: transform 400ms var(--gs-ease), opacity 300ms var(--gs-ease);
+}
+.gs-armor.is-open .gs-armor__plate { transform: rotateX(0deg); opacity: 1; }
+.gs-armor.is-open .gs-armor__plate:nth-child(2) { transition-delay: 60ms; }
+.gs-armor.is-open .gs-armor__plate:nth-child(3) { transition-delay: 120ms; }
+
+/* Mobile */
+@media (max-width: 600px) {
+  .gs-panel { padding: 10px 12px; }
+  .gs-actions { left: calc(12px + var(--gs-safe-l)); right: calc(12px + var(--gs-safe-r)); justify-content: space-between; }
+  .gs-drawer { top: auto; bottom: 0; width: 100%; height: 70vh; border-left: 0; border-top: var(--gs-border); transform: translateY(100%); }
+  .gs-drawer.is-open { transform: translateY(0); }
+  .gs-radial { width: 220px; height: 220px; }
+  .gs-armor__plate { transform: none; opacity: 1; transition: opacity 200ms ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}

@@ -2062,6 +2062,7 @@ Sacred words eternal, lifting ever higher...</div>
     <a class="world-tab active" href="/" data-scene="bio" title="Bio — video or photo background" aria-current="true">Bio</a>
     <a class="world-tab" href="/2d.html" data-scene="luna-2d" title="Luna Camp 2D">2D</a>
     <a class="world-tab" href="/3d.html" data-scene="luna-3d" title="Luna Camp 3D">3D</a>
+    <a class="world-tab" href="/?world=town" data-town="1" title="Gilded Steel Town - made with Unreal Engine">Town</a>
     <a class="world-tab" href="/?world=relics" data-scene="telephantim" title="Telephantim — Mjolnir + Caduceus">Relics</a>
     <!-- Random tab hidden 2026-10-26 (Mini tab replaces it). To restore, uncomment: <a class="world-tab" href="/random/" title="Random - odd tools and side projects">Random</a> -->
   </nav>
@@ -2219,7 +2220,7 @@ Sacred words eternal, lifting ever higher...</div>
     <div class="sheet-body" id="sheet-body">
       <div class="profile">
         <img alt="Telephantix"
-          src="https://cdn.beacons.ai/user_content/gH8ZHlL6aqeSAOZ8y4thx8RoSXG3/profile_telephantix.png?t=1783265767591"
+          crossorigin="anonymous" src="https://cdn.beacons.ai/user_content/gH8ZHlL6aqeSAOZ8y4thx8RoSXG3/profile_telephantix.png?t=1783265767591"
           referrerpolicy="no-referrer" />
         <div>
           <h2>Telephantix</h2>
@@ -2393,5 +2394,106 @@ Sacred words eternal, lifting ever higher...</div>
   </script>
 <script src="/pets/pets.js?v=29" defer></script>
   <script src="mute-chip.js?v=v197-userplay"></script>
+<!-- HEP-40: Gilded Steel Town opens inside the site, under the tab bar -->
+<iframe id="town-frame" title="Gilded Steel Town" hidden credentialless allow="cross-origin-isolated; autoplay; fullscreen; microphone; gamepad; xr-spatial-tracking" allowfullscreen style="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:90;background:#141414"></iframe>
+<style>body.town-open .scene-fallback{display:none!important}body.town-open .town-cloak{visibility:hidden!important;pointer-events:none!important}</style>
+<script>
+(function () {
+  var want = /[?&]world=town(?:&|$)/.test(location.search || "");
+  function bar() { return document.getElementById("world-switch"); }
+  function townTab() { var b = bar(); return b && b.querySelector("[data-town]"); }
+  function frame() { return document.getElementById("town-frame"); }
+  function setUrl(on) {
+    try {
+      var u = new URL(location.href);
+      if (on) u.searchParams.set("world", "town");
+      else if (u.searchParams.get("world") === "town") u.searchParams.delete("world");
+      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  function markTab(on) {
+    var b = bar(); if (!b) return;
+    var t = townTab();
+    if (on) b.querySelectorAll(".world-tab").forEach(function (a) { var me = a === t; a.classList.toggle("active", me); a.setAttribute("aria-current", me ? "true" : "false"); });
+    else if (t) { t.classList.remove("active"); t.setAttribute("aria-current", "false"); }
+  }
+  var cloakWatch = null;
+  function cloak(on) {
+    var nav = bar();
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el.id === "town-frame" || el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.tagName === "LINK") return;
+      if (nav && (el === nav || el.contains(nav))) return;
+      el.classList.toggle("town-cloak", !!on);
+    });
+  }
+  function showTown() {
+    var f = frame(); if (!f) return;
+    if (!f.getAttribute("src")) f.src = "/unreal-town/?embed=1";
+    f.hidden = false; f.removeAttribute("hidden");
+    document.body.classList.add("town-open");
+    cloak(true);
+    if (!cloakWatch) { cloakWatch = new MutationObserver(function () { if (document.body.classList.contains("town-open")) cloak(true); }); cloakWatch.observe(document.body, { childList: true }); }
+    markTab(true);
+    setUrl(true);
+    document.title = "Gilded Steel Town - Telephantim";
+  }
+  function hideTown() {
+    if (!document.body.classList.contains("town-open")) return;
+    var f = frame();
+    document.body.classList.remove("town-open");
+    cloak(false);
+    if (f) { f.hidden = true; f.removeAttribute("src"); }
+    markTab(false);
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("#world-switch .world-tab");
+    if (!a) return;
+    if (a.hasAttribute("data-town")) {
+      e.preventDefault(); e.stopPropagation();
+      // GitHub Pages sends no isolation headers. The game in the frame is isolated only when this page is too,
+      // so turn on the site isolation worker and reload once; the reload opens Town.
+      if (!window.crossOriginIsolated && "serviceWorker" in navigator && !isolationTried()) {
+        // Safari and Firefox have no credentialless iframes: open the game as its own page, with the same tab bar on it.
+        if (!("credentialless" in HTMLIFrameElement.prototype)) { location.href = "/unreal-town/?site=1"; return; }
+        isolateThenOpenTown();
+        document.body.classList.remove("sheet-open");
+        return;
+      }
+      showTown();
+      document.body.classList.remove("sheet-open");
+      return;
+    }
+    hideTown();
+  }, true);
+  function isolationTried() { try { return sessionStorage.getItem("town.isolation.tried") === "1"; } catch (e) { return true; } }
+  async function isolateThenOpenTown() {
+    try { sessionStorage.setItem("town.isolation.tried", "1"); sessionStorage.setItem("town.open.afterIsolation", "1"); } catch (e) {}
+    try {
+      await navigator.serviceWorker.register("/town-isolation-sw.js", { scope: "/" });
+      await Promise.race([navigator.serviceWorker.ready, new Promise(function (r) { setTimeout(r, 8000); })]);
+    } catch (e) {}
+    location.reload();
+  }
+  function start() {
+    if (document.body.classList.contains("town-open")) return;
+    var openAfter = false;
+    try { openAfter = sessionStorage.getItem("town.open.afterIsolation") === "1"; sessionStorage.removeItem("town.open.afterIsolation"); } catch (e) {}
+    if (openAfter) { showTown(); return; }
+    // Opening the site, including a shared ?world= link, starts on Bio.
+    // Town opens only when the visitor clicks the Town tab.
+    try {
+      var u = new URL(location.href);
+      if (u.searchParams.has("world") || u.searchParams.has("w") || u.searchParams.has("scene") || u.hash) {
+        u.searchParams.delete("world");
+        u.searchParams.delete("w");
+        u.searchParams.delete("scene");
+        u.hash = "";
+        history.replaceState(history.state, "", u.pathname + u.search);
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+})();
+</script>
 </body>
 </html>

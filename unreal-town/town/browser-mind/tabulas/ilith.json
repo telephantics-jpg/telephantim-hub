@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "tabulaId": "ilith",
+  "id": "ilith",
+  "name": "Ilith",
+  "kind": "woman",
+  "temperament": "thoughtful, strategic, observant, dry wit",
+  "homeLot": "L_4_4",
+  "seedHomeLot": "L_0_2",
+  "home": {
+    "id": "home_ilith",
+    "display": "Ilith's House",
+    "lot": "L_4_4",
+    "footprint_m": [
+      8,
+      10
+    ],
+    "storeys": 1,
+    "personal_room": "study"
+  },
+  "position": {
+    "x": 54,
+    "z": 18
+  },
+  "spawn": {
+    "x": 54,
+    "z": 18
+  },
+  "voice": {
+    "pitch": 0.96,
+    "rate": 0.95
+  },
+  "mood": "thoughtful",
+  "moodScore": 60,
+  "needs": {
+    "joy": 70.0,
+    "energy": 70.0,
+    "social": 60.0,
+    "fun": 60.0,
+    "curiosity": 70.0,
+    "comfort": 65.0,
+    "focus": 65.0
+  },
+  "bondTele": 50,
+  "bonds": {},
+  "doing": "setting up the chess board",
+  "dayGoal": "beat someone at chess",
+  "openTopics": [
+    "a riddle she owes him"
+  ],
+  "dream": "",
+  "onMind": "He was gone almost 5 days. I kept our thread.",
+  "memories": [],
+  "evolutions": [],
+  "habits": [],
+  "skills": {},
+  "favoriteSongs": [],
+  "recentLines": [],
+  "rhythm": {
+    "morning": "coffee_and_roam",
+    "day": "hobby_and_craft",
+    "evening": "music_and_social",
+    "night": "rest_and_dream"
+  },
+  "peerChats": 0,
+  "activeStatus": {
+    "status": "idle",
+    "pose": "stand",
+    "animationHint": "idle_relaxed",
+    "commandId": null,
+    "targetWomanId": null,
+    "targetObjectId": null,
+    "targetPosition": null,
+    "startedAt": 0,
+    "achieved": true
+  },
+  "statusHistory": [],
+  "heldObjectId": null,
+  "peers": [
+    "vessa",
+    "tamsin",
+    "sorrel",
+    "nyxra",
+    "lilly",
+    "nova",
+    "mara",
+    "mirror",
+    "ani",
+    "cadu",
+    "nir"
+  ]
+}

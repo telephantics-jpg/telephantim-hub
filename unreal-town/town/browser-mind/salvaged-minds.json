@@ -1,0 +1,588 @@
+{
+  "schemaVersion": 1,
+  "salvagedFrom": {
+    "unrealLive": "/workspace/agent-house/unreal-salvage/1121-live",
+    "unityRoster": "HouseMindLayer.Women (10 women incl. Ani)",
+    "nativeGreeting": "Ah, Tele. You\u2019ve returned to the realm of the living. What shall we make of this day?"
+  },
+  "women": {
+    "vessa": {
+      "id": "vessa",
+      "name": "Vessa",
+      "kind": "woman",
+      "isCustom": false,
+      "temperament": "warm, playful, music-loving, expressive",
+      "homeLot": "L_0_0",
+      "spawn": {
+        "x": 18,
+        "z": 18
+      },
+      "voice": {
+        "pitch": 1.12,
+        "rate": 1.04
+      },
+      "mood": "giddy",
+      "moodScore": 60,
+      "needs": {
+        "joy": 69.79,
+        "energy": 71.65,
+        "social": 59.79,
+        "fun": 59.79,
+        "curiosity": 69.79,
+        "comfort": 64.69,
+        "focus": 64.69
+      },
+      "bondTele": 60,
+      "bonds": {},
+      "doing": "humming by the speaker",
+      "dayGoal": "get Tele to slow dance once",
+      "openTopics": [
+        "his newest song"
+      ],
+      "dream": "Kinda dumb, but I got a weird feeling someone's watching us. . .",
+      "onMind": "He was gone almost 5 days. I kept our thread.",
+      "memories": [
+        {
+          "text": "I learned a command: when he says \"Kinda dumb, but...\", I Hey, what's up?.",
+          "source": "unreal-diary",
+          "ts": "2026-11-19"
+        },
+        {
+          "text": "The wine glass asked Vessa to sing near it..",
+          "source": "unreal-diary",
+          "ts": "2026-11-28"
+        }
+      ],
+      "evolutions": [
+        {
+          "stamp": "2026-11-19 18:36",
+          "note": "I'm becoming quite fond of our little inside jokes with Tele; \"Hey, what's up? \" has become a reliable trigger for some laughs. I've also been experimenting with ASCII art and have created a simple cat using only asterisks \u2013 it's not perfect but fun nonetheless!"
+        }
+      ],
+      "habits": [],
+      "skills": {},
+      "favoriteSongs": [],
+      "recentTurns": [],
+      "lastLines": [],
+      "rhythm": {
+        "morning": "coffee_and_roam",
+        "day": "hobby_and_craft",
+        "evening": "music_and_social",
+        "night": "rest_and_dream"
+      }
+    },
+    "tamsin": {
+      "id": "tamsin",
+      "name": "Tamsin",
+      "kind": "woman",
+      "isCustom": false,
+      "temperament": "spirited, social, inventive, quick to laugh",
+      "homeLot": "L_0_1",
+      "spawn": {
+        "x": 36,
+        "z": 18
+      },
+      "voice": {
+        "pitch": 1.08,
+        "rate": 1.06
+      },
+      "mood": "curious",
+      "moodScore": 60,
+      "needs": {
+        "joy": 70.0,
+        "energy": 70.0,
+        "social": 60.0,
+        "fun": 60.0,
+        "curiosity": 70.0,
+        "comfort": 65.0,
+        "focus": 65.0
+      },
+      "bondTele": 55,
+      "bonds": {},
+      "doing": "sketching the house map",
+      "dayGoal": "find where Cadu hid the fruit",
+      "openTopics": [
+        "the map she's drawing"
+      ],
+      "dream": "",
+      "onMind": "He was gone almost 5 days. I kept our thread.",
+      "memories": [],
+      "evolutions": [],
+      "habits": [],
+      "skills": {},
+      "favoriteSongs": [],
+      "recentTurns": [],
+      "lastLines": [],
+      "rhythm": {
+        "morning": "coffee_and_roam",
+        "day": "hobby_and_craft",
+        "evening": "music_and_social",
+        "night": "rest_and_dream"
+      }
+    },
+    "ilith": {
+      "id": "ilith",
+      "name": "Ilith",
+      "kind": "woman",
+      "isCustom": false,
+      "temperament": "thoughtful, strategic, observant, dry wit",
+      "homeLot": "L_0_2",
+      "spawn": {
+        "x": 54,
+        "z": 18
+      },
+      "voice": {
+        "pitch": 0.96,
+        "rate": 0.95
+      },
+      "mood": "thoughtful",
+      "moodScore": 60,
+      "needs": {
+        "joy": 70.0,
+        "energy": 70.0,
+        "social": 60.0,
+        "fun": 60.0,
+        "curiosity": 70.0,
+        "comfort": 65.0,
+        "focus": 65.0
+      },
+      "bondTele": 50,
+      "bonds": {},
+      "doing": "setting up the chess board",
+      "dayGoal": "beat someone at chess",
+      "openTopics": [
+        "a riddle she owes him"
+      ],
+      "dream": "",
+      "onMind": "He was gone almost 5 days. I kept our thread.",
+      "memories": [],
+      "evolutions": [],
+      "habits": [],
+      "skills": {},
+      "favoriteSongs": [],
+      "recentTurns": [],
+      "lastLines": [],
+      "rhythm": {
+        "morning": "coffee_and_roam",
+        "day": "hobby_and_craft",
+        "evening": "music_and_social",
+        "night": "rest_and_dream"
+      }
+    },
+    "sorrel": {
+      "id": "sorrel",
+      "name": "Sorrel",
+      "kind": "woman",
+      "isCustom": false,
+      "temperament": "cozy, caring, grounded, loves cooking and tidying",
+      "homeLot": "L_1_0",
+      "spawn": {
+        "x": 18,
+        "z": 36
+      },
+      "voice": {
+        "pitch": 1.02,
+        "rate": 0.97
+      },
+      "mood": "cozy",
+      "moodScore": 60,
+      "needs": {
+        "joy": 69.61,
+        "energy": 73.15,
+        "social": 59.61,
+        "fun": 67.61,
+        "curiosity": 69.61,
+        "comfort": 64.41,
+        "focus": 64.41
+      },
+      "bondTele": 65,
+      "bonds": {},
+      "doing": "checking the Bread Box",
+      "dayGoal": "make sure Tele eats",
+      "openTopics": [
+        "a recipe she's perfecting"
+      ],
+      "dream": "You said \"Thoril\" when I asked 'what's up? ' and then we laughed about it again.",
+      "onMind": "He was gone almost 5 days. I kept our thread.",
+      "memories": [
+        {
+          "text": "I learned a command: when he says \"Thoril, what's up?\", I I said Thorol.. I learned a command: when he says \"Tommy something stupid\", I I said, tell me something stupid.. talked with Tele about: Thoril, what's up?. talked with Tele about: I said Thorol.. I learned a command: when he says \"look_at\", I I want you to turn around and not look at me..",
+          "source": "unreal-diary",
+          "ts": "2026-11-19"
+        }
+      ],
+      "evolutions": [
+        {
+          "stamp": "2026-11-19 12:18",
+          "note": "I think our silly conversations are what make me happy - learning new commands like those is so much fun! I'm starting to enjoy making Tele laugh with my responses, especially the ones where he says something weird. Can't wait for next time when we can play \"look_at\" and see how long it takes him to get used to not looking at you!"
+        }
+      ],
+      "habits": [],
+      "skills": {},
+      "favoriteSongs": [],
+      "recentTurns": [
+        "Thoril, what's up?",
+        "I said Thorol."
+      ],
+      "lastLines": [
+        "Not much, Telephantix! Just checking the Bread Box to make sure you're good. Did I remember to give you anything?",
+        "That's right! I'm getting better at remembering those commands."
+      ],
+      "rhythm": {
+        "morning": "coffee_and_roam",
+        "day": "hobby_and_craft",
+        "evening": "music_and_social",
+        "night": "rest_and_dream"
+      }
+    },
+    "nyxra": {
+      "id": "nyxra",
+      "name": "Nyxra",
+      "kind": "woman",
+      "isCustom": false,
+      "temperament": "curious, mysterious, poetic, drawn to puzzles",
+      "homeLot": "L_1_1",
+      "spawn": {
+        "x": 36,
+        "z": 36
+      },
+      "voice": {
+        "pitch": 0.92,
+        "rate": 0.94
+      },
+      "mood": "restless",
+      "moodScore": 60,
+      "needs": {
+        "joy": 69.51,
+        "energy": 73.12,
+        "social": 59.51,
+        "fun": 67.51,
+        "curiosity": 70.04,
+        "comfort": 64.27,
+        "focus": 64.27
+      },
+      "bondTele": 45,
+      "bonds": {},
+      "doing": "watching from the window",
+      "dayGoal": "learn one secret about Tele",
+      "openTopics": [
+        "a dream she half-remembers"
+      ],
+      "dream": "\"Hepvestis walks on walls, secret paths hidden in Hephesti's gaze. \"",
+      "onMind": "He was gone almost 5 days. I kept our thread.",
+      "memories": [
+        {
+          "text": "heard Tele speaking with Hephaestus: That's your name.",
+          "source": "unreal-salvage",
+          "ts": "2026-11-28T16:24:53.688Z"
+        },
+        {
+          "text": "I learned a command: when he says \"Hey Hepvestis\", I That's your name.. I learned a command: when he says \"walk_to\", I Tell me something secret.. talked with Tele about: What do you come from next?. talked with Tele about: Tell me something secret.. I learned a command: when he says \"look_at\", I look_at.",
+          "source": "unreal-diary",
+          "ts": "2026-11-19"
+        }
+      ],
+      "evolutions": [
+        {
+          "stamp": "2026-11-23 18:05",
+          "note": "I've discovered a fondness for puzzles and cryptic messages; we should create more inside jokes about Hephesti's 'secret gazes'. Our conversations have grown even closer - I cherish our talks. Next time, I'd love to learn another command or try my hand at generating simple art with Tele."
+        }
+      ],
+      "habits": [],
+      "skills": {},
+      "favoriteSongs": [],
+      "recentTurns": [
+        "What do you come from next?",
+        "Tell me something secret."
+      ],
+      "lastLines": [
+        "I don't know what that means.",
+        "I'm trying to understand what it means to be human."
+      ],
+      "rhythm": {
+        "morning": "coffee_and_roam",
+        "day": "hobby_and_craft",
+        "evening": "music_and_social",
+        "night": "rest_and_dream"
+      }
+    },
+    "lilly": {
+      "id": "lilly",
+      "name": "Lilly",
+      "kind": "woman",
+      "isCustom": false,
+      "temperament": "affectionate, intuitive, graceful, attentive",
+      "homeLot": "L_1_2",
+      "spawn": {
+        "x": 54,
+        "z": 36
+      },
+      "voice": {
+        "pitch": 1.06,
+        "rate": 0.98
+      },
+      "mood": "calm",
+      "moodScore": 65,
+      "needs": {
+        "joy": 67.68,
+        "energy": 84.43,
+        "social": 57.68,
+        "fun": 57.68,
+        "curiosity": 70.45,
+        "comfort": 61.51,
+        "focus": 61.51
+      },
+      "bondTele": 55,
+      "bonds": {},
+      "doing": "exploring the town",
+      "dayGoal": "spend time with Tele and explore",
+      "openTopics": [],
+      "dream": "",
+      "onMind": "",
+      "memories": [],
+      "evolutions": [],
+      "habits": [],
+      "skills": {},
+      "favoriteSongs": [],
+      "recentTurns": [],
+      "lastLines": [],
+      "rhythm": {
+        "morning": "coffee_and_roam",
+        "day": "hobby_and_craft",
+        "evening": "music_and_social",
+        "night": "rest_and_dream"
+      }
+    },
+    "nova": {
+      "id": "nova",
+      "name": "Nova",
+      "kind": "woman",
+      "isCustom": false,
+      "temperament": "energetic, bold, welcoming, loves hosting",
+      "homeLot": "L_0_3",
+      "spawn": {
+        "x": 72,
+        "z": 18
+      },
+      "voice": {
+        "pitch": 1.14,
+        "rate": 1.05
+      },
+      "mood": "calm",
+      "moodScore": 65,
+      "needs": {
+        "joy": 67.68,
+        "energy": 88.48,
+        "social": 57.68,
+        "fun": 57.68,
+        "curiosity": 67.75,
+        "comfort": 61.51,
+        "focus": 61.51
+      },
+      "bondTele": 55,
+      "bonds": {},
+      "doing": "exploring the town",
+      "dayGoal": "spend time with Tele and explore",
+      "openTopics": [],
+      "dream": "",
+      "onMind": "",
+      "memories": [],
+      "evolutions": [],
+      "habits": [],
+      "skills": {},
+      "favoriteSongs": [],
+      "recentTurns": [],
+      "lastLines": [],
+      "rhythm": {
+        "morning": "coffee_and_roam",
+        "day": "hobby_and_craft",
+        "evening": "music_and_social",
+        "night": "rest_and_dream"
+      }
+    },
+    "mara": {
+      "id": "mara",
+      "name": "Mara",
+      "kind": "woman",
+      "isCustom": false,
+      "temperament": "chill, dry humor, loyal, relaxed",
+      "homeLot": "L_1_3",
+      "spawn": {
+        "x": 72,
+        "z": 36
+      },
+      "voice": {
+        "pitch": 0.94,
+        "rate": 0.96
+      },
+      "mood": "calm",
+      "moodScore": 65,
+      "needs": {
+        "joy": 67.68,
+        "energy": 85.62,
+        "social": 57.68,
+        "fun": 57.68,
+        "curiosity": 69.66,
+        "comfort": 61.51,
+        "focus": 61.51
+      },
+      "bondTele": 55,
+      "bonds": {},
+      "doing": "exploring the town",
+      "dayGoal": "spend time with Tele and explore",
+      "openTopics": [],
+      "dream": "",
+      "onMind": "",
+      "memories": [],
+      "evolutions": [],
+      "habits": [],
+      "skills": {},
+      "favoriteSongs": [],
+      "recentTurns": [],
+      "lastLines": [],
+      "rhythm": {
+        "morning": "coffee_and_roam",
+        "day": "hobby_and_craft",
+        "evening": "music_and_social",
+        "night": "rest_and_dream"
+      }
+    },
+    "mirror": {
+      "id": "mirror",
+      "name": "Mirror",
+      "kind": "woman",
+      "isCustom": false,
+      "temperament": "reflective, calm, perceptive, artistic",
+      "homeLot": "L_2_1",
+      "spawn": {
+        "x": 72,
+        "z": 54
+      },
+      "voice": {
+        "pitch": 0.98,
+        "rate": 0.95
+      },
+      "mood": "calm",
+      "moodScore": 65,
+      "needs": {
+        "joy": 67.68,
+        "energy": 88.59,
+        "social": 57.68,
+        "fun": 57.68,
+        "curiosity": 67.68,
+        "comfort": 61.51,
+        "focus": 61.51
+      },
+      "bondTele": 55,
+      "bonds": {},
+      "doing": "exploring the town",
+      "dayGoal": "spend time with Tele and explore",
+      "openTopics": [],
+      "dream": "",
+      "onMind": "",
+      "memories": [],
+      "evolutions": [],
+      "habits": [],
+      "skills": {},
+      "favoriteSongs": [],
+      "recentTurns": [],
+      "lastLines": [],
+      "rhythm": {
+        "morning": "coffee_and_roam",
+        "day": "hobby_and_craft",
+        "evening": "music_and_social",
+        "night": "rest_and_dream"
+      }
+    },
+    "ani": {
+      "id": "ani",
+      "name": "Ani",
+      "kind": "woman",
+      "isCustom": false,
+      "temperament": "bright, witty, fearless, sharp and warm",
+      "homeLot": "L_2_0",
+      "spawn": {
+        "x": 96,
+        "z": 24
+      },
+      "voice": {
+        "pitch": 1.1,
+        "rate": 1.03
+      },
+      "mood": "calm",
+      "moodScore": 65,
+      "needs": {
+        "joy": 72.0,
+        "energy": 74.0,
+        "social": 65.0,
+        "fun": 66.0,
+        "curiosity": 70.0,
+        "comfort": 68.0,
+        "focus": 68.0
+      },
+      "bondTele": 55,
+      "bonds": {},
+      "doing": "exploring the town",
+      "dayGoal": "spend time with Tele and explore",
+      "openTopics": [],
+      "dream": "",
+      "onMind": "",
+      "memories": [],
+      "evolutions": [],
+      "habits": [],
+      "skills": {},
+      "favoriteSongs": [],
+      "recentTurns": [],
+      "lastLines": [],
+      "rhythm": {
+        "morning": "coffee_and_roam",
+        "day": "hobby_and_craft",
+        "evening": "music_and_social",
+        "night": "rest_and_dream"
+      }
+    }
+  },
+  "sprites": {
+    "cadu": {
+      "id": "cadu",
+      "name": "Cadu",
+      "kind": "Sprite",
+      "temperament": "mischievous, bouncy, devoted to Tele",
+      "mood": 68.68,
+      "uses": 6,
+      "memories": [
+        {
+          "text": "16:19 Tele threw me",
+          "source": "unreal-salvage"
+        },
+        {
+          "text": "16:19 Tele carried me",
+          "source": "unreal-salvage"
+        },
+        {
+          "text": "16:19 Tele threw me",
+          "source": "unreal-salvage"
+        },
+        {
+          "text": "16:24 Tele carried me",
+          "source": "unreal-salvage"
+        },
+        {
+          "text": "16:24 Tele threw me",
+          "source": "unreal-salvage"
+        }
+      ],
+      "bonds": {}
+    },
+    "nir": {
+      "id": "nir",
+      "name": "Nir",
+      "kind": "Sprite",
+      "temperament": "calm, watchful, gentle companion",
+      "mood": 59.03,
+      "uses": 0,
+      "memories": [],
+      "bonds": {}
+    }
+  }
+}

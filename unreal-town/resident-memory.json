@@ -1,0 +1,292 @@
+{
+ "v": 1,
+ "updatedAt": 1798060394605,
+ "residents": {
+  "nir": {
+   "rules": [],
+   "facts": [],
+   "styleBias": {
+    "up": 0,
+    "down": 0,
+    "brevity": 0,
+    "direct": 0,
+    "lengthPref": null,
+    "conjure": {},
+    "museForms": {},
+    "eagerness": 0,
+    "liked": [],
+    "disliked": []
+   },
+   "resetAt": 0,
+   "updatedAt": 0
+  },
+  "tamsin": {
+   "rules": [],
+   "facts": [],
+   "styleBias": {
+    "up": 0,
+    "down": 0,
+    "brevity": 0,
+    "direct": 0,
+    "lengthPref": null,
+    "conjure": {},
+    "museForms": {},
+    "eagerness": 0,
+    "liked": [],
+    "disliked": []
+   },
+   "resetAt": 0,
+   "updatedAt": 0
+  },
+  "ani": {
+   "rules": [],
+   "facts": [],
+   "styleBias": {
+    "up": 0,
+    "down": 0,
+    "brevity": 0,
+    "direct": 0,
+    "lengthPref": null,
+    "conjure": {},
+    "museForms": {},
+    "eagerness": 0,
+    "liked": [],
+    "disliked": []
+   },
+   "resetAt": 0,
+   "updatedAt": 0
+  },
+  "lilly": {
+   "rules": [],
+   "facts": [],
+   "styleBias": {
+    "up": 0,
+    "down": 0,
+    "brevity": 0,
+    "direct": 0,
+    "lengthPref": null,
+    "conjure": {},
+    "museForms": {},
+    "eagerness": 0,
+    "liked": [],
+    "disliked": []
+   },
+   "resetAt": 0,
+   "updatedAt": 0
+  },
+  "nova": {
+   "rules": [],
+   "facts": [],
+   "styleBias": {
+    "up": 0,
+    "down": 0,
+    "brevity": 0,
+    "direct": 0,
+    "lengthPref": null,
+    "conjure": {},
+    "museForms": {},
+    "eagerness": 0,
+    "liked": [],
+    "disliked": []
+   },
+   "resetAt": 0,
+   "updatedAt": 0
+  },
+  "nyxra": {
+   "rules": [],
+   "facts": [],
+   "styleBias": {
+    "up": 0,
+    "down": 0,
+    "brevity": 0,
+    "direct": 0,
+    "lengthPref": null,
+    "conjure": {},
+    "museForms": {},
+    "eagerness": 0,
+    "liked": [],
+    "disliked": []
+   },
+   "resetAt": 0,
+   "updatedAt": 0
+  },
+  "mara": {
+   "rules": [],
+   "facts": [],
+   "styleBias": {
+    "up": 0,
+    "down": 0,
+    "brevity": 0,
+    "direct": 0,
+    "lengthPref": null,
+    "conjure": {},
+    "museForms": {},
+    "eagerness": 0,
+    "liked": [],
+    "disliked": []
+   },
+   "resetAt": 0,
+   "updatedAt": 0
+  },
+  "cadu": {
+   "rules": [],
+   "facts": [],
+   "styleBias": {
+    "up": 0,
+    "down": 0,
+    "brevity": 0,
+    "direct": 0,
+    "lengthPref": null,
+    "conjure": {},
+    "museForms": {},
+    "eagerness": 0,
+    "liked": [],
+    "disliked": []
+   },
+   "resetAt": 0,
+   "updatedAt": 0
+  },
+  "vessa": {
+   "rules": [],
+   "facts": [],
+   "styleBias": {
+    "up": 0,
+    "down": 0,
+    "brevity": 0,
+    "direct": 0,
+    "lengthPref": null,
+    "conjure": {},
+    "museForms": {},
+    "eagerness": 0,
+    "liked": [],
+    "disliked": []
+   },
+   "resetAt": 0,
+   "updatedAt": 0
+  },
+  "vex": {
+   "rules": [],
+   "facts": [],
+   "styleBias": {
+    "up": 0,
+    "down": 0,
+    "brevity": 0,
+    "direct": 0,
+    "lengthPref": null,
+    "conjure": {},
+    "museForms": {},
+    "eagerness": 0,
+    "liked": [],
+    "disliked": []
+   },
+   "resetAt": 0,
+   "updatedAt": 0
+  },
+  "sera": {
+   "rules": [],
+   "facts": [],
+   "styleBias": {
+    "up": 0,
+    "down": 0,
+    "brevity": 0,
+    "direct": 0,
+    "lengthPref": null,
+    "conjure": {},
+    "museForms": {},
+    "eagerness": 0,
+    "liked": [],
+    "disliked": []
+   },
+   "resetAt": 0,
+   "updatedAt": 0
+  },
+  "sorrel": {
+   "rules": [],
+   "facts": [],
+   "styleBias": {
+    "up": 0,
+    "down": 0,
+    "brevity": 0,
+    "direct": 0,
+    "lengthPref": null,
+    "conjure": {},
+    "museForms": {},
+    "eagerness": 0,
+    "liked": [],
+    "disliked": []
+   },
+   "resetAt": 0,
+   "updatedAt": 0
+  },
+  "muse": {
+   "rules": [],
+   "facts": [],
+   "styleBias": {
+    "up": 0,
+    "down": 0,
+    "brevity": 0,
+    "direct": 0,
+    "lengthPref": null,
+    "conjure": {},
+    "museForms": {},
+    "eagerness": 0,
+    "liked": [],
+    "disliked": []
+   },
+   "resetAt": 0,
+   "updatedAt": 0
+  },
+  "ilith": {
+   "rules": [],
+   "facts": [],
+   "styleBias": {
+    "up": 0,
+    "down": 0,
+    "brevity": 0,
+    "direct": 0,
+    "lengthPref": null,
+    "conjure": {},
+    "museForms": {},
+    "eagerness": 0,
+    "liked": [],
+    "disliked": []
+   },
+   "resetAt": 0,
+   "updatedAt": 0
+  },
+  "lyra": {
+   "rules": [],
+   "facts": [],
+   "styleBias": {
+    "up": 0,
+    "down": 0,
+    "brevity": 0,
+    "direct": 0,
+    "lengthPref": null,
+    "conjure": {},
+    "museForms": {},
+    "eagerness": 0,
+    "liked": [],
+    "disliked": []
+   },
+   "resetAt": 0,
+   "updatedAt": 0
+  }
+ },
+ "aliases": [
+  {
+   "phrase": "make yourself more comfortable water people",
+   "intent": "conjure",
+   "arg": null,
+   "w": 1,
+   "at": 1798060394605
+  },
+  {
+   "phrase": "can any of you just wait for a minute",
+   "intent": "stay_here",
+   "arg": null,
+   "w": 1,
+   "at": 1798053582234
+  }
+ ]
+}

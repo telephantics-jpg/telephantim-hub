@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "tabulaId": "tamsin",
+  "id": "tamsin",
+  "name": "Tamsin",
+  "kind": "woman",
+  "temperament": "spirited, social, inventive, quick to laugh",
+  "homeLot": "L_0_3",
+  "seedHomeLot": "L_0_1",
+  "home": {
+    "id": "home_tamsin",
+    "display": "Tamsin's House",
+    "lot": "L_0_3",
+    "footprint_m": [
+      8,
+      10
+    ],
+    "storeys": 1,
+    "personal_room": "planning_studio"
+  },
+  "position": {
+    "x": 36,
+    "z": 18
+  },
+  "spawn": {
+    "x": 36,
+    "z": 18
+  },
+  "voice": {
+    "pitch": 1.08,
+    "rate": 1.06
+  },
+  "mood": "curious",
+  "moodScore": 60,
+  "needs": {
+    "joy": 70.0,
+    "energy": 70.0,
+    "social": 60.0,
+    "fun": 60.0,
+    "curiosity": 70.0,
+    "comfort": 65.0,
+    "focus": 65.0
+  },
+  "bondTele": 55,
+  "bonds": {},
+  "doing": "sketching the house map",
+  "dayGoal": "find where Cadu hid the fruit",
+  "openTopics": [
+    "the map she's drawing"
+  ],
+  "dream": "",
+  "onMind": "He was gone almost 5 days. I kept our thread.",
+  "memories": [],
+  "evolutions": [],
+  "habits": [],
+  "skills": {},
+  "favoriteSongs": [],
+  "recentLines": [],
+  "rhythm": {
+    "morning": "coffee_and_roam",
+    "day": "hobby_and_craft",
+    "evening": "music_and_social",
+    "night": "rest_and_dream"
+  },
+  "peerChats": 0,
+  "activeStatus": {
+    "status": "idle",
+    "pose": "stand",
+    "animationHint": "idle_relaxed",
+    "commandId": null,
+    "targetWomanId": null,
+    "targetObjectId": null,
+    "targetPosition": null,
+    "startedAt": 0,
+    "achieved": true
+  },
+  "statusHistory": [],
+  "heldObjectId": null,
+  "peers": [
+    "vessa",
+    "ilith",
+    "sorrel",
+    "nyxra",
+    "lilly",
+    "nova",
+    "mara",
+    "mirror",
+    "ani",
+    "cadu",
+    "nir"
+  ]
+}

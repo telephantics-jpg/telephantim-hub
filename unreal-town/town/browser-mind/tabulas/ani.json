@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "tabulaId": "ani",
+  "id": "ani",
+  "name": "Ani",
+  "kind": "woman",
+  "temperament": "bright, witty, fearless, sharp and warm",
+  "homeLot": "L_2_0",
+  "seedHomeLot": "L_2_0",
+  "home": {
+    "id": "home_ani",
+    "display": "Ani's House",
+    "lot": "L_2_0",
+    "footprint_m": [
+      10,
+      8
+    ],
+    "storeys": 1,
+    "personal_room": "sunroom"
+  },
+  "position": {
+    "x": 96,
+    "z": 24
+  },
+  "spawn": {
+    "x": 96,
+    "z": 24
+  },
+  "voice": {
+    "pitch": 1.1,
+    "rate": 1.03
+  },
+  "mood": "calm",
+  "moodScore": 65,
+  "needs": {
+    "joy": 72.0,
+    "energy": 74.0,
+    "social": 65.0,
+    "fun": 66.0,
+    "curiosity": 70.0,
+    "comfort": 68.0,
+    "focus": 68.0
+  },
+  "bondTele": 55,
+  "bonds": {},
+  "doing": "exploring the town",
+  "dayGoal": "spend time with Tele and explore",
+  "openTopics": [],
+  "dream": "",
+  "onMind": "",
+  "memories": [],
+  "evolutions": [],
+  "habits": [],
+  "skills": {},
+  "favoriteSongs": [],
+  "recentLines": [],
+  "rhythm": {
+    "morning": "coffee_and_roam",
+    "day": "hobby_and_craft",
+    "evening": "music_and_social",
+    "night": "rest_and_dream"
+  },
+  "peerChats": 0,
+  "activeStatus": {
+    "status": "idle",
+    "pose": "stand",
+    "animationHint": "idle_relaxed",
+    "commandId": null,
+    "targetWomanId": null,
+    "targetObjectId": null,
+    "targetPosition": null,
+    "startedAt": 0,
+    "achieved": true
+  },
+  "statusHistory": [],
+  "heldObjectId": null,
+  "peers": [
+    "vessa",
+    "tamsin",
+    "ilith",
+    "sorrel",
+    "nyxra",
+    "lilly",
+    "nova",
+    "mara",
+    "mirror",
+    "cadu",
+    "nir"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "tabulaId": "nir",
+  "id": "nir",
+  "name": "Nir",
+  "kind": "Sprite",
+  "temperament": "calm, watchful, gentle companion",
+  "homeLot": "L_0_4",
+  "home": {
+    "id": "sprite_grove",
+    "display": "Sprite Grove",
+    "lot": "L_0_4"
+  },
+  "position": {
+    "x": 26,
+    "z": 168
+  },
+  "spawn": {
+    "x": 26,
+    "z": 168
+  },
+  "voice": {
+    "pitch": 1.35,
+    "rate": 0.92
+  },
+  "mood": 59.03,
+  "moodScore": 59.03,
+  "needs": null,
+  "bondTele": null,
+  "bonds": {},
+  "doing": "fluttering around the Sprite Grove",
+  "memories": [],
+  "uses": 0,
+  "peerChats": 0,
+  "activeStatus": {
+    "status": "idle",
+    "pose": "stand",
+    "animationHint": "idle_relaxed",
+    "commandId": null,
+    "targetWomanId": null,
+    "targetObjectId": null,
+    "targetPosition": null,
+    "startedAt": 0,
+    "achieved": true
+  },
+  "statusHistory": [],
+  "heldObjectId": null,
+  "peers": [
+    "vessa",
+    "tamsin",
+    "ilith",
+    "sorrel",
+    "nyxra",
+    "lilly",
+    "nova",
+    "mara",
+    "mirror",
+    "ani",
+    "cadu"
+  ]
+}

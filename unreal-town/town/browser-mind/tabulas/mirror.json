@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "tabulaId": "mirror",
+  "id": "mirror",
+  "name": "Mirror",
+  "kind": "woman",
+  "temperament": "reflective, calm, perceptive, artistic",
+  "homeLot": "L_3_3",
+  "seedHomeLot": "L_2_1",
+  "home": {
+    "id": "home_mirror",
+    "display": "Mirror's House",
+    "lot": "L_3_3",
+    "footprint_m": [
+      10,
+      12
+    ],
+    "storeys": 1,
+    "personal_room": "gallery"
+  },
+  "position": {
+    "x": 72,
+    "z": 54
+  },
+  "spawn": {
+    "x": 72,
+    "z": 54
+  },
+  "voice": {
+    "pitch": 0.98,
+    "rate": 0.95
+  },
+  "mood": "calm",
+  "moodScore": 65,
+  "needs": {
+    "joy": 67.68,
+    "energy": 88.59,
+    "social": 57.68,
+    "fun": 57.68,
+    "curiosity": 67.68,
+    "comfort": 61.51,
+    "focus": 61.51
+  },
+  "bondTele": 55,
+  "bonds": {},
+  "doing": "exploring the town",
+  "dayGoal": "spend time with Tele and explore",
+  "openTopics": [],
+  "dream": "",
+  "onMind": "",
+  "memories": [],
+  "evolutions": [],
+  "habits": [],
+  "skills": {},
+  "favoriteSongs": [],
+  "recentLines": [],
+  "rhythm": {
+    "morning": "coffee_and_roam",
+    "day": "hobby_and_craft",
+    "evening": "music_and_social",
+    "night": "rest_and_dream"
+  },
+  "peerChats": 0,
+  "activeStatus": {
+    "status": "idle",
+    "pose": "stand",
+    "animationHint": "idle_relaxed",
+    "commandId": null,
+    "targetWomanId": null,
+    "targetObjectId": null,
+    "targetPosition": null,
+    "startedAt": 0,
+    "achieved": true
+  },
+  "statusHistory": [],
+  "heldObjectId": null,
+  "peers": [
+    "vessa",
+    "tamsin",
+    "ilith",
+    "sorrel",
+    "nyxra",
+    "lilly",
+    "nova",
+    "mara",
+    "ani",
+    "cadu",
+    "nir"
+  ]
+}

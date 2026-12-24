@@ -1,0 +1,157 @@
+[
+    {
+        "url": "Engine/Config/StagedBuild_UnrealTownWeb.ini",
+        "size": 3,
+        "sha1": "57218c316b6921e2cd61027a2387edc31a2d9471",
+        "br": 0
+    },
+    {
+        "url": "Engine/Content/Renderer/TessellationTable.bin",
+        "size": 259568,
+        "sha1": "3a3402ca2d3531ab8352c818ea1181288bd78c72",
+        "br": 100032
+    },
+    {
+        "url": "Engine/GlobalShaderCache-SP_WEBGPU_ES3_1_DEFERRED.bin",
+        "size": 844196,
+        "sha1": "7b539e285516f22b429ef277550aebef3a268829",
+        "br": 102232,
+        "tier": "deferred"
+    },
+    {
+        "url": "UnrealTownWeb/Binaries/Wasm/UnrealTownWeb-Wasm-Shipping.js",
+        "size": 279424,
+        "sha1": "d6a1b2a63b9e0e904a060db845a4226e44baa4f9",
+        "br": 55617
+    },
+    {
+        "url": "UnrealTownWeb/Binaries/Wasm/UnrealTownWeb-Wasm-Shipping.wasm",
+        "size": 146799070,
+        "sha1": "00089f9cd73d7dae4db8ac3c1e9530ba5a57ab70",
+        "br": 27041120,
+        "code": "e73acb97f62ce97d2f5b366fb5903798ff9d6f71",
+        "parts": [
+            {
+                "url": "UnrealTownWeb/Binaries/Wasm/UnrealTownWeb-Wasm-Shipping.wasm.part00",
+                "size": 94371840,
+                "sha1": "f36b3386c28dc194d4ab33a98d0f3acfbede9000"
+            },
+            {
+                "url": "UnrealTownWeb/Binaries/Wasm/UnrealTownWeb-Wasm-Shipping.wasm.part01",
+                "size": 52427230,
+                "sha1": "134e185871a351db12804facaeace2565fec662b"
+            }
+        ]
+    },
+    {
+        "url": "UnrealTownWeb/Content/Paks/ASTC/UnrealTownWeb-Wasm_ASTC.pak",
+        "size": 9321974,
+        "sha1": "752938ff57d6a11a885a86e6e7439b458fe111f5",
+        "br": 0,
+        "set": "astc"
+    },
+    {
+        "url": "UnrealTownWeb/Content/Paks/ASTC/UnrealTownWeb-Wasm_ASTC.ucas",
+        "size": 225918640,
+        "sha1": "88cd0b8138d5ad15711344abf5badb35dbc3d49d",
+        "br": 0,
+        "set": "astc",
+        "parts": [
+            {
+                "url": "UnrealTownWeb/Content/Paks/ASTC/UnrealTownWeb-Wasm_ASTC.ucas.part00",
+                "size": 94371840,
+                "sha1": "7e26c7ab49fcec943adfec498c0eefd1e727a4a2"
+            },
+            {
+                "url": "UnrealTownWeb/Content/Paks/ASTC/UnrealTownWeb-Wasm_ASTC.ucas.part01",
+                "size": 94371840,
+                "sha1": "a1f6eeb6624651d5b85ea916ec322b0fa749070f"
+            },
+            {
+                "url": "UnrealTownWeb/Content/Paks/ASTC/UnrealTownWeb-Wasm_ASTC.ucas.part02",
+                "size": 37174960,
+                "sha1": "2cb4ce3fb88142b190e69bb1d14a926beae7cd4e"
+            }
+        ]
+    },
+    {
+        "url": "UnrealTownWeb/Content/Paks/ASTC/UnrealTownWeb-Wasm_ASTC.utoc",
+        "size": 217322,
+        "sha1": "972a30dc08f815691f0bbb394515fe5c003c7c39",
+        "br": 100489,
+        "set": "astc"
+    },
+    {
+        "url": "UnrealTownWeb/Content/Paks/UnrealTownWeb-Wasm.pak",
+        "size": 9321974,
+        "sha1": "c5c7dd605e820cf8d86c1fe415259dcb6a2a5156",
+        "br": 0,
+        "set": "bc"
+    },
+    {
+        "url": "UnrealTownWeb/Content/Paks/UnrealTownWeb-Wasm.ucas",
+        "size": 145883440,
+        "sha1": "09b7e98322716ce2b716ac83adc1bb630fb0431f",
+        "br": 0,
+        "set": "bc",
+        "parts": [
+            {
+                "url": "UnrealTownWeb/Content/Paks/UnrealTownWeb-Wasm.ucas.part00",
+                "size": 94371840,
+                "sha1": "15e7ab32392baa1e8084b14a4eae3bd073166da0"
+            },
+            {
+                "url": "UnrealTownWeb/Content/Paks/UnrealTownWeb-Wasm.ucas.part01",
+                "size": 51511600,
+                "sha1": "3903a4a28e2cc8b01dc480138ba95bb8181e320b"
+            }
+        ]
+    },
+    {
+        "url": "UnrealTownWeb/Content/Paks/UnrealTownWeb-Wasm.utoc",
+        "size": 199874,
+        "sha1": "351414c912fcc231502e93314892a7aea3b81f28",
+        "br": 94860,
+        "set": "bc"
+    },
+    {
+        "url": "UnrealTownWeb/Content/Paks/global.ucas",
+        "size": 16,
+        "sha1": "e129f27c5103bc5cc44bcdf0a15e160d445066ff",
+        "br": 0
+    },
+    {
+        "url": "UnrealTownWeb/Content/Paks/global.utoc",
+        "size": 206,
+        "sha1": "feefe947075479c18ecefc4229e5e36a5e043313",
+        "br": 0
+    },
+    {
+        "url": "UnrealTownWeb/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode",
+        "size": 5629296,
+        "sha1": "23bf3ffe72d527d970cbe0615746b1423d306b30",
+        "br": 2732801,
+        "tier": "deferred"
+    },
+    {
+        "url": "UnrealTownWeb/Content/ShaderArchive-UnrealTownWeb-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode",
+        "size": 1895743,
+        "sha1": "ccfcf6506b05663e8e7a70b863d74c7848dd7bc7",
+        "br": 0,
+        "tier": "deferred"
+    },
+    {
+        "url": "UnrealTownWeb/Content/ShaderTypeInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo",
+        "size": 23192,
+        "sha1": "1795fc74ee4be3bb44f80d69b5936d2d42c8909d",
+        "br": 7338,
+        "tier": "deferred"
+    },
+    {
+        "url": "UnrealTownWeb/Content/ShaderTypeInfo-UnrealTownWeb-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo",
+        "size": 7704,
+        "sha1": "899b1fbde2ac375d7d90ccd336552ac77f4dc713",
+        "br": 0,
+        "tier": "deferred"
+    }
+]

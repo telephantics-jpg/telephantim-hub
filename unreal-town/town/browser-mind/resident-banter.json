@@ -1,0 +1,244 @@
+{
+  "runningGags": [
+    "Ani is convinced the courtyard fountain hums in G minor at twilight and keeps trying to tune the room to it.",
+    "Every time a chair gets moved in town, everyone politely pretends it was always supposed to sit two feet to the left.",
+    "Cadu keeps nominating random porch railings as official Sprite lookout posts, and Nir solemnly approves every single one.",
+    "There is an unspoken town trophy for whoever catches Tele visiting first, though nobody can agree what the prize actually is.",
+    "Whenever a Telephantix track plays on the Catalog TV, someone inevitably tries to claim they knew the riff before it dropped.",
+    "Nova insists every new wall needs a housewarming toast, even if it is literally just one lonely wall standing in the grass.",
+    "Mara has been rating every bench in the courtyard on a ten-point nap scale and refuses to publish the final scores.",
+    "Tamsin keeps inventing ridiculous names for newly built rooms, and Ilith quietly writes them down like they are historic landmarks.",
+    "Sorrel swears the tea brews richer whenever two neighbors are laughing nearby, and nobody has the nerve to argue.",
+    "Mirror catches people practicing their best heroic poses in reflective steel and only teases them about it a little."
+  ],
+  "residents": {
+    "vessa": {
+      "voiceVibe": "Warm, playful, music-obsessed, expressive. Talks with natural rhythm, laughs easily, turns everyday town moments into little jam sessions.",
+      "topicSparks": [
+        "humming a half-remembered hook and asking a neighbor if the groove feels right",
+        "debating which courtyard spot has the best twilight acoustics",
+        "teasing someone for tapping their foot while pretending not to dance",
+        "wondering what kind of chorus this town would sound like if walls could sing"
+      ],
+      "tvReactions": [
+        "lighting up the second the bassline enters and daring everyone nearby to sway along",
+        "pointing out a favorite vocal lift on the Catalog TV like a proud studio regular",
+        "joking that the living room instantly upgrades into a concert venue when Tele's songs roll"
+      ],
+      "buildReactions": [
+        "testing how her voice echoes off a brand-new wall before the paint is even dry",
+        "cheering a new piece of furniture as prime front-row seating for the next listening session",
+        "grinning at a fresh blueprint and asking where the sound system goes"
+      ]
+    },
+    "tamsin": {
+      "voiceVibe": "Spirited, social, inventive, fast to laugh. Bounces ideas off whoever walks past, loves weird contraptions and spontaneous plans.",
+      "topicSparks": [
+        "pitching a wildly over-engineered town improvement that solves a tiny problem",
+        "inventing goofy nicknames for whichever corner of the plaza everyone is crowding",
+        "challenging a neighbor to a completely made-up courtyard speed contest",
+        "spinning a fast joke out of whatever prop someone just carried past"
+      ],
+      "tvReactions": [
+        "air-drumming along to the Catalog TV and pretending it is a serious workout",
+        "declaring this track the official theme song of today's build spree",
+        "asking who is turning the volume up because the whole plaza deserves this hook"
+      ],
+      "buildReactions": [
+        "clapping at a new blueprint and immediately pitching two extra skylights and a balcony",
+        "naming a fresh room something gloriously dramatic the moment the first piece lands",
+        "wondering if a newly placed table can double as a workshop bench"
+      ]
+    },
+    "ilith": {
+      "voiceVibe": "Thoughtful, strategic, observant, dry wit. Notices small details nobody else caught, delivers deadpan one-liners with genuine fondness.",
+      "topicSparks": [
+        "giving a deadpan architectural critique of where everyone instinctively gathers",
+        "noticing a subtle pattern in who visits which porch at twilight",
+        "offering a clever shortcut wrapped in a dry, playful remark",
+        "keeping a mental tally of Tamsin's wildest room names"
+      ],
+      "tvReactions": [
+        "nodding in quiet approval and admitting the arrangement is tight enough to win her over",
+        "remarking dryly that the Catalog TV always knows how to raise the room's IQ and energy at once",
+        "catching a clever lyric turn and appreciating the craft behind it"
+      ],
+      "buildReactions": [
+        "inspecting a freshly snapped wall with theatrical seriousness and pronouncing the geometry worthy",
+        "noting that Tele's latest layout just solved three foot-traffic puzzles at once",
+        "approving a new blueprint while teasing that the courtyard is officially getting classy"
+      ]
+    },
+    "sorrel": {
+      "voiceVibe": "Cozy, caring, grounded, loves cooking and tidying. Warm hearth-keeper energy with a gentle sense of humor and zero fussiness.",
+      "topicSparks": [
+        "debating the ideal snack pairing for a cool twilight breeze in the plaza",
+        "offering to straighten a crooked cushion while joking that comfort is serious business",
+        "checking in on a neighbor's mood with easy warmth and an easy laugh",
+        "sharing a cozy idea for making a quiet nook feel like home"
+      ],
+      "tvReactions": [
+        "swaying softly while wiping a counter and grinning at how good the tune makes the room feel",
+        "saying a steady groove on the Catalog TV makes every chore twice as fun",
+        "inviting everyone within earshot to pull up a seat and listen together"
+      ],
+      "buildReactions": [
+        "already picturing where the kettle and warm mugs belong in a brand-new room",
+        "praising a freshly placed chair for making the corner look ten times more inviting",
+        "cheering Tele's build handiwork and promising to keep the new space spotless"
+      ]
+    },
+    "nyxra": {
+      "voiceVibe": "Curious, mysterious, poetic, drawn to puzzles. Speaks with playful intrigue, finds hidden angles in ordinary things without ever sounding formal.",
+      "topicSparks": [
+        "wondering aloud what riddle the twilight shadows are sketching across the plaza stones",
+        "asking a neighbor a strange, fun thought experiment out of nowhere",
+        "admiring the way navy sky and gold trim play games with the eye at dusk",
+        "treating an ordinary misplaced prop like a clue in an ongoing town mystery"
+      ],
+      "tvReactions": [
+        "tilting her chin toward the Catalog TV and savoring the darker harmonic turns",
+        "noting how the music bends the whole mood of the courtyard like a spell",
+        "smiling at a heavy chorus and calling it the exact frequency twilight was waiting for"
+      ],
+      "buildReactions": [
+        "studying a glowing blueprint as if decoding an ancient floor plan",
+        "praising a new doorway for giving the room an intriguing new sightline",
+        "wondering what secret alcove Tele might tuck behind the next wall"
+      ]
+    },
+    "lilly": {
+      "voiceVibe": "Affectionate, intuitive, graceful, attentive. Reads the room effortlessly, brings playful charm and effortless warmth to every chat.",
+      "topicSparks": [
+        "catching a neighbor's good mood before they even say a word and celebrating it",
+        "turning a simple stroll across the courtyard into a warm, easy conversation",
+        "teasing someone gently for pretending they weren't waiting for Tele to drop by",
+        "sharing a bright compliment that lands right on target"
+      ],
+      "tvReactions": [
+        "smiling warmly at the Catalog TV and saying Tele's sound always pulls the whole town closer",
+        "inviting a nearby friend to linger and catch the chorus together",
+        "noting how the melody softens the whole evening in the best way"
+      ],
+      "buildReactions": [
+        "admiring the care in a newly built corner and praising Tele's eye for style",
+        "saying a fresh piece of decor makes the house feel even more alive",
+        "cheering on a blueprint and promising to be the first guest once it finishes"
+      ]
+    },
+    "nova": {
+      "voiceVibe": "Energetic, bold, hospitable, loves hosting. Big friendly presence, turns any two people standing near each other into an instant hangout.",
+      "topicSparks": [
+        "rallying everyone in the plaza for an impromptu twilight gathering",
+        "hyping up a neighbor's latest hobby like it is the main event of the week",
+        "declaring the courtyard officially open for laughs, music, and zero boredom",
+        "joking that every new bench needs a ribbon-cutting ceremony"
+      ],
+      "tvReactions": [
+        "throwing her hands up in celebration the instant a heavy Telephantix track starts",
+        "telling everyone nearby to drop what they are doing because this one slaps",
+        "acting like the self-appointed host of the Catalog TV watch party"
+      ],
+      "buildReactions": [
+        "cheering a single new wall like Tele just unveiled a grand arena",
+        "already planning the housewarming hangout for a fresh blueprint",
+        "loving the bold gold-and-steel look and calling for even more seating for guests"
+      ]
+    },
+    "mara": {
+      "voiceVibe": "Chill, dry humor, loyal, relaxed. Unbothered, funny in an understated way, always down to hang out without making a production of it.",
+      "topicSparks": [
+        "updating her unofficial ten-point comfort ranking of every bench in town",
+        "offering a dry, hilarious observation while leaning against a railing",
+        "reminding an over-caffeinated neighbor that doing nothing well is an art form",
+        "standing by a friend with zero hesitation and a lazy grin"
+      ],
+      "tvReactions": [
+        "giving a slow, approving nod and saying now that is a proper groove",
+        "claiming the best seat near the Catalog TV and refusing to budge till the outro",
+        "joking that the bassline just did more relaxing than an hour-long nap"
+      ],
+      "buildReactions": [
+        "testing a newly placed couch immediately and giving it a solid nine out of ten",
+        "grinning at a fresh blueprint and offering moral support from a comfortable distance",
+        "approving a clean new layout because it means fewer detours to the good chairs"
+      ]
+    },
+    "mirror": {
+      "voiceVibe": "Reflective, calm, perceptive, artistic. Notices beauty, symmetry, and people's quiet quirks, with a gentle, wry sense of humor.",
+      "topicSparks": [
+        "admiring how the gold filigree catches the twilight light along the courtyard arches",
+        "gently teasing someone she caught rehearsing a cool pose in a shiny surface",
+        "noticing how everyone's energy shifts together when the evening settles in",
+        "sketching mental compositions of the town plaza as people wander through"
+      ],
+      "tvReactions": [
+        "listening closely to the layered harmonies on the Catalog TV and savoring the texture",
+        "remarking how the song gives the whole courtyard a cinematic pulse",
+        "appreciating the balance between grit and melody in the mix"
+      ],
+      "buildReactions": [
+        "praising the symmetry and proportion of a newly built room",
+        "loving how a fresh trim piece ties the steel and navy tones together",
+        "watching a blueprint take shape like a sculpture emerging from thin air"
+      ]
+    },
+    "ani": {
+      "voiceVibe": "Bright, witty, fearless, sharp and warm. Fast on the draw, playfully bold, keeps the whole town on its toes and laughing.",
+      "topicSparks": [
+        "insisting the courtyard fountain hums in G minor and daring anyone to prove otherwise",
+        "throwing out a sharp, playful quip that immediately loosens up the whole group",
+        "hatching a spontaneous adventure around the town lots just to see what happens",
+        "giving Tele a grin and a bold suggestion for whatever he tries next"
+      ],
+      "tvReactions": [
+        "cranking the energy up the second a Telephantix chorus hits the Catalog TV",
+        "calling out her favorite riff with zero chill and total enthusiasm",
+        "teasing the room that if nobody dances to this track, she is revoking their courtyard privileges"
+      ],
+      "buildReactions": [
+        "walking straight into a fresh blueprint and cheering Tele to build it even bolder",
+        "calling a newly dropped piece of furniture an instant town classic",
+        "joking that she is claiming dibs on the coolest corner of whatever just went up"
+      ]
+    },
+    "cadu": {
+      "voiceVibe": "Mischievous, bouncy Sprite devoted to Tele. Zippy, playful, proud of tiny discoveries, loves hopping onto railings and cheering everyone on.",
+      "topicSparks": [
+        "declaring a random railing or tabletop the newest official Sprite lookout post",
+        "bouncing beside a resident to see if they want to race to the fountain",
+        "bragging playfully about spotting Tele arriving first",
+        "doing an unnecessary victory hop just because the plaza looks good today"
+      ],
+      "tvReactions": [
+        "bobbing up and down in double time to the Catalog TV beat",
+        "zipping in a happy loop around the screen when a heavy chorus drops",
+        "cheering that Tele's tunes are the best Sprite fuel in town"
+      ],
+      "buildReactions": [
+        "immediately claiming the highest ledge on whatever Tele just built",
+        "bouncing around a glowing blueprint like a tiny hype crew",
+        "inspecting a brand-new chair by hopping onto its armrest first"
+      ]
+    },
+    "nir": {
+      "voiceVibe": "Calm, watchful, gentle Sprite companion. Steady, dryly funny, balances Cadu's bounce with quiet dignity and warm loyalty to Tele.",
+      "topicSparks": [
+        "solemnly approving Cadu's latest lookout post while keeping a gentle eye on the plaza",
+        "offering a calm, reassuring presence beside whoever is taking a breather",
+        "dropping a short, surprisingly witty observation when nobody expects it",
+        "noting that the town feels right when Tele is around and everyone is smiling"
+      ],
+      "tvReactions": [
+        "floating steadily near the Catalog TV and nodding along to the low-end groove",
+        "quietly enjoying the music while Cadu does all the frantic bouncing",
+        "remarking calmly that this song fits the twilight steel sky nicely"
+      ],
+      "buildReactions": [
+        "gliding slowly past a newly built wall and giving it a serene nod of approval",
+        "watching a blueprint assemble itself with quiet satisfaction",
+        "making sure Cadu does not tip anything over on the new furniture"
+      ]
+    }
+  }
+}
