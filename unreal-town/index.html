@@ -21,8 +21,17 @@
 /* v13b: on localhost / private LAN, if an old service worker still controls this page, unregister it and reload once so the reload runs controller-free */
 var h=location.hostname;var isLocal=(h==="localhost"||h==="127.0.0.1"||h==="[::1]"||h==="::1"||/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h));window.__townLocalHost=isLocal;
 if(isLocal&&"serviceWorker" in navigator){try{var swc=navigator.serviceWorker.controller;if(swc&&navigator.serviceWorker.getRegistrations){navigator.serviceWorker.getRegistrations().then(function(regs){return Promise.all(regs.map(function(r){return r.unregister().catch(function(){return false;});}));}).then(function(){var done=false;try{done=sessionStorage.getItem("__sw_cleared")==="1";}catch(e){}if(!done){var marked=false;try{sessionStorage.setItem("__sw_cleared","1");marked=sessionStorage.getItem("__sw_cleared")==="1";}catch(e){}if(marked){location.reload();}}},function(){});}}catch(e){}}
-/* v13b: mobile-only lightweight runtime CVars once window.ueExec is ready (never on desktop) */
-if(mob){var sent=false,tries=0;var iv=setInterval(function(){tries++;if(sent||tries>600){clearInterval(iv);return;}if(typeof window.ueExec!=="function")return;sent=true;clearInterval(iv);var cv=["t.MaxFPS 30","sg.ShadowQuality 0","sg.PostProcessQuality 0","sg.EffectsQuality 0","sg.FoliageQuality 0","r.VSync 0","r.AntiAliasingMethod 0","r.DefaultFeature.AntiAliasing 0","r.PostProcessAAQuality 0","r.TemporalAA.Upsampling 0","r.Tonemapper.Quality 0","r.BloomQuality 0","r.DefaultFeature.Bloom 0","r.MotionBlurQuality 0","r.DefaultFeature.MotionBlur 0","r.AmbientOcclusionLevels 0","r.DefaultFeature.AmbientOcclusion 0","r.ShadowQuality 0","r.Shadow.Virtual.Enable 0","r.ReflectionEnvironment 0","r.SSR.Quality 0","r.ScreenPercentage 38"];var ok=[];cv.forEach(function(c){try{window.ueExec(c);ok.push(c);}catch(e){}});window.__townMobileCVars=ok;try{console.log("PAGE MOBILE_CVARS "+ok.join("; "));}catch(e){}},500);}})();</script><script>
+/* v13b + HEP-42: mobile-only lightweight runtime CVars once window.ueExec is ready (never on desktop) */
+if(mob){try{document.documentElement.classList.add("town-mobile");}catch(e){}
+var cv=["t.MaxFPS 30","sg.ViewDistanceQuality 0","sg.AntiAliasingQuality 0","sg.ShadowQuality 0","sg.GlobalIlluminationQuality 0","sg.ReflectionQuality 0","sg.PostProcessQuality 0","sg.EffectsQuality 0","sg.FoliageQuality 0","sg.ShadingQuality 0","r.VSync 0","r.AntiAliasingMethod 0","r.DefaultFeature.AntiAliasing 0","r.PostProcessAAQuality 0","r.TemporalAA.Upsampling 0","r.Tonemapper.Quality 0","r.BloomQuality 0","r.DefaultFeature.Bloom 0","r.MotionBlurQuality 0","r.DefaultFeature.MotionBlur 0","r.AmbientOcclusionLevels 0","r.DefaultFeature.AmbientOcclusion 0","r.ShadowQuality 0","r.Shadow.Virtual.Enable 0","r.Shadow.CSM.MaxCascades 1","r.ContactShadows 0","r.ReflectionEnvironment 0","r.SSR.Quality 0","r.DynamicGlobalIlluminationMethod 0","r.ReflectionMethod 0","r.VolumetricFog 0","r.DepthOfFieldQuality 0","r.LensFlareQuality 0","r.SceneColorFringeQuality 0","r.ScreenPercentage 32"];
+var passes=0;
+function sendCv(){var ok=[];cv.forEach(function(c){try{window.ueExec(c);ok.push(c);}catch(e){}});passes++;window.__townMobileCVars=ok;window.__townMobileCVarPasses=passes;try{console.log("PAGE MOBILE_CVARS pass "+passes+": "+ok.length+" sent");}catch(e){}
+/* HEP-42: the town's -TownMobileDiet sets r.ScreenPercentage 75 and r.BloomQuality 1 when the director starts, which can undo an early pass; re-send a few times */
+if(passes<5){setTimeout(waitCv,4000);}}
+var tries=0,wv=null;
+function waitCv(){if(wv)return;wv=setInterval(function(){tries++;if(tries>900){clearInterval(wv);wv=null;return;}if(typeof window.ueExec!=="function")return;clearInterval(wv);wv=null;sendCv();},500);}
+waitCv();}
+})();</script><script>
 /* v5a: one-time cache upgrade for returning browsers with an older service worker / cache */
 (function () {
   try {
@@ -136,8 +145,8 @@ if(mob){var sent=false,tries=0;var iv=setInterval(function(){tries++;if(sent||tr
      the display's rate -->
 <meta name="ue-profile-ios" content="">
 <meta name="ue-profile-android" content="">
-<meta name="ue-args-ios" content="-TownMobileDiet -WebScreenPercentage=38"><!-- HEP-35 mobile diet -->
-<meta name="ue-args-android" content="-TownMobileDiet -WebScreenPercentage=38"><!-- HEP-35 mobile diet -->
+<meta name="ue-args-ios" content="-TownMobileDiet -WebQualityPreset=Low -WebScreenPercentage=32"><!-- HEP-35 mobile diet -->
+<meta name="ue-args-android" content="-TownMobileDiet -WebQualityPreset=Low -WebScreenPercentage=32"><!-- HEP-35 mobile diet -->
 <!-- Data cache (sw.js): when to ask for persistent storage (load|ready|never). The host turns the cache off for everyone by
      serving wasm-cache.json as {"sw": "off"} -->
 <meta name="ue-persist" content="load">
@@ -159,7 +168,7 @@ if(mob){var sent=false,tries=0;var iv=setInterval(function(){tries++;if(sent||tr
 <meta name="ue-end-link" content="">
 <meta name="ue-end-link-text" content="">
 <!-- An intro shell: a script the project stages (Build/Wasm/Template) that registers with ue.shell; empty: none -->
-<meta name="ue-shell" content="town/town-shell.js?v=13g">
+<meta name="ue-shell" content="town/town-shell.js?v=43a">
 <!-- Error reports (Docs/CrashReporting.md): an https endpoint (empty: none), when to send (ask|always), the upload format (json,
      the default: one JSON POST; crc: CrashReportClient's compressed upload, which the engine's crash pipeline takes) and whether the engine's
      ensures are reported too (1, with consent always), whether an out-of-memory stop is reported (1; 0: never).
@@ -332,7 +341,7 @@ td:first-child{white-space:nowrap;color:var(--accent);width:1%}
 <meta name="ue-audio-thread" content="1">
 <meta name="ue-audio-thread-ios26" content="0">
 <meta name="ue-memory64" content="lowered">
-<style id="town-fit">html,body,canvas,#canvas{width:100%!important;height:var(--vvh,100dvh)!important;max-height:var(--vvh,100dvh)!important}html,body{background:#1A2338!important;margin:0;padding:0;overflow:hidden!important}html,body{width:100vw!important}#rotate{display:none!important}</style><link rel="stylesheet" href="town/title_screen.css?v=14d"><style id="ue-engine-credit-style">.ue-engine-credit{margin:10px auto 0;font-size:clamp(12px,2.2vw,15px);font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#E8C77A;text-shadow:0 0 12px rgba(212,163,74,.35)}.ut-engine-credit{margin:-2px 0 14px;font-size:13px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#E8C77A;text-shadow:0 0 12px rgba(212,163,74,.35)}.ut-site-link{display:inline-block;margin-top:14px;font-size:13px;color:#C4D1E2;text-decoration:none;border-bottom:1px solid rgba(212,163,74,.55)}.ut-site-link:hover{color:#F2C36B}</style><style>.ut-title-gate{z-index:9999!important}</style><style id="ue-splash-cover">#cover #art{background:#141414 url("town/ue-splash.png") center top / 100% auto no-repeat!important}#cover #art .title{top:auto!important;bottom:4%}#cover-engine{display:none!important}#cover-title{color:#F2EDE4!important;font-size:clamp(18px,4cqh,30px)!important;letter-spacing:.14em!important;text-transform:uppercase}</style><style id="hep40-embed">html.town-embed .ut-site-link{display:none!important}</style><script id="hep40-embed-js">if(/[?&]embed=1(?:&|$)/.test(location.search)||window.self!==window.top){document.documentElement.classList.add("town-embed");}</script></head>
+<style id="town-fit">html,body,canvas,#canvas{width:100%!important;height:var(--vvh,100dvh)!important;max-height:var(--vvh,100dvh)!important}html,body{background:#1A2338!important;margin:0;padding:0;overflow:hidden!important}html,body{width:100vw!important}#rotate{display:none!important}</style><link rel="stylesheet" href="town/title_screen.css?v=42a"><style id="ue-engine-credit-style">.ue-engine-credit{margin:10px auto 0;font-size:clamp(12px,2.2vw,15px);font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#E8C77A;text-shadow:0 0 12px rgba(212,163,74,.35)}.ut-engine-credit{margin:-2px 0 14px;font-size:13px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#E8C77A;text-shadow:0 0 12px rgba(212,163,74,.35)}.ut-site-link{display:inline-block;margin-top:14px;font-size:13px;color:#C4D1E2;text-decoration:none;border-bottom:1px solid rgba(212,163,74,.55)}.ut-site-link:hover{color:#F2C36B}</style><style>.ut-title-gate{z-index:9999!important}</style><style id="ue-splash-cover">#cover #art{background:#141414 url("town/ue-splash.png") center top / 100% auto no-repeat!important}#cover #art .title{top:auto!important;bottom:4%}#cover-engine{display:none!important}#cover-title{color:#F2EDE4!important;font-size:clamp(18px,4cqh,30px)!important;letter-spacing:.14em!important;text-transform:uppercase}</style><style id="hep40-embed">html.town-embed .ut-site-link{display:none!important}</style><script id="hep40-embed-js">if(/[?&]embed=1(?:&|$)/.test(location.search)||window.self!==window.top){document.documentElement.classList.add("town-embed");}</script></head>
 <body>
 <!-- Site tab bar when Gilded Steel Town opens as its own page from the Town tab (?site=1) -->
 <nav id="site-town-tabs" aria-label="Switch world" style="display:none;position:fixed;z-index:100000;top:max(4px, env(safe-area-inset-top, 0px));left:50%;transform:translateX(-50%);gap:2px;padding:3px;border-radius:999px;background:rgba(13,19,32,.82);border:1px solid rgba(201,162,39,.45);font:600 12px system-ui,sans-serif"><a href="/" style="color:#f2f0eb;text-decoration:none;padding:5px 10px;border-radius:999px">Bio</a><a href="/2d.html" style="color:#f2f0eb;text-decoration:none;padding:5px 10px;border-radius:999px">2D</a><a href="/3d.html" style="color:#f2f0eb;text-decoration:none;padding:5px 10px;border-radius:999px">3D</a><a href="/unreal-town/?site=1" aria-current="page" style="color:#0d1320;background:#e8b84a;text-decoration:none;padding:5px 10px;border-radius:999px">Town</a><a href="/?world=relics" style="color:#f2f0eb;text-decoration:none;padding:5px 10px;border-radius:999px">Relics</a></nav>
@@ -419,7 +428,7 @@ for (const level of ['log', 'warn', 'error']) {
   var resolveEnter = null;
   window.ueStartGate = new Promise(function (resolve) { resolveEnter = resolve; });
   window.__townTitlePrefs = { soundEnabled: true, micEnabled: true, livingGrowth: false };
-  import('./town/title_screen_overlay.js?v=14b').then(function (mod) {
+  import('./town/title_screen_overlay.js?v=42a').then(function (mod) {
     if (!mod || typeof mod.mountUnrealTownTitleGate !== 'function') { origGate.then(resolveEnter); return; }
     var gate = mod.mountUnrealTownTitleGate({
       title: 'GILDED STEEL TOWN',

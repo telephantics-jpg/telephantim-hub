@@ -157,3 +157,15 @@
 .ut-site-link{margin-top:8px!important}
 @media (orientation:portrait){.ut-ue-splash{height:auto;top:7%}.ut-title-card{max-height:52%}}
 @media (max-height:430px){.ut-ue-splash{height:100%;opacity:.55}.ut-title-card{max-height:92%}}
+
+/* HEP-42: show the first-visit download / requirements warning again on the entry screen */
+.ut-title-gate{background:#162033!important}
+.ut-title-card{max-height:64%!important;background:rgba(22,32,51,.94)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.ut-download-notice{display:block!important;margin:4px 0 8px!important;padding:7px 10px!important;font-size:12.5px;line-height:1.38;background:rgba(27,40,64,.95);border-left:3px solid #E8632C}
+.ut-download-notice>div+div{margin-top:3px}
+.ut-warn-title{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#F2C36B;margin-bottom:2px}
+.ut-download-notice strong{color:#F2C36B}
+.ut-dl-size{color:#FFF7E6;font-weight:800}
+@media (orientation:portrait){.ut-title-card{max-height:70%!important}.ut-ue-splash{top:2%}}
+@media (max-height:430px){.ut-title-card{max-height:94%!important;width:min(680px,calc(100% - 20px))!important}.ut-download-notice{font-size:11.5px;line-height:1.32;padding:5px 9px!important}.ut-title-options{margin-bottom:6px!important}}
+@media (max-width:380px){.ut-download-notice{font-size:11.5px}}

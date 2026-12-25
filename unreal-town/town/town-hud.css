@@ -395,3 +395,11 @@ html, body { background: #1A2338 !important; overflow: hidden !important; }
 .th-learn summary { cursor: pointer; color: #A5C8E4; letter-spacing: .03em; }
 .th-learn div { margin: 3px 0; color: #E8DCC4; }
 .th-learn .th-chip { margin-top: 4px; font-size: 10px; }
+
+
+/* HEP-42: no backdrop blur over the live 3D canvas on phones (costly on mobile GPUs); solid navy plates instead */
+html.town-mobile .th-tab, html.town-mobile .th-tabula, html.town-mobile .th-btn, html.town-mobile .th-chat-drawer,
+html.town-mobile .th-say-row, html.town-mobile .th-nametag, html.town-mobile .th-bubble, html.town-mobile .gs-panel,
+html.town-mobile * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.town-mobile .th-nametag, html.town-mobile .th-bubble { background-color: rgba(22, 32, 51, 0.92) !important; }
+html.town-mobile .th-tab, html.town-mobile .th-btn, html.town-mobile .th-say-row, html.town-mobile .th-tabula, html.town-mobile .th-chat-drawer { background-color: rgba(22, 32, 51, 0.94) !important; }

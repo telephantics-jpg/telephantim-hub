@@ -14,6 +14,13 @@ export function mountUnrealTownTitleGate(options = {}) {
     onEnter = () => {}
   } = options;
 
+  // HEP-42: first-visit download size. Phones/tablets get the ASTC texture set (~383 MB), desktops the BC set (~303 MB),
+  // from wasm-cache.json (engine wasm + paks + shaders).
+  const uaNow = navigator.userAgent || '';
+  const isMobileVisit = /Android|iPhone|iPad|iPod|Mobile/i.test(uaNow) || (/Macintosh/.test(uaNow) && navigator.maxTouchPoints > 1) || new URLSearchParams(location.search).get('android') === '1';
+  const dlSize = isMobileVisit ? '380 MB' : '300 MB';
+  const dlKind = isMobileVisit ? 'phone / tablet version' : 'desktop version';
+  const wifiNote = isMobileVisit ? ' Wi-Fi is recommended.' : ' A fast connection is recommended.';
   const root = document.createElement('div');
   root.className = 'ut-title-gate';
   root.innerHTML = `
@@ -24,11 +31,11 @@ export function mountUnrealTownTitleGate(options = {}) {
       <h1 class="ut-title-name">${title}</h1>
       <div class="ut-game-title">Gilded Steel Town</div>
       <p class="ut-title-sub">${subtitle}</p>
-      <div class="ut-download-notice">
-        <strong>Give it a moment after clicking Enter:</strong> This 3D town is a ${downloadLabel}.
-        First launch takes a bit while Unreal Engine and the town assets stream into your browser;
-        return visits load much faster from cache.<br />
-        <strong>Sound &amp; Microphone:</strong> This town has spatial sound, music, and spoken resident voices, and uses your microphone for two-way Talk (toggleable anytime).
+      <div class="ut-download-notice" role="note">
+        <div class="ut-warn-title">Before you enter</div>
+        <div><strong>First-visit download:</strong> about <span class="ut-dl-size">${dlSize}</span> (${dlKind}).${wifiNote} It is saved in your browser cache after the first load, so return visits are much faster.</div>
+        <div><strong>What you need:</strong> a modern browser with WebGPU (current Chrome, Edge, or Safari). This is a full 3D Unreal Engine world, so it can run heavy on phones; landscape and a charged battery help.</div>
+        <div><strong>Sound &amp; Microphone:</strong> spatial sound, music, and spoken resident voices; the microphone is used for two-way Talk (toggle anytime).</div>
       </div>
       <div class="ut-title-options">
         <label class="ut-pill-toggle">
@@ -92,7 +99,7 @@ export function mountUnrealTownTitleGate(options = {}) {
     }
     rafId = requestAnimationFrame(drawCircuit);
   }
-  rafId = requestAnimationFrame(drawCircuit);
+  // rafId = requestAnimationFrame(drawCircuit); // HEP-42: background canvas is hidden, no need to animate it
 
   const btn = root.querySelector('#ut-enter-btn');
   const wrap = root.querySelector('#ut-progress-wrap');

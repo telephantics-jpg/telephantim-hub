@@ -2,7 +2,7 @@
 (function () {
   var me = document.currentScript && document.currentScript.src ? document.currentScript.src : location.href;
   var base = me.replace(/[^\/]*(\?.*)?$/, "");
-  var ver = "?v=9";
+  var ver = "?v=42a";
   window.__townBase = base;
   function css(href, cors) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; if (cors) l.crossOrigin = "anonymous"; document.head.appendChild(l); }
   css(base + "ui_tokens.css" + ver); css(base + "town-hud.css" + ver);
@@ -22,7 +22,10 @@
     };
   });
   var lm = document.createElement("script"); lm.src = base + "resident-learn.js?v=12"; document.head.appendChild(lm); /* v12 per-resident memory */
-  var m = document.createElement("script"); m.type = "module"; m.src = base + "town-hud.js?v=13f"; document.head.appendChild(m);
+  var m = document.createElement("script"); m.type = "module"; m.src = base + "town-hud.js?v=42a"; document.head.appendChild(m);
+  /* HEP-43: mood-warped voices + sound aura, resident environment autonomy */
+  var mv = document.createElement("script"); mv.src = base + "browser-mind/mood-voice.js?v=43a"; document.head.appendChild(mv);
+  var au = document.createElement("script"); au.src = base + "browser-mind/resident-autonomy.js?v=43a"; document.head.appendChild(au);
   try {
     if (window.ue && ue.shell && ue.shell.register) {
       ue.shell.register({

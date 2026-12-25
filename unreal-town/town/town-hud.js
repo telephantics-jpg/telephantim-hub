@@ -655,7 +655,9 @@
       '</div>';
     }).join('');
 
-    layer.innerHTML = tagsHtml + bubblesHtml;
+    // HEP-42: skip rebuilding the nameplate/bubble DOM when nothing changed (it re-ran on every state poll)
+    const overlayHtml = tagsHtml + bubblesHtml;
+    if (layer.__townLastHtml !== overlayHtml) { layer.__townLastHtml = overlayHtml; layer.innerHTML = overlayHtml; }
   }
 
   function appendChatLog(speaker, text, color) {
@@ -2280,7 +2282,9 @@
       } catch (e) { fh = null; }
       busy = false;
     };
-    setInterval(readTail, 120);
+    // HEP-42: phones read the OPFS log less often (each read pulls up to 64 KB and decodes it)
+    const townMobileHud = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') || new URLSearchParams(location.search).get('android') === '1';
+    setInterval(readTail, townMobileHud ? 300 : 120);
     setTimeout(readTail, 800);
   })();
 
@@ -3625,6 +3629,8 @@
         if (res && VOICE_STYLES[k]) { voiceStyles[res.id] = k; try { localStorage.setItem('townVoiceStyles.v1', JSON.stringify(voiceStyles)); } catch (e) {} }
         return '';
       });
+      // HEP-43: a resident's own [mood:...] choice steers their vocal vibe
+      t = t.replace(/\[mood:\s*([^\]]+)\]/gi, (m, v) => { try { if (res) { const cm = window.__townChosenMood = window.__townChosenMood || {}; cm[res.id] = { mood: String(v).toLowerCase().trim(), at: Date.now() }; const ms = mindStore && mindStore[res.id]; if (ms) ms.mood = String(v).toLowerCase().trim(); } } catch (e) {} return ''; });
       t = t.replace(/\[(mood|accent|card|shelf|journal|ideal)\s*:[^\]]*\]/gi, '').replace(/\[rest\]/gi, '').replace(/\s+/g, ' ').trim();
       acts.forEach((a) => { try { applyAct(res, a); } catch (e) {} });
       if (opts && opts.interrupt && res) markDirect(res.id);
