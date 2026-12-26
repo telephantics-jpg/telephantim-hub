@@ -11,7 +11,7 @@ export const PROFILE = {
   handle: "@telephantix",
   tagline: "Music · AI · Crowdfunding",
   avatar:
-    "https://cdn.beacons.ai/user_content/gH8ZHlL6aqeSAOZ8y4thx8RoSXG3/profile_telephantix.png?t=1783265767591",
+    "media/telephantix-crest-pfp.webp?v=hep46",
   beacons: "https://beacons.ai/telephantix",
   site: "https://telephantix.com",
   lunaCamp: "https://telephanti.com/firmament/play",

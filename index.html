@@ -99,6 +99,11 @@
     }
 </style>
 <style>body[data-scene="sense"] .scene-fallback{display:none!important}</style>
+<style id="hep46-style">
+    #bio-avatar.bio-avatar{object-fit:cover;border-radius:50%;border:2px solid #e2c15a;background:#14213d;box-shadow:0 0 0 2px #3d4c66,0 0 16px rgba(201,162,39,.45),0 8px 24px rgba(13,19,32,.55)}
+    #world-switch.world-switch{position:fixed!important;z-index:2147483000!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+    body.town-open #town-frame{top:calc(46px + env(safe-area-inset-top, 0px))!important;height:calc(100dvh - 46px - env(safe-area-inset-top, 0px))!important;bottom:auto!important}
+  </style>
 </head>
 <body class="scene-bio" data-scene="bio">
   <div class="flash" id="flash"></div>
@@ -149,7 +154,7 @@
             <p class="daily-word-body" data-daily-body>A new powerful paragraph each day.</p>
           </div>
         </article>
-        <img id="bio-avatar" class="bio-avatar" alt="" width="88" height="88" />
+        <img id="bio-avatar" class="bio-avatar" src="media/telephantix-crest-pfp.webp?v=hep46" alt="Telephantix crest" width="88" height="88" />
         <h1 id="bio-name" class="bio-name">Telephantix</h1>
         <p id="bio-handle" class="bio-handle">@telephantix</p>
         <blockquote class="bio-quote">
@@ -174,6 +179,42 @@
           </div>
           <a class="bio-spotify-link" href="https://open.spotify.com/artist/7A1hHcipSCqvoSUrZxaMoW" target="_blank" rel="noopener noreferrer" title="Telephantix on Spotify">Spotify · Telephantix</a>
 </div>
+
+        <!-- HEP-46: Cadu & Nir Sprites Live Wallpaper download, under Help Support and above the music videos -->
+        <style id="sprites-dl-style">
+          .sprites-dl{margin:0.9rem auto 0.4rem;max-width:min(640px,100%);width:100%;box-sizing:border-box;padding:1.05rem 1rem 1.1rem;border-radius:14px;border:1px solid #c9a227;background:linear-gradient(150deg,rgba(16,28,54,.94),rgba(38,46,60,.94));box-shadow:0 0 22px rgba(201,162,39,.22),inset 0 0 0 1px rgba(184,212,232,.10);color:#e6e9ef;text-align:center}
+          .sprites-dl-kicker{display:inline-block;margin:0 0 .45rem;padding:4px 11px;border-radius:999px;font-size:.7rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#f4ecd8;background:linear-gradient(135deg,#8c1a26,#5a1218);border:1px solid #c9a227}
+          .sprites-dl-title{margin:.1rem 0 .2rem;font-size:1.45rem;letter-spacing:.05em;color:#e2c15a}
+          .sprites-dl-pair{margin:0 0 .65rem;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#b8c2d0}
+          .sprites-dl-pair b.ember{color:#f0a24a}
+          .sprites-dl-pair b.ice{color:#b9dcf2}
+          .sprites-dl-desc{margin:0 auto .85rem;max-width:36rem;font-size:.95rem;line-height:1.55;color:#dfe5ee;text-align:left}
+          .sprites-dl-btn{display:inline-block;margin:.1rem 0 .9rem;padding:.62rem 1.35rem;border-radius:999px;background:linear-gradient(135deg,#f0d060,#c9a227);color:#0d1320;font-weight:800;font-size:.95rem;letter-spacing:.04em;text-decoration:none;border:1px solid #e2c15a;box-shadow:0 0 14px rgba(201,162,39,.38)}
+          .sprites-dl-btn:hover,.sprites-dl-btn:focus-visible{background:linear-gradient(135deg,#f6dc7c,#e2c15a);color:#0d1320;outline:none}
+          .sprites-dl-steps{margin:0 auto;max-width:36rem;padding:.7rem .8rem .75rem 2.1rem;text-align:left;border-radius:12px;border:1px solid rgba(90,100,116,.9);background:rgba(20,33,61,.72);color:#d5dbe4;font-size:.9rem;line-height:1.5}
+          .sprites-dl-steps li{margin:.28rem 0}
+          .sprites-dl-steps li::marker{color:#e2c15a;font-weight:800}
+          .sprites-dl-steps b{color:#f0d060}
+          .sprites-dl-note{margin:.6rem 0 0;font-size:.78rem;color:#b8c2d0}
+          @media (max-width:480px){
+            .sprites-dl{padding:.85rem .7rem .9rem}
+            .sprites-dl-title{font-size:1.25rem}
+            .sprites-dl-desc,.sprites-dl-steps{font-size:.86rem}
+          }
+        </style>
+        <section class="sprites-dl" id="sprites-download" aria-label="Cadu and Nir Sprites Live Wallpaper download">
+          <p class="sprites-dl-kicker">Free Android Live Wallpaper &middot; v1.2.0</p>
+          <h2 class="sprites-dl-title">Cadu &amp; Nir Sprites</h2>
+          <p class="sprites-dl-pair"><b class="ember">Cadu &middot; ember-gold</b> &nbsp;&amp;&nbsp; <b class="ice">Nir &middot; ice-steel</b></p>
+          <p class="sprites-dl-desc">A free Android live wallpaper (v1.2.0, Android 9+) that puts the Cadu (ember-gold) and Nir (ice-steel) Sprites live behind your Home Screen icons. Flick them, tilt your phone with the gyro, swipe between pages to make them drift, and double-tap for ember-and-ice duels. They think with a <b>100% on-device local AI mind</b> and answer in silent floating speech bubbles: zero audio, zero server, zero tokens. The AI runs on your own phone after a one-time ~469 MB model download inside the app.</p>
+          <a class="sprites-dl-btn" href="sprites-app/CaduNirSprites-LiveWallpaper.apk" download="CaduNirSprites-LiveWallpaper.apk">Download Android APK (v1.2.0)</a>
+          <ol class="sprites-dl-steps">
+            <li>Tap <b>Download Android APK (v1.2.0)</b> on your Android phone.</li>
+            <li>Open the downloaded <b>.apk</b> file and allow installs from your browser if prompted.</li>
+            <li>Open <b>Cadu &amp; Nir Sprites</b>, tap <b>Download Local AI Model</b> once (works 100% offline after), hit <b>Test AI</b>, and tap <b>Set as Live Wallpaper</b>.</li>
+          </ol>
+          <p class="sprites-dl-note">APK size: 5.32 MB &middot; Android 9 or newer &middot; iPhone note: iOS does not allow live wallpapers behind Home Screen icons.</p>
+        </section>
 
 <!-- newest-video spotlight (local preview) -->
         <style id="newest-video-style">
@@ -2063,6 +2104,7 @@ Sacred words eternal, lifting ever higher...</div>
     <a class="world-tab" href="/2d.html" data-scene="luna-2d" title="Luna Camp 2D">2D</a>
     <a class="world-tab" href="/3d.html" data-scene="luna-3d" title="Luna Camp 3D">3D</a>
     <a class="world-tab" href="/?world=town" data-town="1" title="Gilded Steel Town - made with Unreal Engine">Town</a>
+    <a class="world-tab" href="/?world=map" data-globe="1" title="Earth Orbital Conflict Map">Map</a>
     <a class="world-tab" href="/?world=relics" data-scene="telephantim" title="Telephantim — Mjolnir + Caduceus">Relics</a>
     <!-- Random tab hidden 2026-10-26 (Mini tab replaces it). To restore, uncomment: <a class="world-tab" href="/random/" title="Random - odd tools and side projects">Random</a> -->
   </nav>
@@ -2220,7 +2262,7 @@ Sacred words eternal, lifting ever higher...</div>
     <div class="sheet-body" id="sheet-body">
       <div class="profile">
         <img alt="Telephantix"
-          crossorigin="anonymous" src="https://cdn.beacons.ai/user_content/gH8ZHlL6aqeSAOZ8y4thx8RoSXG3/profile_telephantix.png?t=1783265767591"
+          crossorigin="anonymous" src="media/telephantix-crest-pfp.webp?v=hep46"
           referrerpolicy="no-referrer" />
         <div>
           <h2>Telephantix</h2>
@@ -2493,6 +2535,88 @@ Sacred words eternal, lifting ever higher...</div>
     } catch (e) {}
   }
   if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+})();
+</script>
+<!-- HEP-45: Earth Orbital Conflict Globe opens inside the site, under the tab bar (loads only when the Globe tab is clicked) -->
+<iframe id="globe-frame" title="Earth Orbital Conflict Globe" hidden allow="fullscreen" loading="lazy" style="position:fixed;left:0;right:0;bottom:0;top:calc(46px + env(safe-area-inset-top, 0px));width:100%;height:calc(100dvh - 46px - env(safe-area-inset-top, 0px));border:0;z-index:90;background:#0d1320"></iframe>
+<style>body.globe-open .scene-fallback{display:none!important}body.globe-open .globe-cloak{visibility:hidden!important;pointer-events:none!important}body.globe-open #world-switch{z-index:120}</style>
+<script>
+(function () {
+  function bar() { return document.getElementById("world-switch"); }
+  function globeTab() { var b = bar(); return b && b.querySelector("[data-globe]"); }
+  function frame() { return document.getElementById("globe-frame"); }
+  function isOpen() { return document.body.classList.contains("globe-open"); }
+  function setUrl(on) {
+    try {
+      var u = new URL(location.href);
+      if (on) u.searchParams.set("world", "map");
+      else if (u.searchParams.get("world") === "globe" || u.searchParams.get("world") === "map") u.searchParams.delete("world");
+      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+  function markTab(on) {
+    var b = bar(); if (!b) return;
+    var t = globeTab();
+    if (on) b.querySelectorAll(".world-tab").forEach(function (a) { var me = a === t; a.classList.toggle("active", me); a.setAttribute("aria-current", me ? "true" : "false"); });
+    else if (t) { t.classList.remove("active"); t.setAttribute("aria-current", "false"); }
+  }
+  var cloakWatch = null;
+  function cloak(on) {
+    var nav = bar();
+    Array.prototype.forEach.call(document.body.children, function (el) {
+      if (el.id === "globe-frame" || el.id === "town-frame" || el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.tagName === "LINK") return;
+      if (nav && (el === nav || el.contains(nav))) return;
+      el.classList.toggle("globe-cloak", !!on);
+    });
+  }
+  function showGlobe() {
+    var f = frame(); if (!f) return;
+    f.hidden = false; f.removeAttribute("hidden");
+    if (!f.getAttribute("src")) f.src = "/earth-conflict-globe-embed.html?embed=1";
+    document.body.classList.add("globe-open");
+    cloak(true);
+    if (!cloakWatch) { cloakWatch = new MutationObserver(function () { if (isOpen()) cloak(true); }); cloakWatch.observe(document.body, { childList: true }); }
+    markTab(true);
+    setUrl(true);
+    document.title = "Earth Orbital Conflict Globe - Telephantim";
+  }
+  function hideGlobe() {
+    if (!isOpen()) return;
+    var f = frame();
+    document.body.classList.remove("globe-open");
+    cloak(false);
+    if (f) f.hidden = true;
+    markTab(false);
+    setUrl(false);
+    if (!document.body.classList.contains("town-open")) document.title = "Telephantim — Relics, Music & Luna Camp";
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("#world-switch .world-tab");
+    if (!a) return;
+    if (a.hasAttribute("data-globe")) {
+      e.preventDefault(); e.stopPropagation();
+      showGlobe();
+      document.body.classList.remove("sheet-open");
+      return;
+    }
+    hideGlobe();
+  }, true);
+  // Opening the site, including ?world=globe links, always starts on Bio. The globe loads only on a Globe tab click.
+})();
+</script>
+<script>
+(function () {
+  // HEP-46: a Town or Map tab click on the 2D page asks the hub to open that world once.
+  var k = null;
+  try { k = sessionStorage.getItem("tp-open-world"); sessionStorage.removeItem("tp-open-world"); } catch (e) {}
+  if (k !== "town" && k !== "map" && k !== "globe") return;
+  function go() {
+    var sel = k === "town" ? "#world-switch [data-town]" : "#world-switch [data-globe]";
+    var t = document.querySelector(sel);
+    if (t) t.click();
+  }
+  if (document.readyState === "complete") setTimeout(go, 0);
+  else { var prev = window.onload; window.onload = function (ev) { if (typeof prev === "function") prev.call(window, ev); setTimeout(go, 0); }; }
 })();
 </script>
 </body>
