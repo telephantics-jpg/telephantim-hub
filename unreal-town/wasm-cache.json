@@ -26,20 +26,20 @@
     },
     {
         "url": "UnrealTownWeb/Binaries/Wasm/UnrealTownWeb-Wasm-Shipping.wasm",
-        "size": 146799070,
-        "sha1": "00089f9cd73d7dae4db8ac3c1e9530ba5a57ab70",
-        "br": 27041120,
+        "size": 146799581,
+        "sha1": "de2dadc0beffe9b1772a839784b4b31e857d6e62",
+        "br": 34450186,
         "code": "e73acb97f62ce97d2f5b366fb5903798ff9d6f71",
         "parts": [
             {
                 "url": "UnrealTownWeb/Binaries/Wasm/UnrealTownWeb-Wasm-Shipping.wasm.part00",
                 "size": 94371840,
-                "sha1": "f36b3386c28dc194d4ab33a98d0f3acfbede9000"
+                "sha1": "733724c41aae6b8badcf65800a5104c14a6b5746"
             },
             {
                 "url": "UnrealTownWeb/Binaries/Wasm/UnrealTownWeb-Wasm-Shipping.wasm.part01",
-                "size": 52427230,
-                "sha1": "134e185871a351db12804facaeace2565fec662b"
+                "size": 52427741,
+                "sha1": "70295997d76eb354174545003b820d0ea97c2b75"
             }
         ]
     },

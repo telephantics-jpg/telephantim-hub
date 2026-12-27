@@ -10,7 +10,7 @@
   var Z = 34;
   var css = "" +
     ":root{--gs-navy:#141B2E;--gs-steel:#3A4A68;--gs-gunmetal:#232E47;--gs-gold:#C9A24A;--gs-gold-hi:#E8C268;--gs-ember:#E8632C;--gs-text:#F2EDE4;--gs-text-dim:#B8C2D6;--gs-glass:rgba(20,27,46,0.74);--gs-bevel:inset 0 1px 0 rgba(232,194,104,0.35),0 6px 18px rgba(18,24,42,0.45);--gs-glow-gold:0 0 10px rgba(232,194,104,0.45);--gs-glow-ember:0 0 12px rgba(232,99,44,0.65);--gs-safe-t:env(safe-area-inset-top,0px);--gs-safe-r:env(safe-area-inset-right,0px);--gs-safe-b:env(safe-area-inset-bottom,0px);--gs-safe-l:env(safe-area-inset-left,0px);--gs-ease:cubic-bezier(0.22,1,0.36,1);--gs-font-ui:\"Segoe UI\",system-ui,sans-serif;}" +
-    ".gs-touch-look{position:fixed;top:calc(56px + var(--gs-safe-t));right:0;bottom:calc(84px + var(--gs-safe-b));width:55vw;touch-action:none;z-index:" + Z + ";pointer-events:auto;background:transparent;}" +
+    ".gs-touch-look{position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;touch-action:none;z-index:" + Z + ";pointer-events:none;background:transparent;}" +
     ".gs-touch-look__hint{position:absolute;right:calc(16px + var(--gs-safe-r));bottom:12px;padding:5px 10px;font-family:var(--gs-font-ui);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--gs-text-dim);background:var(--gs-glass);border:1px solid rgba(201,162,74,0.45);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);pointer-events:none;opacity:0.85;transition:opacity 400ms var(--gs-ease);}" +
     ".gs-touch-look.is-active .gs-touch-look__hint{opacity:0;}" +
     ".gs-touch-pad{position:fixed;left:calc(16px + var(--gs-safe-l));bottom:calc(84px + var(--gs-safe-b));width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,rgba(27,37,64,0.48),rgba(20,27,46,0.72));border:1px solid rgba(201,162,74,0.65);box-shadow:var(--gs-bevel);touch-action:none;z-index:" + (Z + 2) + ";pointer-events:auto;}" +
@@ -103,18 +103,68 @@
     }
   }
   var lookId = null, lx = 0, ly = 0;
-  function lookEvent(dx, dy) { var dyaw = +(dx * 0.28).toFixed(2); var dpitch = +(-dy * 0.22).toFixed(2); if (dyaw || dpitch) exec("town turn " + dyaw + " " + dpitch); window.__townTouchControls.lookEvents = (window.__townTouchControls.lookEvents || 0) + 1; window.__townTouchControls.lastLook = [dyaw, dpitch]; }
-  look.addEventListener("touchstart", function (e) { if (pinchStart(e) || pinch.active) { e.preventDefault(); return; } if (lookId !== null) return; var t = e.changedTouches[0]; lookId = t.identifier; lx = t.clientX; ly = t.clientY; look.classList.add("is-active"); e.preventDefault(); }, { passive: false });
-  look.addEventListener("touchmove", function (e) { if (pinch.active) { e.preventDefault(); return; } var t = findTouch(e.changedTouches, lookId); if (!t) return; var dx = t.clientX - lx, dy = t.clientY - ly; lx = t.clientX; ly = t.clientY; if (dx || dy) lookEvent(dx, dy); e.preventDefault(); }, { passive: false });
-  function lookEnd(e) { pinchEnd(e); if (pinch.active) { e.preventDefault(); return; } if (findTouch(e.changedTouches, lookId)) { lookId = null; look.classList.remove("is-active"); } e.preventDefault(); }
-  look.addEventListener("touchend", lookEnd, { passive: false });
-  look.addEventListener("touchcancel", lookEnd, { passive: false });
-  document.addEventListener("touchstart", function (e) { if (worldTouches(e.touches).length >= 2) { if (!pinch.active) pinchStart(e); if (e.cancelable) e.preventDefault(); } }, { passive: false, capture: true });
+  function lookEvent(dx, dy) { var dyaw = +(dx * 0.28).toFixed(2); var dpitch = +(-dy * 0.24).toFixed(2); if (dyaw || dpitch) exec("town turn " + dyaw + " " + dpitch); var T = window.__townTouchControls; T.lookEvents = (T.lookEvents || 0) + 1; if (dpitch) T.pitchEvents = (T.pitchEvents || 0) + 1; if (dyaw) T.yawEvents = (T.yawEvents || 0) + 1; T.lastLook = [dyaw, dpitch]; }
+  // HEP-47: the look layer covers the whole screen, so it routes touches itself: joystick zone -> stick, buttons/HUD -> left alone.
+  function inRect(el, x, y, pad) { if (!el) return false; var r = el.getBoundingClientRect(); pad = pad || 0; return x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad; }
+  // HEP-47b: while the title gate, the loading cover or an error card is showing, touch look stays off
+  // so taps (Enter Town, options, Reload) reach the screen normally.
+  function loadingShowing() {
+    try {
+      var g = document.querySelector(".ut-title-gate");
+      if (g && !g.classList.contains("is-hidden")) return true;
+      var c = document.getElementById("cover");
+      if (c && !c.hidden) return true;
+      var err = document.getElementById("error");
+      if (err && err.style.display === "block") return true;
+    } catch (e) {}
+    return false;
+  }
+  window.__townTouchControls.loadingShowing = loadingShowing;
+  function routeStart(e) {
+    if (loadingShowing()) return "ui";
+    var t = e.changedTouches[0]; if (!t) return "none";
+    if (inRect(stick, t.clientX, t.clientY, 10)) return "stick";
+    var el = document.elementFromPoint(t.clientX, t.clientY);
+    if (el && el !== look && el.closest && el.closest(NOT_WORLD + ", #ttcTilt")) return "ui";
+    return "look";
+  }
+  var fwdStick = {};
+  function stickStartFrom(t) { if (stickId !== null) return; stickId = t.identifier; var r = stick.getBoundingClientRect(); sx = r.left + r.width / 2; sy = r.top + r.height / 2; stick.classList.add("is-active"); updateStick(t.clientX, t.clientY); if (!moveTimer) moveTimer = setInterval(function () { if (stickId !== null) exec("town move " + curX.toFixed(2) + " " + (-curY).toFixed(2)); }, 80); }
+  document.addEventListener("touchstart", function (e) {
+    var route = routeStart(e);
+    if (route === "ui") return; // let HUD buttons, panels and inputs get the touch
+    if (route === "stick") { var st = e.changedTouches[0]; fwdStick[st.identifier] = true; stickStartFrom(st); e.preventDefault(); return; }
+    worldIds[e.changedTouches[0].identifier] = "look";
+    if (pinchStart(e) || pinch.active) { e.preventDefault(); return; }
+    if (lookId !== null) { e.preventDefault(); return; }
+    var t = e.changedTouches[0]; lookId = t.identifier; lx = t.clientX; ly = t.clientY; look.classList.add("is-active"); e.preventDefault();
+  }, { passive: false });
+  document.addEventListener("touchmove", function (e) {
+    var fs = findTouch(e.changedTouches, stickId);
+    if (fs && fwdStick[stickId]) { updateStick(fs.clientX, fs.clientY); e.preventDefault(); }
+    if (pinch.active) { e.preventDefault(); return; }
+    var t = findTouch(e.changedTouches, lookId); if (!t) return; var dx = t.clientX - lx, dy = t.clientY - ly; lx = t.clientX; ly = t.clientY; if (dx || dy) lookEvent(dx, dy); e.preventDefault();
+  }, { passive: false });
+  function lookEnd(e) {
+    // HEP-47b: only swallow touchend when this gesture was a look / stick / pinch gesture.
+    // Otherwise the tap belongs to a button (Enter Town etc.) and its click must still fire.
+    var ours = pinch.active || lookId !== null;
+    for (var i = 0; i < e.changedTouches.length; i++) {
+      var id = e.changedTouches[i].identifier;
+      if (fwdStick[id]) { ours = true; delete fwdStick[id]; if (id === stickId) endStick(); }
+      if (id === lookId) ours = true;
+    }
+    pinchEnd(e); if (pinch.active) { if (e.cancelable) e.preventDefault(); return; } if (findTouch(e.changedTouches, lookId)) { lookId = null; look.classList.remove("is-active"); }
+    if (ours && !loadingShowing() && e.cancelable) e.preventDefault();
+  }
+  document.addEventListener("touchend", lookEnd, { passive: false });
+  document.addEventListener("touchcancel", lookEnd, { passive: false });
+  document.addEventListener("touchstart", function (e) { if (loadingShowing()) return; if (worldTouches(e.touches).length >= 2) { if (!pinch.active) pinchStart(e); if (e.cancelable) e.preventDefault(); } }, { passive: false, capture: true });
   document.addEventListener("touchmove", function (e) { if (pinch.active && e.touches.length >= 2) { pinchMove(e); if (e.cancelable) e.preventDefault(); } else if (e.touches.length >= 2 && e.cancelable) { e.preventDefault(); } }, { passive: false, capture: true });
   document.addEventListener("touchend", function (e) { pinchEnd(e); }, { passive: true, capture: true });
   document.addEventListener("touchcancel", function (e) { pinchEnd(e); }, { passive: true, capture: true });
   var mouseLook = false;
-  look.addEventListener("mousedown", function (e) { mouseLook = true; lx = e.clientX; ly = e.clientY; look.classList.add("is-active"); });
+  document.addEventListener("mousedown", function (e) { if (loadingShowing()) return; if (!isWorldTarget(e.target) || (e.target.closest && e.target.closest("#ttcTilt"))) return; mouseLook = true; lx = e.clientX; ly = e.clientY; look.classList.add("is-active"); });
   window.addEventListener("mousemove", function (e) { if (!mouseLook) return; var dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY; if (dx || dy) lookEvent(dx, dy); });
   window.addEventListener("mouseup", function () { if (mouseLook) { mouseLook = false; look.classList.remove("is-active"); } });
   function doJump(e) { exec("town jump"); setKey("Space", true); setTimeout(function () { setKey("Space", false); }, 80); window.__townTouchControls.jumps = (window.__townTouchControls.jumps || 0) + 1; if (e) { e.preventDefault(); e.stopPropagation(); } }

@@ -168,7 +168,7 @@ waitCv();}
 <meta name="ue-end-link" content="">
 <meta name="ue-end-link-text" content="">
 <!-- An intro shell: a script the project stages (Build/Wasm/Template) that registers with ue.shell; empty: none -->
-<meta name="ue-shell" content="town/town-shell.js?v=43a">
+<meta name="ue-shell" content="town/town-shell.js?v=44c">
 <!-- Error reports (Docs/CrashReporting.md): an https endpoint (empty: none), when to send (ask|always), the upload format (json,
      the default: one JSON POST; crc: CrashReportClient's compressed upload, which the engine's crash pipeline takes) and whether the engine's
      ensures are reported too (1, with consent always), whether an out-of-memory stop is reported (1; 0: never).
@@ -341,7 +341,7 @@ td:first-child{white-space:nowrap;color:var(--accent);width:1%}
 <meta name="ue-audio-thread" content="1">
 <meta name="ue-audio-thread-ios26" content="0">
 <meta name="ue-memory64" content="lowered">
-<style id="town-fit">html,body,canvas,#canvas{width:100%!important;height:var(--vvh,100dvh)!important;max-height:var(--vvh,100dvh)!important}html,body{background:#1A2338!important;margin:0;padding:0;overflow:hidden!important}html,body{width:100vw!important}#rotate{display:none!important}</style><link rel="stylesheet" href="town/title_screen.css?v=42a"><style id="ue-engine-credit-style">.ue-engine-credit{margin:10px auto 0;font-size:clamp(12px,2.2vw,15px);font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#E8C77A;text-shadow:0 0 12px rgba(212,163,74,.35)}.ut-engine-credit{margin:-2px 0 14px;font-size:13px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#E8C77A;text-shadow:0 0 12px rgba(212,163,74,.35)}.ut-site-link{display:inline-block;margin-top:14px;font-size:13px;color:#C4D1E2;text-decoration:none;border-bottom:1px solid rgba(212,163,74,.55)}.ut-site-link:hover{color:#F2C36B}</style><style>.ut-title-gate{z-index:9999!important}</style><style id="ue-splash-cover">#cover #art{background:#141414 url("town/ue-splash.png") center top / 100% auto no-repeat!important}#cover #art .title{top:auto!important;bottom:4%}#cover-engine{display:none!important}#cover-title{color:#F2EDE4!important;font-size:clamp(18px,4cqh,30px)!important;letter-spacing:.14em!important;text-transform:uppercase}</style><style id="hep40-embed">html.town-embed .ut-site-link{display:none!important}</style><script id="hep40-embed-js">if(/[?&]embed=1(?:&|$)/.test(location.search)||window.self!==window.top){document.documentElement.classList.add("town-embed");}</script></head>
+<style id="town-fit">html,body,canvas,#canvas{width:100%!important;height:var(--vvh,100dvh)!important;max-height:var(--vvh,100dvh)!important}html,body{background:#1A2338!important;margin:0;padding:0;overflow:hidden!important}html,body{width:100vw!important}#rotate{display:none!important}</style><link rel="stylesheet" href="town/title_screen.css?v=44c"><style id="ue-engine-credit-style">.ue-engine-credit{margin:10px auto 0;font-size:clamp(12px,2.2vw,15px);font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#E8C77A;text-shadow:0 0 12px rgba(212,163,74,.35)}.ut-engine-credit{margin:-2px 0 14px;font-size:13px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#E8C77A;text-shadow:0 0 12px rgba(212,163,74,.35)}.ut-site-link{display:inline-block;margin-top:14px;font-size:13px;color:#C4D1E2;text-decoration:none;border-bottom:1px solid rgba(212,163,74,.55)}.ut-site-link:hover{color:#F2C36B}</style><style>.ut-title-gate{z-index:9999!important}</style><style id="ue-splash-cover">#cover #art{background:#141414 url("town/ue-splash.png") center top / 100% auto no-repeat!important}#cover #art .title{top:auto!important;bottom:4%}#cover-engine{display:none!important}#cover-title{color:#F2EDE4!important;font-size:clamp(18px,4cqh,30px)!important;letter-spacing:.14em!important;text-transform:uppercase}</style><style id="hep40-embed">html.town-embed .ut-site-link{display:none!important}</style><script id="hep40-embed-js">if(/[?&]embed=1(?:&|$)/.test(location.search)||window.self!==window.top){document.documentElement.classList.add("town-embed");}</script></head>
 <body>
 <!-- Site tab bar when Gilded Steel Town opens as its own page from the Town tab (?site=1) -->
 <nav id="site-town-tabs" aria-label="Switch world" style="display:none;position:fixed;z-index:100000;top:max(4px, env(safe-area-inset-top, 0px));left:50%;transform:translateX(-50%);gap:2px;padding:3px;border-radius:999px;background:rgba(13,19,32,.82);border:1px solid rgba(201,162,39,.45);font:600 12px system-ui,sans-serif"><a href="/" style="color:#f2f0eb;text-decoration:none;padding:5px 10px;border-radius:999px">Bio</a><a href="/2d.html" style="color:#f2f0eb;text-decoration:none;padding:5px 10px;border-radius:999px">2D</a><a href="/3d.html" style="color:#f2f0eb;text-decoration:none;padding:5px 10px;border-radius:999px">3D</a><a href="/unreal-town/?site=1" aria-current="page" style="color:#0d1320;background:#e8b84a;text-decoration:none;padding:5px 10px;border-radius:999px">Town</a><a href="/?world=relics" style="color:#f2f0eb;text-decoration:none;padding:5px 10px;border-radius:999px">Relics</a></nav>
@@ -428,7 +428,7 @@ for (const level of ['log', 'warn', 'error']) {
   var resolveEnter = null;
   window.ueStartGate = new Promise(function (resolve) { resolveEnter = resolve; });
   window.__townTitlePrefs = { soundEnabled: true, micEnabled: true, livingGrowth: false };
-  import('./town/title_screen_overlay.js?v=42a').then(function (mod) {
+  import('./town/title_screen_overlay.js?v=44c').then(function (mod) {
     if (!mod || typeof mod.mountUnrealTownTitleGate !== 'function') { origGate.then(resolveEnter); return; }
     var gate = mod.mountUnrealTownTitleGate({
       title: 'GILDED STEEL TOWN',
@@ -581,7 +581,7 @@ for (const level of ['log', 'warn', 'error']) {
   });
 })();
 </script>
-<script src="town/touch-controls.js?v=13h"></script><script src="town/town-menu.js?v=13g"></script><!-- v12 touch controls: touch devices or ?touch=1 only --><script>
+<script src="town/touch-controls.js?v=44c"></script><script src="town/town-look.js?v=44c"></script><script src="town/town-menu.js?v=13g"></script><!-- v12 touch controls: touch devices or ?touch=1 only --><script>
 /* v13g: PC mouse wheel zooms the camera (town zoom); block browser page pinch-zoom gestures */
 (function () {
   if (window.__townWheelZoom) return; window.__townWheelZoom = true;

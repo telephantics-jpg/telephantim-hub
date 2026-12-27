@@ -81,7 +81,8 @@
   function say(r, line) {
     var a = api(); if (!a || !a.sayLine || !line) return;
     var now = Date.now();
-    if (now - lastSpeakAt < 14000) return;
+    try { if (typeof window.__townWorldReady === 'function' && !window.__townWorldReady()) return; } catch (e) {} // HEP-47b
+    if (now - lastSpeakAt < 6000) return; // HEP-47: was 14000
     try { if (a.userHoldsFloor && a.userHoldsFloor()) return; } catch (e) {}
     try { if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) return; } catch (e) {}
     lastSpeakAt = now;
@@ -200,6 +201,7 @@
   function tick() {
     try {
       if (document.visibilityState !== 'visible') return;
+      try { if (typeof window.__townWorldReady === 'function' && !window.__townWorldReady()) return; } catch (e) {} // HEP-47b: wait until Town is loaded
       var a = api(); if (!a || !a.residents) return;
       var b = beings(); if (!b) return;
       var humans = a.residents().filter(function (r) { return r && !r.isSprite && r.id !== 'muse' && r.id !== 'jesus' && posOf(b.list, r.id); });

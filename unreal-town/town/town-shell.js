@@ -22,10 +22,10 @@
     };
   });
   var lm = document.createElement("script"); lm.src = base + "resident-learn.js?v=12"; document.head.appendChild(lm); /* v12 per-resident memory */
-  var m = document.createElement("script"); m.type = "module"; m.src = base + "town-hud.js?v=42a"; document.head.appendChild(m);
+  var m = document.createElement("script"); m.type = "module"; m.src = base + "town-hud.js?v=44c"; document.head.appendChild(m);
   /* HEP-43: mood-warped voices + sound aura, resident environment autonomy */
-  var mv = document.createElement("script"); mv.src = base + "browser-mind/mood-voice.js?v=43a"; document.head.appendChild(mv);
-  var au = document.createElement("script"); au.src = base + "browser-mind/resident-autonomy.js?v=43a"; document.head.appendChild(au);
+  var mv = document.createElement("script"); mv.src = base + "browser-mind/mood-voice.js?v=44c"; document.head.appendChild(mv);
+  var au = document.createElement("script"); au.src = base + "browser-mind/resident-autonomy.js?v=44c"; document.head.appendChild(au);
   try {
     if (window.ue && ue.shell && ue.shell.register) {
       ue.shell.register({

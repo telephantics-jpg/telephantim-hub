@@ -299,6 +299,14 @@
   }
   function setAudioMuted(muted) {
     audioOn = !muted;
+    if (!muted) hep47bAudioOverrideOn = true;
+    if (muted) {
+      // HEP-47b: silence beings immediately, including queued lines and the mood aura.
+      try { ttsQueue.length = 0; } catch (e) {}
+      try { deferredAmbient.length = 0; } catch (e) {}
+      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+      try { if (window.__townMoodVoice && window.__townMoodVoice.stopAura) window.__townMoodVoice.stopAura(); } catch (e) {}
+    }
     if (townAudio) {
       townAudio.setMuted(muted);
       if (!muted) townAudio.unlock();
@@ -859,6 +867,7 @@
   }
   function speakBrowserVoice(res, text, interruptOld) {
     if (!voiceOn || !speechUnlocked || !window.speechSynthesis) return;
+    if (!hep47bWorldReady() || !hep47bSoundOn()) { hep47bNote(!hep47bWorldReady() ? 'voice-not-loaded' : 'voice-sound-off'); return; }
     try {
       // v12j: strict resident speech queue. Never cancel a resident who is talking; wait for them to finish.
       const synth = window.speechSynthesis;
@@ -936,8 +945,37 @@
     } catch (e) {}
   }
 
+
+  // ---- HEP-47b: beings stay silent until the 3D Town is loaded and entered, and never speak audio while sound is off ----
+  let hep47bEntered = false;
+  let hep47bAudioOverrideOn = false;
+  window.addEventListener('town-enter', () => { hep47bEntered = true; });
+  document.addEventListener('click', (e) => { try { if (e.target && e.target.closest && e.target.closest('#ut-enter-btn')) hep47bEntered = true; } catch (x) {} }, true);
+  function hep47bWorldReady() {
+    try {
+      const g = document.querySelector('.ut-title-gate');
+      if (g && !g.classList.contains('is-hidden')) return false;
+      const cover = document.getElementById('cover');
+      if (cover && !cover.hidden) return false;
+      if (typeof window.ueExec !== 'function') return false;
+    } catch (e) {}
+    return true;
+  }
+  function hep47bSoundOn() {
+    try {
+      const p = window.__townTitlePrefs;
+      // Title "Town Audio" unchecked means sound off, even if the HUD started before Enter Town.
+      if (p && p.soundEnabled === false && !hep47bAudioOverrideOn) return false;
+    } catch (e) {}
+    return !!audioOn;
+  }
+  window.__townWorldReady = hep47bWorldReady;
+  window.__townSoundOn = hep47bSoundOn;
+  window.__townSilenceLog = [];
+  function hep47bNote(why) { try { window.__townSilenceLog.push({ why: why, at: Date.now() }); if (window.__townSilenceLog.length > 40) window.__townSilenceLog.shift(); } catch (e) {} }
   function showBubbleAndSpeak(res, text, { interrupt = false } = {}) {
     if (!text) return;
+    if (!hep47bWorldReady()) { hep47bNote('not-loaded'); return; }
     if (!interrupt && userHoldsFloor()) { if (deferredAmbient.length < 3) deferredAmbient.push(() => showBubbleAndSpeak(res, text, { interrupt: false })); return; }
     const cleanText = String(text).replace(/\[[a-z]+:[^\]]+\]/gi, '').trim();
     if (!cleanText) return;
@@ -1336,7 +1374,9 @@
   setInterval(() => {
     if (!speechUnlocked || activeBubbles.length >= 2) return;
     if (userHoldsFloor()) return; // v11: hold banter while Joshua is talking
-    if (Math.random() < 0.25) return; // v12g: livelier town
+    if (!hep47bWorldReady()) return; // HEP-47b: no chatter before the Town is loaded and entered
+    if (Math.random() < 0.08) return; // HEP-47: livelier town, shorter quiet lulls
+    if (hep47ThreadBusy()) return;
     const who = residents[Math.floor(Math.random() * residents.length)];
     const gags = (banterPack && Array.isArray(banterPack.runningGags)) ? banterPack.runningGags : [];
     const pool = gags.concat(TOWN_TOPICS_V13B.map((tp) => 'Topic on my mind: ' + tp + '.'), TOWN_CUES_V13B.map((c) => 'Conversational angle: ' + c + '.'), [
@@ -1348,8 +1388,8 @@
     ]);
     const others = residents.filter((r) => r.id !== who.id);
     const partner = others[Math.floor(Math.random() * others.length)];
-    aiPeerLine(who, partner, 'idle musing out loud. ' + ((window.__townTopicHold && window.__townTopicHold.state().topic) ? ('Current conversation topic (stay on it for several replies): ' + window.__townTopicHold.current(true) + '. ') : '') + pool[Math.floor(Math.random() * pool.length)], false).then((ai) => { const line = ai; if (line) sayLine(who, line, { interrupt: false, delayMs: 300 }); });
-  }, 14000);
+    aiPeerLine(who, partner, 'idle musing out loud. ' + ((window.__townTopicHold && window.__townTopicHold.state().topic) ? ('Current conversation topic (stay on it for several replies): ' + window.__townTopicHold.current(true) + '. ') : '') + pool[Math.floor(Math.random() * pool.length)], false).then((ai) => { const line = ai; if (line) { sayLine(who, line, { interrupt: false, delayMs: 300 }); hep47StartThread(who, partner, line); } });
+  }, 6000); // HEP-47: was 14000
 
   // ---- Draggable + Minimizable Panel Helper ----
   function makeDraggable(panelEl, handleEl, storageKey) {
@@ -2534,7 +2574,7 @@
   window.__townAiLog = [];
   function ensureTownBrain() {
     if (townBrainInit) return townBrainInit;
-    townBrainInit = import(BASE + 'browser-mind/native-ai-brain.js?v=13f').then(async (mod) => {
+    townBrainInit = import(BASE + 'browser-mind/native-ai-brain.js?v=44a').then(async (mod) => {
       townBrain = new mod.NativeBrowserAiBrain({ onProgress: (p) => { window.__townBrainStatus = p && p.text; } });
       try { if (banterPack && townBrain.setBanterPack) townBrain.setBanterPack(banterPack); } catch (e) {}
       try { await townBrain.init(); } catch (e) {}
@@ -2642,8 +2682,89 @@
     (a, b) => 'Wait a second ' + b.name + ', you cannot tell me that sculpture leans left — look at it from the Spire!'
   ];
 
+
+  // ---- HEP-47: lively, self-driven conversation threads (no interrupting) ----
+  // After a being speaks, nearby beings feel a strong urge to answer. Threads run 4-8 replies
+  // (sometimes longer when they are into it), each reply waits until the current speaker has
+  // finished, and every line still comes from the resident's own AI mind (no canned lines).
+  const hep47 = { active: false, turns: 0, target: 0, lastSpeaker: null, lastPartner: null, lastLineAt: 0, threads: 0, replies: 0, started: 0 };
+  window.__townChatter47 = hep47;
+  function hep47ThreadBusy() { return hep47.active && (Date.now() - hep47.lastLineAt < 30000); }
+  function hep47VoiceBusy() {
+    try { if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) return true; } catch (e) {}
+    return false;
+  }
+  function hep47Dist(a, b) {
+    try {
+      const st = state; if (!st || !Array.isArray(st.beings)) return null;
+      const pa = st.beings.find((x) => x && x.id === a.id), pb = st.beings.find((x) => x && x.id === b.id);
+      if (!pa || !pb || !Array.isArray(pa.at) || !Array.isArray(pb.at)) return null;
+      return Math.hypot(pa.at[0] - pb.at[0], pa.at[1] - pb.at[1]);
+    } catch (e) { return null; }
+  }
+  function hep47PickResponder(speaker, preferred) {
+    const humans = residents.filter((r) => r && !r.isSprite && r.id !== speaker.id);
+    if (!humans.length) return null;
+    // Prefer beings near the speaker; a third being sometimes jumps into the thread.
+    const scored = humans.map((r) => { const d = hep47Dist(speaker, r); return { r, d: d == null ? 900 : d }; }).sort((a, b) => a.d - b.d);
+    const near = scored.filter((x) => x.d <= 1400).map((x) => x.r);
+    const pool = near.length ? near : scored.slice(0, 3).map((x) => x.r);
+    if (preferred && preferred.id !== speaker.id && pool.includes(preferred) && Math.random() < 0.7) return preferred;
+    const others = pool.filter((r) => r.id !== (hep47.lastSpeaker && hep47.lastSpeaker.id));
+    const pick = (others.length ? others : pool);
+    return pick[Math.floor(Math.random() * Math.min(pick.length, 3))];
+  }
+  function hep47WhenFree(fn, tries) {
+    tries = tries || 0;
+    if (document.visibilityState !== 'visible' && tries > 40) return fn(false);
+    if ((hep47VoiceBusy() || userHoldsFloor() || document.visibilityState !== 'visible') && tries < 60) {
+      setTimeout(() => hep47WhenFree(fn, tries + 1), 450);
+      return;
+    }
+    fn(true);
+  }
+  function hep47StartThread(speaker, partner, line) {
+    if (!speaker) return;
+    if (hep47.active && Date.now() - hep47.lastLineAt < 30000) return;
+    hep47.active = true; hep47.turns = 1; hep47.threads++;
+    hep47.target = 4 + Math.floor(Math.random() * 5); // 4-8 replies on this topic
+    if (Math.random() < 0.25) hep47.target += 1 + Math.floor(Math.random() * 3); // they want to keep going
+    hep47.lastSpeaker = speaker; hep47.lastPartner = partner; hep47.lastLineAt = Date.now();
+    hep47.started = Date.now();
+    setTimeout(() => hep47NextTurn(partner), 1200);
+  }
+  function hep47NextTurn(preferred) {
+    if (!hep47.active) return;
+    if (Date.now() - hep47.lastLineAt > 45000) { hep47.active = false; return; }
+    hep47WhenFree((ok) => {
+      if (!ok || !hep47.active) { hep47.active = false; return; }
+      const speaker = hep47.lastSpeaker;
+      // Natural wind-down: once past the target, or occasionally earlier, they let the topic rest.
+      const over = hep47.turns >= hep47.target;
+      if (over || (hep47.turns >= 3 && Math.random() < 0.08)) { hep47.active = false; return; }
+      const responder = hep47PickResponder(speaker, preferred === speaker ? hep47.lastPartner : preferred);
+      if (!responder) { hep47.active = false; return; }
+      // Strong urge to answer, but still their choice: nearby beings answer ~90% of the time.
+      const d = hep47Dist(speaker, responder);
+      const urge = d != null && d <= 1400 ? 0.92 : 0.78;
+      if (Math.random() > urge) { hep47.active = false; return; }
+      const topic = (window.__townTopicHold && window.__townTopicHold.state && window.__townTopicHold.state().topic) || '';
+      const hint = 'replying to ' + speaker.name + ' in an ongoing conversation, turn ' + (hep47.turns + 1) + '. React to what ' + speaker.name + ' just said with your own opinion' + (topic ? ('; stay on the topic: ' + topic) : '') + '.';
+      aiPeerLine(responder, speaker, hint, false).then((r2) => {
+        if (!hep47.active) return;
+        if (!r2) { hep47.active = false; return; }
+        hep47WhenFree((ok2) => {
+          if (!ok2 || !hep47.active) { hep47.active = false; return; }
+          sayLine(responder, r2, { interrupt: false, delayMs: 250 });
+          hep47.turns++; hep47.replies++;
+          hep47.lastPartner = speaker; hep47.lastSpeaker = responder; hep47.lastLineAt = Date.now();
+          setTimeout(() => hep47NextTurn(speaker), 1400 + Math.floor(Math.random() * 1200));
+        });
+      }).catch(() => { hep47.active = false; });
+    });
+  }
   function scheduleOrganicMindTick() {
-    const nextMs = 3800 + Math.floor(Math.random() * 2600);
+    const nextMs = 2200 + Math.floor(Math.random() * 1800); // HEP-47: was 3800-6400
     setTimeout(() => {
       try {
         if (document.visibilityState === 'visible' && residents.length > 1) {
@@ -2651,12 +2772,12 @@
           const actor = humans[Math.floor(Math.random() * humans.length)];
           const m = ensureMind(actor);
           const roll = Math.random();
-          // ~32% of the time: freely choose to stay quiet, think, roam, or sit (NOT forced to speak; lively ~68% talk/create cadence!)
-          if (roll < 0.32) {
+          // HEP-47: ~14% of the time they freely choose to stay quiet, think, roam, or sit; the rest they talk or create
+          if (roll < 0.14) {
             m.innerThought = ORGANIC_THOUGHTS[Math.floor(Math.random() * ORGANIC_THOUGHTS.length)];
             m.mood = roll < 0.24 ? 'reflective' : 'calm';
             m.frustration = Math.max(0, m.frustration - 10);
-          } else if (roll < 0.62) {
+          } else if (roll < 0.40) {
             // Creative itch: any resident may conjure a varied object at a chill pace (Mini Alpha only rarely).
             m.innerThought = 'Feeling like crafting something new for the courtyard.';
             m.mood = 'inspired';
@@ -2674,7 +2795,7 @@
             // Choose to speak to another resident — with common courtesy unless heated/angry!
             const others = humans.filter((r) => r.id !== actor.id);
             const partner = others[Math.floor(Math.random() * others.length)];
-            const someoneSpeaking = activeBubbles.length >= 2 || (window.speechSynthesis && window.speechSynthesis.speaking) || userHoldsFloor();
+            const someoneSpeaking = hep47ThreadBusy() || activeBubbles.length >= 2 || (window.speechSynthesis && window.speechSynthesis.speaking) || userHoldsFloor();
             if (Math.random() < 0.14) m.frustration = Math.min(100, m.frustration + 45);
             const isHeated = m.frustration >= 65;
             if (!someoneSpeaking) {
@@ -2684,10 +2805,11 @@
                 const line = ai; if (!line) return;
                 showBubbleAndSpeak(actor, line, { interrupt: false });
                 // partner answers in turn (courtesy) when the AI is live
-                if (ai) setTimeout(() => { aiPeerLine(partner, actor, 'replying to ' + actor.name, false).then((r2) => { if (r2 && activeBubbles.length < 2) showBubbleAndSpeak(partner, r2, { interrupt: false }); }); }, 3200 + Math.floor(Math.random() * 1800));
+                if (ai) hep47StartThread(actor, partner, line); // HEP-47: nearby beings keep the back-and-forth going
               });
               m.memories.push('Chatted with ' + partner.name + '.');
-            } else if (isHeated) {
+            } else if (false && isHeated) {
+              // HEP-47: no interrupting; heated beings wait their turn and answer once the speaker finishes
               // Heated interruption!
               m.mood = 'fired up';
               m.frustration = 20;
@@ -2943,7 +3065,7 @@
     } catch (e) {}
   }
   // Load the philosophy engine early (independent of the AI model download)
-  import(BASE + 'browser-mind/native-ai-brain.js?v=13f').then((mod) => {
+  import(BASE + 'browser-mind/native-ai-brain.js?v=44a').then((mod) => {
     if (mod.EvolvingPhilosophy && !townPhilosophy) { townPhilosophy = new mod.EvolvingPhilosophy(); window.__townPhilosophy = townPhilosophy; applyResonanceCue(); }
   }).catch(() => {});
   window.__townPhilosophyApi = {

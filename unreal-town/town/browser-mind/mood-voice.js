@@ -177,6 +177,7 @@
     } catch (e) {}
   }
   function startAura(vibe, id, vol) {
+    if (!townAllowsVoice()) return;
     var kind = AURA_KIND[vibe];
     if (!kind) return;
     stopAura();
@@ -216,9 +217,23 @@
   function cloneHandlers(from, to) {
     ['onstart', 'onend', 'onerror', 'onpause', 'onresume', 'onmark', 'onboundary'].forEach(function (h) { if (typeof from[h] === 'function') to[h] = from[h]; });
   }
+  // HEP-47b: no resident voice audio and no aura before the Town is loaded, or while sound is off.
+  var blocked = { count: 0 };
+  function townAllowsVoice() {
+    try {
+      if (typeof window.__townWorldReady === 'function' && !window.__townWorldReady()) return false;
+      if (typeof window.__townSoundOn === 'function' && !window.__townSoundOn()) return false;
+      var g = document.querySelector('.ut-title-gate');
+      if (g && !g.classList.contains('is-hidden')) return false;
+      var c = document.getElementById('cover');
+      if (c && !c.hidden) return false;
+    } catch (e) {}
+    return true;
+  }
   function wrappedSpeak(u) {
     var self = this;
     try {
+      if (u && u.text && String(u.text).trim() && !townAllowsVoice()) { blocked.count++; return undefined; }
       if (!u || !u.text || !String(u.text).trim() || u.__moodWarped) return origSpeak.call(self, u);
       var owner = findUtteranceOwner(u);
       if (!owner) return origSpeak.call(self, u);
@@ -284,7 +299,7 @@
   try { synth.addEventListener && synth.addEventListener('cancel', stopAura); } catch (e) {}
 
   window.__townMoodVoice = {
-    ready: true, log: log, auraLog: auraLog, vibeOf: vibeOf, moodOf: residentMood,
+    ready: true, blocked: blocked, allowsVoice: townAllowsVoice, log: log, auraLog: auraLog, vibeOf: vibeOf, moodOf: residentMood,
     setMood: function (id, mood) { chosen[id] = { mood: String(mood || ''), at: Date.now() }; },
     auraActive: function () { return !!auraNodes; }, stopAura: stopAura,
     plan: function (vibe, text, pitch, rate) { return plan(vibe, { text: text, pitch: pitch || 1, rate: rate || 1 }); }

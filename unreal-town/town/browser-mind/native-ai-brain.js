@@ -344,7 +344,7 @@ const TOPIC_KEYS = [
   /correspond|above|below|within|without|philosoph|hermetic|stoic/i,
 ];
 const topicHold = { topic: "", left: 0, target: 0, playerTopic: false, switches: 0, switchAfter: false };
-function newHoldLength() { return 4 + Math.floor(Math.random() * 3); } // 4, 5 or 6 replies
+function newHoldLength() { return 5 + Math.floor(Math.random() * 4); } // HEP-47: 5-8 replies (was 4-6)
 function topicIndexOf(text) { for (let i = 0; i < TOPIC_KEYS.length; i++) if (TOPIC_KEYS[i].test(text || "")) return i; return -1; }
 function pickNewTownTopic() {
   const cur = topicHold.topic;
