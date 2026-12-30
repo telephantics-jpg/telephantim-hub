@@ -8,6 +8,8 @@
   function get() { try { var g = localStorage.getItem("pets_who"); if (g) return g === "off" ? "0" : "1"; return localStorage.getItem(K); } catch (_) { return null; } }
   function last() { try { var l = localStorage.getItem("pets_last"); return l && l !== "off" ? l : "both"; } catch (_) { return "both"; } }
   function put(v) { try { var w = v === "1" ? last() : "off"; localStorage.setItem(K, v); localStorage.setItem("pets_who", w); localStorage.setItem("tp_miniWalkerWho", w); localStorage.setItem("miniWalkerWho", w); } catch (_) {} }
+  /* Every new visit starts with the Sprites on (Joshua 2026-12-30); turning them off lasts for that visit. */
+  try { if (!sessionStorage.getItem("tp_petsVisit")) { sessionStorage.setItem("tp_petsVisit", "1"); if (get() !== "1") put("1"); } } catch (_) {}
   var loaded = false, loading = null, btn = null;
   function css(h) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = h; document.head.appendChild(l); }
   function js(s) { return new Promise(function (ok, no) { var e = document.createElement("script"); e.src = s; e.onload = ok; e.onerror = no; document.head.appendChild(e); }); }

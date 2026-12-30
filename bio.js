@@ -462,6 +462,8 @@ function bindAudibleVideo(latest, wrap) {
   latest.__wired = true;
   const videoId = wrap?.getAttribute("data-video-id");
   let seeking = false;
+  let hasStarted = false;
+  let endedSincePlay = false;
   latest.__viewCounted = false;
   const maybeCountView = () => {
     if (!videoId || latest.__viewCounted) return;
@@ -549,8 +551,12 @@ function bindAudibleVideo(latest, wrap) {
       try { document.getElementById("movie-lock-audio")?.pause(); } catch (_) {}
     }
     if (!seeking) {
-      if (latest.currentTime < 0.5) latest.__viewCounted = false;
-      if (videoId && window.TelephantimVisitorCounter && window.TelephantimVisitorCounter.recordPlay) {
+      const nearStart = latest.currentTime < 0.5;
+      const freshStart = !hasStarted || endedSincePlay || latest.ended || nearStart;
+      if (nearStart) latest.__viewCounted = false;
+      hasStarted = true;
+      endedSincePlay = false;
+      if (freshStart && videoId && window.TelephantimVisitorCounter && window.TelephantimVisitorCounter.recordPlay) {
         window.TelephantimVisitorCounter.recordPlay(videoId);
       }
     }
@@ -565,6 +571,7 @@ function bindAudibleVideo(latest, wrap) {
     gate.notePause();
   });
   latest.addEventListener("ended", () => {
+    endedSincePlay = true;
     maybeCountView();
     gate.cancel();
     if (activeMovie === latest) {

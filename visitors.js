@@ -5,7 +5,7 @@
  * Views (view-{id}): once per play session when the stream reaches 1 minute,
  *   or at completion if the video is shorter than 1 minute. Seeking past the
  *   mark counts at most once per start; further seeking does not add views.
- * Owner (?me=1) and localhost never increment; they only read.
+ * Owner (?me=1), localhost, local network and bots never increment; they only read.
  * Missing keys display 0. Access refreshes Abacus TTL (~6 months).
  */
 (function () {
@@ -14,11 +14,46 @@
   var LS_OWNER = "tp_owner";
   var LS_ID = "telephantim_visitor_id";
   var SS_COUNTS = "tp_play_view_counts_v192";
+  var LS_LAST = "tp_play_view_last_v1";
+  // Plays from the counter used before 2026-12-03, added to the current totals.
+  var OLD_PLAYS = {
+    "into-the-wind": 15, "carnage": 4, "super-high-intelligence": 27, "vitriol": 21,
+    "breaking-hour": 30, "undertow-and-updraft": 25, "soli-deo-gloria": 25, "softer-claw": 14,
+    "boots-down": 14, "stood-strong": 30, "false-crown": 17, "unknown-force": 22,
+    "it-all": 29, "what-isnt-is": 17, "tectonic": 2
+  };
 
   function isLocalHost() {
     try {
-      var h = (location.hostname || "").toLowerCase();
-      return h === "localhost" || h === "127.0.0.1" || h === "[::1]" || h === "::1";
+      var h = (location.hostname || "").toLowerCase().replace(/\.$/, "");
+      if (
+        h === "localhost" ||
+        /\.localhost$/.test(h) ||
+        h === "[::1]" ||
+        h === "::1" ||
+        h === "0.0.0.0" ||
+        location.protocol === "file:" ||
+        /\.local$/.test(h)
+      ) return true;
+      var m = /^(\d+)\.(\d+)\.\d+\.\d+$/.exec(h);
+      if (!m) return false;
+      var a = Number(m[1]), b = Number(m[2]);
+      return a === 10 || a === 127 ||
+        (a === 192 && b === 168) ||
+        (a === 172 && b >= 16 && b <= 31) ||
+        (a === 169 && b === 254);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function isBot() {
+    try {
+      if (navigator.webdriver === true) return true;
+      var ua = String(navigator.userAgent || "");
+      // Cubot is a phone brand used by real visitors; Instagram, Facebook and X in-app browsers count.
+      ua = ua.replace(/cubot/ig, "");
+      return /bot|crawl|spider|slurp|headless|facebookexternalhit|facebookcatalog|meta-externalagent|meta-externalfetcher|preview|lighthouse|phantomjs|puppeteer|playwright|curl|wget|python-requests|go-http-client|whatsapp|telegrambot|embedly/i.test(ua);
     } catch (_) {
       return false;
     }
@@ -44,7 +79,7 @@
   function canIncrement() {
     try {
     } catch (_) {}
-    return !isLocalHost() && !isOwner();
+    return !isLocalHost() && !isOwner() && !isBot();
   }
 
   function uuid() {
@@ -102,8 +137,9 @@
     document.querySelectorAll("[data-video-plays]").forEach(function (el) {
       var id = el.getAttribute("data-video-plays") || "";
       if (!id || plays[id] == null) return;
-      el.textContent = fmt(plays[id]);
-      setWord(el, "[data-video-plays-label]", plays[id], "play", "plays");
+      var total = (Number(plays[id]) || 0) + (OLD_PLAYS[id] || 0);
+      el.textContent = fmt(total);
+      setWord(el, "[data-video-plays-label]", total, "play", "plays");
     });
     document.querySelectorAll("[data-video-watch-views]").forEach(function (el) {
       var id = el.getAttribute("data-video-watch-views") || "";
@@ -139,7 +175,23 @@
     }
   }
 
+  function readLast() {
+    try {
+      var p = JSON.parse(localStorage.getItem(LS_LAST) || "null");
+      return p && typeof p === "object" ? { plays: p.plays || {}, views: p.views || {} } : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   function writeCache(bundle) {
+    try {
+      var last = readLast() || { plays: {}, views: {} };
+      ["plays", "views"].forEach(function (k) {
+        Object.keys((bundle && bundle[k]) || {}).forEach(function (id) { last[k][id] = bundle[k][id]; });
+      });
+      localStorage.setItem(LS_LAST, JSON.stringify(last));
+    } catch (_) {}
     try {
       sessionStorage.setItem(SS_COUNTS, JSON.stringify(bundle || { plays: {}, views: {} }));
     } catch (_) {}
@@ -188,6 +240,7 @@
           if (!out[p[0]]) out[p[0]] = {};
           out[p[0]][p[1]] = p[2];
         });
+        paintCounts(out); // show each batch as it arrives
         if (start + size >= jobs.length) return out;
         return new Promise(function (resolve) {
           setTimeout(function () {
@@ -212,9 +265,12 @@
         return Promise.resolve({ ok: true, cached: true, plays: cached.plays, views: cached.views });
       }
     }
+    paintCounts(readLast());
     var jobs = [];
     ids.forEach(function (id) {
       jobs.push({ slot: "plays", id: id, key: playKey(id) });
+    });
+    ids.forEach(function (id) {
       jobs.push({ slot: "views", id: id, key: viewKey(id) });
     });
     return fetchInChunks(jobs, 6).then(function (out) {
@@ -251,8 +307,9 @@
     var selector = kind === "plays" ? "data-video-plays" : "data-video-watch-views";
     if (!canIncrement()) {
       return fetchValue(key, false).then(function (n) {
+        if (n == null) return null; // failed read: keep the number already shown
         var bundle = readCache() || { plays: {}, views: {} };
-        bundle[kind][id] = n == null ? 0 : n;
+        bundle[kind][id] = n;
         writeCache(bundle);
         paintCounts(bundle);
         return { ok: true, incremented: false, counts: bundle };

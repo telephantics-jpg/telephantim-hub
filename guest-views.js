@@ -1,8 +1,8 @@
 /**
- * Unique visitors (Abacus — free, no signup).
- * Existing key "views": once per browser per calendar day.
+ * Total views (Abacus — free, no signup).
+ * Existing key "views": every page load adds 1; continues the existing total.
  * Owner: ?me=1 sets tp_owner=1 permanently; ?me=0 clears. Owner never increments.
- * localhost / 127.0.0.1 / ::1: read only, never increment.
+ * localhost / local network / bots: read only, never increment.
  * API fail: hide quietly. Access refreshes Abacus TTL (~6 months).
  */
 (function () {
@@ -10,19 +10,37 @@
   var NS = "telephantim";
   var KEY_VISITORS = "views";
   var LS_OWNER = "tp_owner";
-  var LS_DAY = "tp_guest_view_day";
-
-  function todayKey() {
-    var d = new Date();
-    var m = d.getMonth() + 1;
-    var day = d.getDate();
-    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
-  }
-
   function isLocalHost() {
     try {
-      var h = (location.hostname || "").toLowerCase();
-      return h === "localhost" || h === "127.0.0.1" || h === "[::1]" || h === "::1";
+      var h = (location.hostname || "").toLowerCase().replace(/\.$/, "");
+      if (
+        h === "localhost" ||
+        /\.localhost$/.test(h) ||
+        h === "[::1]" ||
+        h === "::1" ||
+        h === "0.0.0.0" ||
+        location.protocol === "file:" ||
+        /\.local$/.test(h)
+      ) return true;
+      var m = /^(\d+)\.(\d+)\.\d+\.\d+$/.exec(h);
+      if (!m) return false;
+      var a = Number(m[1]), b = Number(m[2]);
+      return a === 10 || a === 127 ||
+        (a === 192 && b === 168) ||
+        (a === 172 && b >= 16 && b <= 31) ||
+        (a === 169 && b === 254);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function isBot() {
+    try {
+      if (navigator.webdriver === true) return true;
+      var ua = String(navigator.userAgent || "");
+      // Cubot is a phone brand used by real visitors; Instagram, Facebook and X in-app browsers count.
+      ua = ua.replace(/cubot/ig, "");
+      return /bot|crawl|spider|slurp|headless|facebookexternalhit|facebookcatalog|meta-externalagent|meta-externalfetcher|preview|lighthouse|phantomjs|puppeteer|playwright|curl|wget|python-requests|go-http-client|whatsapp|telegrambot|embedly/i.test(ua);
     } catch (_) {
       return false;
     }
@@ -46,21 +64,7 @@
   }
 
   function canIncrement() {
-    return !isLocalHost() && !isOwner();
-  }
-
-  function alreadyVisitorToday() {
-    try {
-      return localStorage.getItem(LS_DAY) === todayKey();
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function markVisitorToday() {
-    try {
-      localStorage.setItem(LS_DAY, todayKey());
-    } catch (_) {}
+    return !isLocalHost() && !isOwner() && !isBot();
   }
 
   function fmt(n) {
@@ -108,13 +112,12 @@
 
   function boot() {
     applyOwnerFlag();
-    var hitVisitor = canIncrement() && !alreadyVisitorToday();
+    var hitVisitor = canIncrement();
     fetchValue(KEY_VISITORS, hitVisitor).then(function (visitors) {
       if (visitors == null) {
         hide();
         return;
       }
-      if (hitVisitor) markVisitorToday();
       paint(visitors);
     });
   }
