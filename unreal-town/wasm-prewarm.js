@@ -162,7 +162,7 @@
   // ---- the pack: its listing entry and its stamp ----
   // The listing (sw.js's list, which the loader reads too) names the staged packs and gives every file's sha1; read once the
   // start gate opens (wasm-gate.js: nothing loads in an iOS link preview)
-  const listing = Promise.resolve(window.ueStartGate).then(() => fetch('wasm-cache.json', { cache: 'no-cache' })).then((r) => (r.ok ? r.json() : []), () => []).catch(() => [])
+  const listing = Promise.resolve(window.ueStartGate).then(() => (window.TownBrowserHelp && !window.TownBrowserHelp.capable() ? null : fetch('wasm-cache.json', { cache: 'no-cache' }))).then((r) => (r && r.ok ? r.json() : []), () => []).catch(() => [])
     .then((l) => (Array.isArray(l) ? l : []));
   const packEntry = (entries, tier) => entries.find((e) => e && typeof e.url === 'string' && e.url.endsWith('/Content/WebGPUPrewarm-' + FORMAT[tier] + '.json'));
   // The stamp prewarm_pack.py writes: sha1 over sorted lines. With the game binary's code hash in the listing ("code": the
@@ -191,6 +191,7 @@
   }
   const packFetches = new Map();
   const fetchPack = (tier, entries) => {
+    if (window.TownBrowserHelp && !window.TownBrowserHelp.capable()) return { url: '', response: Promise.resolve(null) };
     if (!packFetches.has(tier)) {
       const entry = packEntry(entries, tier);
       packFetches.set(tier, entry ? { url: entry.url, response: fetch(entry.url).catch(() => null) } : { url: '', response: Promise.resolve(null) });

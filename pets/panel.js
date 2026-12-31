@@ -45,7 +45,7 @@
     if (!A) return; var r = A.getBoundingClientRect(), w = P.offsetWidth, h = P.offsetHeight, W = innerWidth, H = innerHeight;
     var x = Math.max(8, Math.min(W - w - 8, r.left + r.width / 2 - w / 2)), y = r.top - h - 10; if (y < 8) y = r.bottom + 10; if (y + h > H - 8) y = Math.max(8, H - h - 8);
     P.style.left = Math.round(x) + "px"; P.style.top = Math.round(y) + "px"; }
-  function open(a) { if (!P) build(); A = a || A; P.classList.add("open"); paint(); place(); var f = P.querySelector('[data-k="power"]'); try { f.focus({ preventScroll: true }); } catch (_) {} }
+  function open(a) { if (!P) build(); if (window.TPTalk) window.TPTalk.attach(P); A = a || A; P.classList.add("open"); paint(); place(); var f = P.querySelector('[data-k="power"]'); try { f.focus({ preventScroll: true }); } catch (_) {} }
   function close() { if (P) P.classList.remove("open"); }
   function isOpen() { return !!(P && P.classList.contains("open")); }
   document.addEventListener("click", function (e) { if (isOpen() && !P.contains(e.target) && !(A && A.contains(e.target))) close(); }, true);

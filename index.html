@@ -2435,9 +2435,10 @@ Sacred words eternal, lifting ever higher...</div>
       }
     })();
   </script>
-<script src="/pets/pets.js?v=40" defer></script>
+<script src="/pets/pets.js?v=41" defer></script>
   <script src="mute-chip.js?v=v197-userplay"></script>
 <!-- HEP-40: Gilded Steel Town opens inside the site, under the tab bar -->
+<script src="/unreal-town/browser-help.js?v=54"></script>
 <iframe id="town-frame" title="Gilded Steel Town" hidden credentialless allow="cross-origin-isolated; autoplay; fullscreen; microphone; gamepad; xr-spatial-tracking" allowfullscreen style="position:fixed;inset:0;width:100%;height:100%;border:0;z-index:90;background:#141414"></iframe>
 <style>body.town-open .scene-fallback{display:none!important}body.town-open .town-cloak{visibility:hidden!important;pointer-events:none!important}</style>
 <script>
@@ -2471,8 +2472,14 @@ Sacred words eternal, lifting ever higher...</div>
   }
   function showTown() {
     var f = frame(); if (!f) return;
-    if (!f.getAttribute("src")) f.src = "/unreal-town/?embed=1";
-    f.hidden = false; f.removeAttribute("hidden");
+    if (window.TownBrowserHelp && !window.TownBrowserHelp.capable() && window.TownBrowserHelp.skipRetry()) {
+      window.TownBrowserHelp.showHome();
+    } else if (!f.getAttribute("src")) f.src = "/unreal-town/?embed=1";
+    if (window.TownBrowserHelp && !window.TownBrowserHelp.capable() && window.TownBrowserHelp.skipRetry()) {
+      f.hidden = true;
+    } else {
+      f.hidden = false; f.removeAttribute("hidden");
+    }
     document.body.classList.add("town-open");
     cloak(true);
     if (!cloakWatch) { cloakWatch = new MutationObserver(function () { if (document.body.classList.contains("town-open")) cloak(true); }); cloakWatch.observe(document.body, { childList: true }); }
@@ -2486,6 +2493,7 @@ Sacred words eternal, lifting ever higher...</div>
     document.body.classList.remove("town-open");
     cloak(false);
     if (f) { f.hidden = true; f.removeAttribute("src"); }
+    if (window.TownBrowserHelp) window.TownBrowserHelp.homeHide();
     markTab(false);
   }
   document.addEventListener("click", function (e) {

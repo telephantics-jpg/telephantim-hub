@@ -277,10 +277,21 @@ async function deleteDataCache() {
   // Nothing starts (the service worker, the GPU device, the manifest, the download, the engine) before the start gate opens:
   // on an iPhone or iPad a link preview runs the page without a visit (wasm-gate.js, <meta name="ue-start-gate">)
   if (window.ueStartGate) await window.ueStartGate;
+  const browserHelp = window.TownBrowserHelp;
+  let browserHelpTimer = 0, browserHelpExpired = false;
+  if (browserHelp && !browserHelp.capable()) {
+    if (!await browserHelp.beforeLoader()) return;
+    browserHelpTimer = setTimeout(() => {
+      if (!browserHelp.capable()) {
+        browserHelpExpired = true;
+        browserHelp.stop();
+      }
+    }, 15000);
+  }
   // A host without header control (ue-sw-isolation 1): the service worker adds the isolation headers, then the
   // page reloads once under it. A second load that is still not isolated goes on to the compat check's message
   const townLocalHostIso = (() => { const h = location.hostname; return h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '::1' || /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h); })();
-  if (pageMeta('ue-sw-isolation') === '1' && !window.crossOriginIsolated && 'serviceWorker' in navigator && query.get('sw') !== '0' && !townLocalHostIso) {
+  if (pageMeta('ue-sw-isolation') === '1' && !window.crossOriginIsolated && 'serviceWorker' in navigator && query.get('sw') !== '0' && !townLocalHostIso && !(browserHelp && browserHelp.skipRetry())) {
     let tried = false;
     try { tried = sessionStorage.getItem('ue.isolation.reload') === '1'; } catch (e) { tried = true; }
     // a host that turned the worker off ({"sw":"off"}) gets no register-and-reload loop, and the data cache goes here, before
@@ -303,14 +314,22 @@ async function deleteDataCache() {
           const poll = setInterval(() => { if (isolating()) { clearInterval(poll); resolve(); } }, 50);
           setTimeout(() => { clearInterval(poll); resolve(); }, 5000);
         });
+        if (browserHelpExpired) return;
         sessionStorage.setItem('ue.isolation.reload', '1');
         console.log('PAGE ISOLATION reload under the service worker');
+        clearTimeout(browserHelpTimer);
         location.reload();
         return;
       } catch (e) { console.log('PAGE ISOLATION fallback failed: ' + e); }
     }
   }
+  clearTimeout(browserHelpTimer);
   try { sessionStorage.removeItem('ue.isolation.reload'); } catch (e) { /* private window */ }
+  if (browserHelp && !browserHelp.capable()) {
+    browserHelp.stop();
+    try { stopLoads('site'); } catch (e) {}
+    return;
+  }
   // Stop at a browser that cannot run the game; the GPU adapter is asked for while the manifest loads
   ueSteps.set('browser', 'active');
   const unsupported = window.ueCompat ? window.ueCompat.check() : null;

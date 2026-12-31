@@ -83,6 +83,252 @@
    "mini": [
     "Mini Alpha. Small name, sharp mind.",
     "The little lab. Mind the wires."
+   ],
+   "agent-house": [
+    "A whole town of minds. Mind the doorways.",
+    "The House. Many moods, one roof."
+   ]
+  },
+  "perch": [
+   "A fine ledge. Level, steady, quietly dignified.",
+   "Vantage achieved. Balance, as promised.",
+   "Standing on a title. Very official."
+  ],
+  "ledge": [
+   "End of the ledge. Composure intact.",
+   "Edge noted. Turning gracefully."
+  ],
+  "heard": {
+   "jump": [
+    "Up we go. Gently.",
+    "A graceful hop. Balance intact.",
+    "Hop noted. Landing softly.",
+    "Springing with composure."
+   ],
+   "come": [
+    "On my way. Slow and steady.",
+    "Drifting over. No rush.",
+    "Gliding over. Steady as ever."
+   ],
+   "dance": [
+    "Swaying now. Balanced rhythm.",
+    "Two strands, one groove.",
+    "A dignified dance. Watch closely."
+   ],
+   "sleep": [
+    "Resting the strands. Wake gently.",
+    "Quiet hours begin. Zzz.",
+    "Recalibrating in spirals. Zzz."
+   ],
+   "duel": [
+    "Must we? Very well. Gently!",
+    "Combat, but with good posture.",
+    "En garde. Calmly."
+   ],
+   "perch": [
+    "Finding a good ledge. Hold on.",
+    "Up high for the view.",
+    "Seeking a perch. One moment."
+   ],
+   "noledge": [
+    "No ledge in sight. I will wait.",
+    "Nothing to stand on. Patience."
+   ],
+   "hide": [
+    "Stepping away. Call when needed.",
+    "Off to a quiet corner.",
+    "Gone, but only a little."
+   ],
+   "summon": [
+    "Here I am. Spinning politely.",
+    "Present and balanced.",
+    "Summoned. Steady as ever."
+   ],
+   "stop": [
+    "Holding still. Steady.",
+    "Stillness chosen. Wise.",
+    "Frozen with grace."
+   ],
+   "hello": [
+    "Hello, friend. Spinning politely.",
+    "Greetings. Balance is optional.",
+    "Hello there. The helix approves."
+   ],
+   "thanks": [
+    "Kindness noted. Spinning happily.",
+    "Praise accepted, with composure.",
+    "Most kind. The strands hum."
+   ],
+   "how": [
+    "Balanced, mostly. Spinning well.",
+    "Steady as a pendulum. Thanks for asking.",
+    "Calm and curious. Ask me more."
+   ],
+   "who": [
+    "Cadu. Two strands, one mission.",
+    "A helix caduceus. Healing, mostly."
+   ],
+   "house": [
+    "The House is a town of minds. Visit often.",
+    "Many moods, one roof. Fascinating."
+   ],
+   "chat": [
+    "Interesting. I will ponder it, calmly.",
+    "Noted. The strands are thinking.",
+    "Hmm. Say more. I listen well."
+   ],
+   "alone": [
+    "No rival to duel. Peace wins.",
+    "Nobody to spar with. Lovely."
+   ],
+   "t_music": [
+    "Music. The strands sway on their own.",
+    "A fine subject. Rhythm is balance in motion.",
+    "Turn it up, gently."
+   ],
+   "t_game": [
+    "Games. Structured play. I approve.",
+    "Play well. Win with composure.",
+    "A good game is a balanced one."
+   ],
+   "t_build": [
+    "Building is patient work. Carry on.",
+    "Steady hands make steady worlds.",
+    "Measure twice. Then build."
+   ],
+   "t_sad": [
+    "A heavy moment. It will pass. We are here.",
+    "Breathe in. Breathe out. We are listening.",
+    "Rest a little. The strands will wait."
+   ],
+   "t_happy": [
+    "Splendid. Joy suits this page.",
+    "Wonderful. Spin with it.",
+    "Good news is good medicine."
+   ],
+   "t_thunder": [
+    "Thunder? Nir is the expert. Sadly.",
+    "Strength is quiet, I find. Mostly."
+   ],
+   "t_balance": [
+    "Balance. My favorite subject. Ask more.",
+    "Two strands, one mission. Balance in a sentence."
+   ],
+   "question": [
+    "A good question. Let me think, calmly.",
+    "Hm. The honest answer is: it depends.",
+    "Questions are the best fuel. Keep going."
+   ],
+   "echo": [
+    "{w}? Interesting. Say more.",
+    "Ah, {w}. Noted, with care.",
+    "{w}. I will ponder that."
+   ],
+   "chime": [
+    "I agree with Nir. Loudly, if necessary.",
+    "Nir has a point. Rarely, but today.",
+    "Well said, hammer. Almost gracefully.",
+    "Allow me to add: calm helps.",
+    "Hm. I would say it quieter, but yes."
+   ],
+   "rejoin": [
+    "As I was saying. Calmly.",
+    "Mark that. I was right."
+   ],
+   "prompt": [
+    "Say something. Tap the mic or type.",
+    "I listen well. Type or speak."
+   ]
+  },
+  "house": {
+   "loaded": [
+    "The House is open. Gently, now.",
+    "Loaded. Everyone inside is awake."
+   ],
+   "fail": [
+    "The House stumbled. Try again, calmly."
+   ],
+   "tab": [
+    "Off to another world, then.",
+    "A different view awaits."
+   ],
+   "interact": [
+    "Someone pressed E. Curious.",
+    "An interaction. Let us see.",
+    "E it is. Noted, calmly."
+   ],
+   "mute": [
+    "Quiet now. I shall cover my ears anyway.",
+    "Sound off. Peaceful, actually."
+   ],
+   "unmute": [
+    "Sound returns. Lovely.",
+    "Audio restored. Balanced again."
+   ],
+   "recenter": [
+    "Centered again. Sensible.",
+    "Recentering. A tidy habit."
+   ],
+   "idle": [
+    "All quiet. Shall we look around?",
+    "Nobody moving. I shall keep watch.",
+    "Stillness suits a helix."
+   ],
+   "comment": [
+    "Busy town today.",
+    "The House hums along nicely.",
+    "Plenty going on inside."
+   ]
+  },
+  "pair": {
+   "banter": [
+    "Nir, must every meeting be a parade?",
+    "I heard that. The whole page heard that.",
+    "Volume is not a personality, Nir.",
+    "A short chat, then balance resumes."
+   ],
+   "five": [
+    "A dignified bump. Well met.",
+    "Well struck, Nir.",
+    "High five, with proper form."
+   ],
+   "follow": [
+    "Lead on, Nir. I shall trail behind.",
+    "After Nir. Steady now.",
+    "Right behind the hammer."
+   ],
+   "race": [
+    "A race? Steady pace wins.",
+    "First to the ledge. On the mark.",
+    "Ready, Nir? Go."
+   ],
+   "tag": [
+    "Tag. Nir is it.",
+    "Catch me if able. Gently.",
+    "Nir is it. Mind the edges."
+   ],
+   "perch": [
+    "Nice view up there, I suppose.",
+    "Enjoy the perch. I will stay below.",
+    "Show off. Gracefully, at least."
+   ],
+   "poke": [
+    "Wake up, Nir. The page is lively.",
+    "Rise and shine, hammer.",
+    "Nap over. Up and at it."
+   ],
+   "mirror": [
+    "Same hop. Balanced timing.",
+    "Copy that. Gracefully.",
+    "Mirror me, if able to keep up."
+   ],
+   "win": [
+    "Steady pace. First place.",
+    "Composure wins the race."
+   ],
+   "it": [
+    "Nir is it. Run, Nir.",
+    "Tagged. Nir's turn."
    ]
   }
  },
@@ -174,10 +420,255 @@
    "mini": [
     "Mini Alpha! Small, mighty, ready!",
     "The workshop! Ha! Build something bold!"
+   ],
+   "agent-house": [
+    "The House! Hammer fits anywhere!",
+    "Big town! Plenty to smash. Gently!"
+   ]
+  },
+  "perch": [
+   "Atop the summit! Ha! Behold!",
+   "Sturdy ledge. Almost as sturdy as me!",
+   "Look at me up here! Magnificent!"
+  ],
+  "ledge": [
+   "The ledge ends! I do not!",
+   "Edge! Respect! Turning around!"
+  ],
+  "heard": {
+   "jump": [
+    "HA! Up I go!",
+    "Thunder hop! Watch this!",
+    "Jumping! Mjolnir approves!"
+   ],
+   "come": [
+    "Charging over! Make room!",
+    "Here I roll! Thunder incoming!",
+    "On my way! Hammer first!"
+   ],
+   "dance": [
+    "Feel the thunder beat!",
+    "Hammer time! Dance mode!",
+    "Watch the hammer boogie!"
+   ],
+   "sleep": [
+    "Fine! One nap! Then thunder.",
+    "Resting the hammer. Shh!",
+    "Zzz... thunder... zzz..."
+   ],
+   "duel": [
+    "Finally! A real fight! Hammer up!",
+    "Let the thunder decide!",
+    "Hammer versus helix! Go!"
+   ],
+   "perch": [
+    "Up high, where hammers belong!",
+    "Climbing! Make way!",
+    "To the ledge! Ha!"
+   ],
+   "noledge": [
+    "No ledge! Boring! Build one!",
+    "Nothing to climb! Unacceptable!"
+   ],
+   "hide": [
+    "Retreat? Never! Just resting loudly.",
+    "Hiding! Strategically!",
+    "Vanishing! Ta-da! Thunder!"
+   ],
+   "summon": [
+    "Behold! The hammer arrives!",
+    "Nir reporting! Loudly!",
+    "Thunder is here! Ha!"
+   ],
+   "stop": [
+    "Frozen! Like a mighty statue!",
+    "Standing still! Heroically!",
+    "Halt! Hammer down!"
+   ],
+   "hello": [
+    "HELLO! Mighty hammer says hi!",
+    "Greetings! Thunder noted!",
+    "Hey! Nir is here! Obviously!"
+   ],
+   "thanks": [
+    "Of course! I am mighty!",
+    "Praise accepted! Hammer proud!",
+    "Ha! Correct opinion!"
+   ],
+   "how": [
+    "Mighty! Thunderous! Hammer-ready!",
+    "Loud and strong! Thanks for asking!"
+   ],
+   "who": [
+    "I am Nir! Mjolnir! Mighty!",
+    "The hammer! The legend! Nir!"
+   ],
+   "house": [
+    "Big town! Hammer fits anywhere!",
+    "The House! Who needs a fight?"
+   ],
+   "chat": [
+    "Hmm! Bold words! Hammer approves.",
+    "Say it louder! I like it!",
+    "Noted! With thunder!"
+   ],
+   "alone": [
+    "No rival here! Boring!",
+    "Nobody to duel! Tragic!"
+   ],
+   "t_music": [
+    "MUSIC! Turn it up! Thunder loves bass!",
+    "Beat drop! Hammer ready!",
+    "Play it loud! I mean it!"
+   ],
+   "t_game": [
+    "GAME TIME! Hammer is ready!",
+    "I play to win! Thunder style!",
+    "Who needs a boss fight? I do!"
+   ],
+   "t_build": [
+    "Building! Hammers are for building! Mostly!",
+    "Smash the work! Then admire it!",
+    "Make it mighty! Then make it better!"
+   ],
+   "t_sad": [
+    "Hey! Hold on! Thunder is with us!",
+    "Bad day? Hammer says: it ends!",
+    "Take a breath! Then we go again!"
+   ],
+   "t_happy": [
+    "YES! That is the spirit!",
+    "Ha! Glorious news!",
+    "Celebrate! Thunder claps!"
+   ],
+   "t_thunder": [
+    "THUNDER! My favorite word!",
+    "Mjolnir hears its name! Mighty!",
+    "Storm incoming! Hide the helix!"
+   ],
+   "t_balance": [
+    "Balance is Cadu's thing! Mine is thunder!",
+    "Balance? Ha! Tip it over for fun!"
+   ],
+   "question": [
+    "Big question! Big answer: yes! Maybe!",
+    "Hmm! Hammer thinks... ask the helix!",
+    "Questions! I love questions! Answers, less!"
+   ],
+   "echo": [
+    "{w}! Now we are talking!",
+    "Ha! {w}! Tell me more!",
+    "{w}? The hammer approves!"
+   ],
+   "chime": [
+    "Ha! Cadu is right. Do not tell him!",
+    "Louder! I would say it louder!",
+    "Agreed! With thunder!",
+    "Cadu, such wisdom! I mostly followed!",
+    "Add thunder and it is perfect!"
+   ],
+   "rejoin": [
+    "I said it first! Or second!",
+    "And I stand by thunder!"
+   ],
+   "prompt": [
+    "Talk to us! Tap the mic or type!",
+    "Hello? Say something! We are bored!"
+   ]
+  },
+  "house": {
+   "loaded": [
+    "It loaded! Thunder cheers!",
+    "House is up! Let us go in!"
+   ],
+   "fail": [
+    "The House fell over! Try again!"
+   ],
+   "tab": [
+    "Leaving? Visit again soon!",
+    "Another world! Brave!"
+   ],
+   "interact": [
+    "E! Action! Hammer approves!",
+    "Something happened! Did I miss it?",
+    "Interact! Thunder style!"
+   ],
+   "mute": [
+    "Muted?! Where is the thunder?!",
+    "No sound?! Unfair!"
+   ],
+   "unmute": [
+    "Sound returns! Thunder again!",
+    "Ha! I can hear again!"
+   ],
+   "recenter": [
+    "Centered again! Hammer stays put!",
+    "Recentered! Dramatic!"
+   ],
+   "idle": [
+    "Hello? Anyone? Hammer is bored!",
+    "Quiet in there! Wake it up!",
+    "Idle hands! Not mine, though!"
+   ],
+   "comment": [
+    "Big town! Hammer fits anywhere!",
+    "Look at them go!",
+    "The House is lively!"
+   ]
+  },
+  "pair": {
+   "banter": [
+    "Ha! The helix speaks! Listen well!",
+    "Thunder does not whisper, Cadu!",
+    "Behold the hammer. Then speak!",
+    "Chat with me? Brave!"
+   ],
+   "five": [
+    "High five! Thunder clap!",
+    "Fist bump! Mighty!",
+    "Boom! Best high five ever!"
+   ],
+   "follow": [
+    "Follow the hammer! Stay close!",
+    "Where I go, Cadu goes!",
+    "Keep up, helix!"
+   ],
+   "race": [
+    "Race! Hammer takes the lead!",
+    "To the ledge! Last one there polishes the hammer!",
+    "On the mark! Thunder go!"
+   ],
+   "tag": [
+    "Tag! Cadu is it! Ha!",
+    "Can't catch the thunder!",
+    "Catch me, helix! Ha!"
+   ],
+   "perch": [
+    "Nice perch! Hammer could do better!",
+    "Show off! I can climb too!",
+    "Look at that, up high!"
+   ],
+   "poke": [
+    "Wake up, helix! Thunder calls!",
+    "Nap time is over, Cadu!",
+    "Poke! Rise, sleepy strands!"
+   ],
+   "mirror": [
+    "Copy that jump! Hammer style!",
+    "Mirror me! Watch this!",
+    "Same jump! Thunder edition!"
+   ],
+   "win": [
+    "Ha! Hammer wins!",
+    "Thunder first! Obviously!"
+   ],
+   "it": [
+    "Ha! Gotcha!",
+    "Tagged! Run, helix!"
    ]
   }
  },
- "_note": "Swap freely. Groups: greet click fling bump idle scroll music sleep duel signature. Lines with banned words are dropped at load too.",
+ "_note": "Swap freely. Groups: greet click fling bump idle scroll music sleep duel signature perch ledge. Lines with banned words are dropped at load too. New: heard.* (typed replies), house.* (Agent House page/tab), ctx.agent-house. pair.* = Cadu/Nir pair interactions (pair.js). New: heard.t_*/question/echo/chime/rejoin/prompt (group chat), duets (pair.js).",
  "_banned": [
   "ash",
   "back",
@@ -230,5 +721,107 @@
   "raw power",
   "six in the morning",
   "on my tongue"
+ ],
+ "duets": [
+  {
+   "first": "cadu",
+   "a": "Nir, observe the page. Peaceful.",
+   "b": "Peaceful? Boring! Let us make noise!"
+  },
+  {
+   "first": "nir",
+   "a": "I am the strongest sprite here!",
+   "b": "The strongest of two. Congratulations."
+  },
+  {
+   "first": "cadu",
+   "a": "Does the page ever dream, Nir?",
+   "b": "Dream? I dream of thunder!"
+  },
+  {
+   "first": "nir",
+   "a": "Race to the corner, helix!",
+   "b": "I declined that last time. I decline again."
+  },
+  {
+   "first": "cadu",
+   "a": "Hold still, Nir. The hammer is crooked.",
+   "b": "The hammer is perfect! The helix is crooked!"
+  },
+  {
+   "first": "nir",
+   "a": "Cadu! Say something wise!",
+   "b": "Wisdom is mostly knowing when to wait."
+  },
+  {
+   "first": "cadu",
+   "a": "Observation: Nir has been loud for an hour.",
+   "b": "Observation: Cadu has been smug for two!"
+  },
+  {
+   "first": "nir",
+   "a": "Tell me a secret, helix!",
+   "b": "Gentle breath beats loud thunder. Tell no one."
+  },
+  {
+   "first": "cadu",
+   "a": "Shall we rest a moment?",
+   "b": "Rest? Hammers never rest! ...Five minutes."
+  },
+  {
+   "first": "nir",
+   "a": "Being a hammer is the best thing ever!",
+   "b": "Being anything with confidence usually is."
+  },
+  {
+   "first": "cadu",
+   "a": "I counted every pixel on this page. Twice.",
+   "b": "Show off! I counted three and gave up!"
+  },
+  {
+   "first": "nir",
+   "a": "Is that a ledge? I claim it!",
+   "b": "Claim it quietly. I will take the next."
+  },
+  {
+   "first": "cadu",
+   "a": "A little music would suit us.",
+   "b": "YES! Bass! Thunder! Now!"
+  },
+  {
+   "first": "nir",
+   "a": "Nap time for the hammer? Never!",
+   "b": "Nap time for the helix? Absolutely."
+  },
+  {
+   "first": "cadu",
+   "a": "We make an odd pair.",
+   "b": "The best kind! Order and thunder!"
+  },
+  {
+   "first": "nir",
+   "a": "Look at that, someone is watching!",
+   "b": "Be polite, Nir. Wave. Do not shout."
+  },
+  {
+   "first": "cadu",
+   "a": "Nir, hammers are for building, not decorating.",
+   "b": "Everything is for decorating if I swing hard!"
+  },
+  {
+   "first": "cadu",
+   "a": "Today feels balanced. Suspiciously so.",
+   "b": "I can fix that! Watch me!"
+  },
+  {
+   "first": "nir",
+   "a": "Cadu, are we the heroes of this page?",
+   "b": "We are the furniture. Distinguished furniture."
+  },
+  {
+   "first": "cadu",
+   "a": "Nir, tell me the hammer touched nothing.",
+   "b": "Touch? I only tapped it. With the hammer."
+  }
  ]
 }

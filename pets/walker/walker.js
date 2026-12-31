@@ -72,7 +72,7 @@
   function hit(kind, speed) { sq = Math.min(.35, speed / 2600); if (speed > 260) { snd(kind); if (kind === "bump") { md.joy = Math.min(100, md.joy + 1); if (STATES) playOnce("bump", performance.now()); if (speed > 900 && Math.random() < .08) speak("bump"); } } }
   var bumpUntil = 0;
   function physics(dt, now) { var B = bounds();
-    if (drag) { grounded = false; return; }
+    if (drag || api.perched || api.pairHold) { grounded = !drag; return; } /* perched: platforms.js drives the position */
     if (JUKE && MODE === "juke" && now - (tilt.act || 0) > 1500 && now > holdUntil && md.energy >= 20 && now > jukeT) { var JR = RM ? .35 : 1;
       if (Math.random() < .2) { vx *= .25; jukeT = now + 250 + Math.random() * 450; }
       else { var dir = Math.random() < .5 ? -1 : 1; if (x < B.l + SZ) dir = 1; else if (x > B.r - SZ) dir = -1; else if (Math.random() < .55 && Math.abs(vx) > 40) dir = vx > 0 ? -1 : 1;
@@ -157,11 +157,13 @@
     var t = parts.join(" "), w = t.split(/\s+/); if (w.length > 12) t = w.slice(0, 12).join(" ").replace(/[,]?$/, "."); return clean(t) || "Spinning along."; }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   var speaking = false;
+      if (!window.__mwHeardHook) { window.__mwHeardHook = 1; window.__mwFreeT = Date.now(); window.addEventListener("ah:heard", function () { window.__mwUserT = Date.now(); }); }
+      var tapT = 0; function tapSay() { window.__mwUserT = Date.now(); var V = window.TPVoice, now = performance.now(); if ((V && V.busy && V.busy()) || speaking) { if (V && V.hush) V.hush(15000, true); bubble.classList.remove("on"); tapT = now; return; } if (now - tapT < 4000) return; tapT = now; if (V && V.hush) V.hush(12000); speak("tap"); }
   function speak(act) { if (speaking || st.mode !== "on") return; speaking = true; lastAct = act;
     gen(act).then(function (t) { show(t || compose(act), !!t); }).finally(function () { speaking = false; }); }
-  function show(t, live) { bubble.textContent = t; bubble.dataset.src = live ? "model" : "parts"; bubble.classList.add("on"); snd("pop"); if (STATES) playOnce("wave", performance.now()); clearTimeout(show.t); show.t = setTimeout(function () { bubble.classList.remove("on"); }, 3800); }
+  function show(t, live) { if (/^\/agent-house(\/|$)/i.test(location.pathname)) { var gN = Date.now(), uT = window.__mwUserT || 0; if (!(gN - uT < 20000)) { if (gN - (window.__mwFreeT || 0) < 180000) return; window.__mwFreeT = gN; } } bubble.textContent = t; bubble.dataset.src = live ? "model" : "parts"; bubble.classList.add("on"); snd("pop"); try { if (window.TPVoice) window.TPVoice.say(P.id, t, lastAct === "tap"); } catch (_) {} if (STATES) playOnce("wave", performance.now()); clearTimeout(show.t); show.t = setTimeout(function () { bubble.classList.remove("on"); }, (window.TPVoice && window.TPVoice.on()) ? 3800 + Math.min(4200, String(t).length * 60) : 3800); }
   function placeBubble() { if (!bubble.classList.contains("on")) return; var bw = bubble.offsetWidth || 200, bh = bubble.offsetHeight || 40; var l = Math.max(6, Math.min(innerWidth - bw - 6, x + SZ / 2 - bw / 2)), t = y - bh - 10; if (t < 6) t = y + SZ + 8; bubble.style.left = Math.round(l) + "px"; bubble.style.top = Math.round(t) + "px"; }
-  setInterval(function () { if (st.mode === "on" && !document.hidden && !drawing() && Math.random() < .35) speak(CTX.act(md.energy)); }, 45000);
+  setInterval(function () { if (st.mode === "on" && !document.hidden && !drawing() && Math.random() < .5) speak(CTX.act(md.energy)); }, 22000);
   window.addEventListener("mini-user", function () { setTimeout(function () { if (topic) speak("fed"); }, 30000); });
 
   /* ---------- input: drag, fling, tap, pet ---------- */
@@ -178,8 +180,8 @@
     if (d.moved) { var a = d.hist[0], b = d.hist[d.hist.length - 1], tdt = Math.max(16, b[2] - a[2]) / 1000; vx = Math.max(-2600, Math.min(2600, (b[0] - a[0]) / tdt)); vy = Math.max(-2600, Math.min(2600, (b[1] - a[1]) / tdt)); vr = vx * .004;
       flungAir = !RM; if (RM) { vx = vy = 0; } md.joy = clamp100(md.joy + 2); save(); if (Math.hypot(vx, vy) > 900 && Math.random() < .5) setTimeout(function () { speak("fling"); }, 500); return; }
     if (d.rub > 60) { md.joy = clamp100(md.joy + 10); md.energy = clamp100(md.energy + 3); save(); speak("pet"); return; }
-    md.joy = clamp100(md.joy + 5); md.curiosity = clamp100(md.curiosity + 3); if (!RM) { vy = -420; vr += (Math.random() - .5) * 4; } save(); showCtl(); if (STATES) playOnce("wave", performance.now()); speak("tap"); }
-  icon.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showCtl(); speak("tap"); } });
+    md.joy = clamp100(md.joy + 5); md.curiosity = clamp100(md.curiosity + 3); if (!RM) { vy = -420; vr += (Math.random() - .5) * 4; } save(); showCtl(); if (STATES) playOnce("wave", performance.now()); tapSay(); }
+  icon.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); showCtl(); tapSay(); } });
   root.querySelector(".mw-ctl").addEventListener("click", function (e) { var a = e.target.closest("button"); if (!a) return; e.stopPropagation(); a = a.dataset.a;
     if (a === "pause") { st.paused = !st.paused; if (st.paused) speak("rest"); } if (a === "min") st.mode = "min"; if (a === "close") st.mode = "closed"; root.classList.remove("mw-show"); apply(); });
   var hideCtl; function showCtl() { root.classList.add("mw-show"); clearTimeout(hideCtl); hideCtl = setTimeout(function () { root.classList.remove("mw-show"); }, 3500); }
@@ -248,7 +250,7 @@
   api.set = function (a, b, c, d) { x = a; y = b; vx = c; vy = d; }; api.hit = function (sp) { hit("bump", sp); };
   api.duel = function (role) { var now = performance.now(); if (!STATES) return; if (role === "win") { playOnce("strike", now, "win"); md.joy = clamp100(md.joy + 4); }
     else { playOnce("hit", now, "dazed"); md.energy = clamp100(md.energy - 3); if (!STATES.states.dazed) setTimeout(function () { root.classList.add("mw-dazed"); setTimeout(function () { root.classList.remove("mw-dazed"); }, 1000); }, 500); } };
-  api.setMode = function (m) { st.mode = m; apply(); }; api.isOn = function () { return st.mode === "on"; };
+  api.setMode = function (m) { st.mode = m; apply(); }; api.isOn = function () { return st.mode === "on"; }; api.sayText = function (t) { if (st.mode === "on" && t) show(String(t).slice(0, 90), false); }; /* literal line in the sprite bubble (talk.js) */
   api.enableTilt = function () { if (P.primary && HAS_SENSOR && !tilt.on) return enableTilt().then(function (ok) { if (ok && chip) { chip.remove(); chip = null; } return ok; }); };
   PETS.push(api); if (P.primary) window.MiniWalker = api;
   return api;
@@ -336,7 +338,7 @@
   /* banter + chase: when both are out */
   var lastBanter = performance.now(), lastChase = performance.now();
   setInterval(function () { if (document.hidden) return; var a = live.cadu, b = live.nir; if (!a || !b || !a.body || !b.body) return; var A = a.body(), B = b.body(); if (!A.on || !B.on) return; var now = performance.now(), d = Math.hypot(A.x - B.x, A.y - B.y);
-    if (d < Math.max(A.sz, B.sz) * 3.2 && now - lastBanter > 28000 && Math.random() < .45) { lastBanter = now; var first = Math.random() < .5 ? a : b, second = first === a ? b : a; first.say("banter"); setTimeout(function () { second.say("banter"); }, 2200); }
+    if (d < Math.max(A.sz, B.sz) * 3.2 && now - lastBanter > 16000 && Math.random() < .6) { lastBanter = now; var first = Math.random() < .5 ? a : b, second = first === a ? b : a; first.say("banter"); setTimeout(function () { second.say("banter"); }, 2200); }
     if (window.MiniWalkerMode && window.MiniWalkerMode() !== "juke" && now - lastChase > 35000 && Math.random() < .25) { lastChase = now; var ch = Math.random() < .5 ? a : b; ch.chase(ch === a ? b : a, 3500 + Math.random() * 2500); } }, 1500);
   /* react to scroll / tab change / coming to the page again */
   var lastReact = 0; function react(act) { var now = performance.now(); if (now - lastReact < 20000) return; var p = onPets(); if (!p.length) return; lastReact = now; p[Math.floor(Math.random() * p.length)].say(act); }

@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   if (window.top !== window || window.__tpPets) return; window.__tpPets = 1; /* never inside iframes (2D/3D/4D tabs), never twice */
-  var ROOT = "/pets/", K = "tp_petsOn", V = "29";
+  var ROOT = "/pets/", K = "tp_petsOn", V = "41", HOUSE = /^\/agent-house(\/|$)/i.test(location.pathname), PK = HOUSE ? "sprite_btn_pos_house" : "sprite_btn_pos";
   window.MW_CONF = { base: ROOT + "walker/", ns: "tp_", nir: true, who: "both", mode: "chill" };
   function get() { try { var g = localStorage.getItem("pets_who"); if (g) return g === "off" ? "0" : "1"; return localStorage.getItem(K); } catch (_) { return null; } }
   function last() { try { var l = localStorage.getItem("pets_last"); return l && l !== "off" ? l : "both"; } catch (_) { return "both"; } }
@@ -21,6 +21,11 @@
     css(ROOT + "walker/walker.css?v=" + V); css(ROOT + "dance.css?v=" + V);
     loading = fetch(ROOT + "lines.json?v=" + V).then(function (r) { return r.json(); }).then(function (j) { window.MW_LINES = cleanLines(j); }).catch(function () {})
       .then(function () { return js(ROOT + "walker/walker.js?v=" + V); }).then(function () { return js(ROOT + "dance.js?v=" + V); })
+      .then(function () { return js(ROOT + "platforms.js?v=" + V).catch(function () {}); })
+      .then(function () { return js(ROOT + "voice.js?v=" + V).catch(function () {}); })
+      .then(function () { return js(ROOT + "talk.js?v=" + V).catch(function () {}); })
+      .then(function () { return js(ROOT + "pair.js?v=" + V).catch(function () {}); }).then(function () { return js(ROOT + "features.js?v=" + V).catch(function () {}); })
+      .then(function () { return /^\/agent-house(\/|$)/i.test(location.pathname) ? js(ROOT + "house.js?v=" + V).catch(function () {}) : null; })
       .then(function () { loaded = true; greet(); spread(); setTimeout(spread, 1500); });
     return loading; }
   function pets() { var L = window.MiniWalkers || {}; return Object.keys(L).map(function (k) { return L[k]; }).filter(function (p) { return p && p.body && p.body().on; }); }
@@ -82,7 +87,8 @@
     var pick = null; for (var i = 0; i < c.length; i++) { var x = c[i][0], y = c[i][1]; if (x < 8 || y < 8 || x + w > W - 8 || y + h > H - 8) continue; if (!hits(x, y, w, h)) { pick = c[i]; break; } }
     if (!pick) { var cw = (chip && chip.offsetWidth || 80) + 8; for (var yy = H - h - 110; yy > 90 && !pick; yy -= 20) { var xs = [W - w - cw - 10, 10, (W - w - cw) / 2]; for (var k = 0; k < 3; k++) { if (xs[k] >= 8 && !hits(xs[k], yy, w + cw, h + 22)) { pick = [xs[k], yy]; break; } } } } /* scan for a free spot (Mini 390 has a full bottom bar) */
     if (!pick) pick = c[0][0] >= 8 && c[0][0] + w <= W - 8 ? c[0] : [W - w - 12, H - h - 14];
-    if (bDrag && bDrag.on) return; var SP = null; try { SP = JSON.parse(localStorage.getItem("sprite_btn_pos") || "null"); } catch (_) {} if (SP && isFinite(SP.fx)) pick = [Math.max(8, Math.min(W - w - 8, SP.fx * W)), Math.max(8, Math.min(H - h - 8, SP.fy * H))];
+    if (HOUSE) pick = [12, H - h - 14]; /* Agent House: bottom-left, clear of the game E / recenter buttons */
+    if (bDrag && bDrag.on) return; var SP = null; try { SP = JSON.parse(localStorage.getItem(PK) || "null"); } catch (_) {} if (SP && isFinite(SP.fx)) pick = [Math.max(8, Math.min(W - w - 8, SP.fx * W)), Math.max(8, Math.min(H - h - 8, SP.fy * H))];
     btn.style.left = Math.round(pick[0]) + "px"; btn.style.top = Math.round(pick[1]) + "px"; btn.style.right = btn.style.bottom = "auto"; placeChip(); placeLabel(); }
   var chip = null;
   function mode() { try { if (window.MiniWalkerMode) return window.MiniWalkerMode(); return localStorage.getItem("pets_mode") || localStorage.getItem("tp_miniWalkerMode") || "chill"; } catch (_) { return "chill"; } }
@@ -94,9 +100,9 @@
     chip.style.left = Math.round(pk[0]) + "px"; chip.style.top = Math.round(pk[1]) + "px"; }
   function toggle() { var on = get() === "1"; put(on ? "0" : "1"); paint(); paintChip();
     if (!on) { load().then(function () { window.MiniWalkerWho && window.MiniWalkerWho(last()); [].forEach.call(Object.keys(window.MiniWalkers || {}), function (k) { var p = window.MiniWalkers[k]; p.show && p.show(); }); greeted = false; greet(); }); }
-    else if (window.MiniWalkerWho) window.MiniWalkerWho("off"); }
+    else { if (window.MiniWalkerWho) window.MiniWalkerWho("off"); try { window.TPVoice && window.TPVoice.hush && window.TPVoice.hush(0, true); } catch (_) {} } }
   function isRelics() { return document.body && (document.body.dataset.scene === "telephantim" || /[?&]world=relics/.test(location.search)); }
-  function boot() { document.documentElement.classList.add("tp-pets"); css(ROOT + "pets.css?v=" + V); var ps = document.createElement("script"); ps.src = ROOT + "panel.js?v=" + V; document.head.appendChild(ps); var rs = document.createElement("script"); rs.src = ROOT + "radio.js?v=" + V; document.head.appendChild(rs); js(ROOT + "close.js?v=" + V).then(function () { window.SpriteClose(function () { if (get() === "1") toggle(); }); }).catch(function () {});
+  function boot() { document.documentElement.classList.add("tp-pets"); if (/^\/agent-house(\/|$)/i.test(location.pathname)) document.documentElement.classList.add("tp-house"); css(ROOT + "pets.css?v=" + V); var ps = document.createElement("script"); ps.src = ROOT + "panel.js?v=" + V; document.head.appendChild(ps); var rs = document.createElement("script"); rs.src = ROOT + "radio.js?v=" + V; document.head.appendChild(rs); js(ROOT + "close.js?v=" + V).then(function () { window.SpriteClose(function () { if (get() === "1") toggle(); }); }).catch(function () {});
     btn = document.createElement("button"); btn.type = "button"; btn.id = "tp-pets-btn"; btn.className = "btn-chip"; btn.addEventListener("click", function (e) { e.stopPropagation(); if (btn.__skip) { btn.__skip = 0; return; } toggle(); setTimeout(function () { if (window.PetsPanel) window.PetsPanel.paint(); }, 400); }); /* one tap summons / hides Cadu and Nir (as before) */
     btn.addEventListener("contextmenu", flipMode); var lpT; btn.addEventListener("pointerdown", function () { lpT = setTimeout(function () { lpT = "done"; flipMode(); }, 600); }); btn.addEventListener("pointerup", function (e) { if (lpT === "done") { btn.__skip = 1; } clearTimeout(lpT); lpT = null; }); btn.addEventListener("pointercancel", function () { clearTimeout(lpT); lpT = null; });
     btn.style.touchAction = "none";
@@ -104,17 +110,17 @@
     btn.addEventListener("pointermove", function (e) { if (!bDrag || e.pointerId !== bDrag.id) return; var dx = e.clientX - bDrag.sx, dy = e.clientY - bDrag.sy;
       if (!bDrag.on && Math.hypot(dx, dy) > 8) { bDrag.on = true; clearTimeout(lpT); lpT = null; try { btn.setPointerCapture(e.pointerId); } catch (_) {} if (window.PetsPanel) window.PetsPanel.close(); }
       if (bDrag.on) { var w = btn.offsetWidth, h = btn.offsetHeight; btn.style.left = Math.max(4, Math.min(innerWidth - w - 4, bDrag.ox + dx)) + "px"; btn.style.top = Math.max(4, Math.min(innerHeight - h - 4, bDrag.oy + dy)) + "px"; btn.style.right = btn.style.bottom = "auto"; placeChip(); placeLabel(); } });
-    var bEnd = function (e) { if (!bDrag) return; var d = bDrag; bDrag = null; if (!d.on) return; btn.__skip = 1; setTimeout(function () { btn.__skip = 0; }, 400); var r = btn.getBoundingClientRect(); try { localStorage.setItem("sprite_btn_pos", JSON.stringify({ fx: r.left / innerWidth, fy: r.top / innerHeight })); } catch (_) {} };
+    var bEnd = function (e) { if (!bDrag) return; var d = bDrag; bDrag = null; if (!d.on) return; btn.__skip = 1; setTimeout(function () { btn.__skip = 0; }, 400); var r = btn.getBoundingClientRect(); try { localStorage.setItem(PK, JSON.stringify({ fx: r.left / innerWidth, fy: r.top / innerHeight })); } catch (_) {} };
     btn.addEventListener("pointerup", bEnd); btn.addEventListener("pointercancel", bEnd);
     chip = document.createElement("button"); chip.type = "button"; chip.id = "tp-pets-mode"; chip.className = "btn-chip"; chip.addEventListener("click", function (e) { e.stopPropagation(); if (chip.__skip) { chip.__skip = 0; return; } if (window.PetsPanel) window.PetsPanel.toggle(chip); });
     chip.style.touchAction = "none"; var cD = null;
     chip.addEventListener("pointerdown", function (e) { var r = btn.getBoundingClientRect(); cD = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: r.left, oy: r.top, on: false }; });
     chip.addEventListener("pointermove", function (e) { if (!cD || e.pointerId !== cD.id) return; var dx = e.clientX - cD.sx, dy = e.clientY - cD.sy; if (!cD.on && Math.hypot(dx, dy) > 8) { cD.on = true; bDrag = { on: true }; try { chip.setPointerCapture(e.pointerId); } catch (_) {} if (window.PetsPanel) window.PetsPanel.close(); }
       if (cD.on) { var w = btn.offsetWidth, h = btn.offsetHeight; btn.style.left = Math.max(4, Math.min(innerWidth - w - 4, cD.ox + dx)) + "px"; btn.style.top = Math.max(4, Math.min(innerHeight - h - 4, cD.oy + dy)) + "px"; btn.style.right = btn.style.bottom = "auto"; placeChip(); placeLabel(); } });
-    var cEnd = function () { if (!cD) return; var d = cD; cD = null; bDrag = null; if (!d.on) return; chip.__skip = 1; setTimeout(function () { chip.__skip = 0; }, 400); var r = btn.getBoundingClientRect(); try { localStorage.setItem("sprite_btn_pos", JSON.stringify({ fx: r.left / innerWidth, fy: r.top / innerHeight })); } catch (_) {} };
+    var cEnd = function () { if (!cD) return; var d = cD; cD = null; bDrag = null; if (!d.on) return; chip.__skip = 1; setTimeout(function () { chip.__skip = 0; }, 400); var r = btn.getBoundingClientRect(); try { localStorage.setItem(PK, JSON.stringify({ fx: r.left / innerWidth, fy: r.top / innerHeight })); } catch (_) {} };
     chip.addEventListener("pointerup", cEnd); chip.addEventListener("pointercancel", cEnd); document.body.appendChild(btn); document.body.appendChild(chip); paint(); paintChip(); place(); setInterval(place, 700); addEventListener("resize", place);
     var st = get(); if (st === "1") load();
-    else if (st === null) { var chk = function () { if (get() === null && isRelics()) { put("1"); paint(); paintChip(); load(); } }; chk(); new MutationObserver(chk).observe(document.body, { attributes: true, attributeFilter: ["data-scene"] }); } }
+    else if (st === null) { put("1"); paint(); paintChip(); load(); } } /* on by default for new visitors (Joshua 2026-12-13); a visitor who turns them off keeps them off for that visit */
   window.TPPets = { on: function () { return get() === "1"; }, set: function (v) { if ((get() === "1") !== !!v) toggle(); }, repaint: function () { try { paintChip(); } catch (_) {} } };
   var booted = 0; function boot1() { if (booted || !document.body) return; booted = 1; boot(); }
   function later() { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(boot1, { timeout: 2000 }); }
